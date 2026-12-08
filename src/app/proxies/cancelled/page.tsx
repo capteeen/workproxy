@@ -6,7 +6,7 @@ export default function ProxyCancelledPage() {
       <section style={{ background: "white", borderRadius: 24, padding: 32, maxWidth: 460 }}>
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: 36 }}>Payment cancelled</h1>
         <p style={{ color: "#78716c", margin: "8px 0 18px" }}>The proxy was not bought.</p>
-        <Link href="/proxies" style={{ background: "#ff4f12", color: "white", borderRadius: 12, padding: "12px 16px", fontWeight: 700 }}>Back to proxies</Link>
+        <Link href="/proxies" style={{ background: "#2563eb", color: "white", borderRadius: 12, padding: "12px 16px", fontWeight: 700 }}>Back to proxies</Link>
       </section>
     </main>
   );

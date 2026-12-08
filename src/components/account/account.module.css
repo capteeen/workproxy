@@ -3,8 +3,8 @@
   --ink: #1c1917;
   --muted: #8a8178;
   --line: #efeae4;
-  --orange: #ff4f12;
-  --orange-soft: #fff1ea;
+  --orange: #2563eb;
+  --orange-soft: #eff6ff;
   --card: #ffffff;
   min-height: 100vh;
   background: var(--bg);
@@ -241,7 +241,7 @@
 .presetOn { border-color: var(--orange); background: var(--orange-soft); color: var(--orange); }
 .pay { width: 100%; border: 0; background: var(--orange); color: white; border-radius: 14px; padding: 16px; font-weight: 800; font-size: 16px; cursor: pointer; }
 .pay:disabled { opacity: 0.5; cursor: not-allowed; }
-.note { background: #fff7ed; color: #9a3412; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+.note { background: #eff6ff; color: #1e40af; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
 .error { color: #b91c1c; font-size: 14px; margin-bottom: 10px; }
 
 .hey { font-family: var(--font-display); font-size: 40px; letter-spacing: -0.04em; }
@@ -268,7 +268,7 @@
 .typeTitle { font-family: var(--font-display); font-size: 36px; letter-spacing: -0.04em; }
 .where { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 10px; font-size: 20px; font-weight: 750; }
 .where span { color: #a8a29e; font-size: 14px; font-weight: 600; }
-.search { width: 100%; border: 1.5px solid #efeae4; background: #fffaf7; border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; }
+.search { width: 100%; border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; }
 .country { display: flex; align-items: center; gap: 12px; padding: 12px 8px; border-bottom: 1px solid #f4efe9; cursor: pointer; }
 .country input { accent-color: var(--orange); }
 .flag { font-size: 22px; }
