@@ -24,6 +24,7 @@ export default function Navbar() {
             <Link href="/rdp" className="nav-link">RDP Servers</Link>
             <Link href="/services" className="nav-link">Onboarding Services</Link>
             <Link href="/agents" className="nav-link">Become an Agent</Link>
+            <Link href="/platforms" className="nav-link">Platforms</Link>
             <Link href="/jobs" className="nav-link">Jobs</Link>
             <Link href="/academy" className="nav-link">Academy</Link>
             <Link href="/blog" className="nav-link">Blog</Link>
@@ -59,6 +60,7 @@ export default function Navbar() {
             <Link href="/rdp" className="mobile-link" onClick={() => setMobileOpen(false)}>RDP Servers</Link>
             <Link href="/services" className="mobile-link" onClick={() => setMobileOpen(false)}>Onboarding Services</Link>
             <Link href="/agents" className="mobile-link" onClick={() => setMobileOpen(false)}>Become an Agent</Link>
+            <Link href="/platforms" className="mobile-link" onClick={() => setMobileOpen(false)}>Platforms</Link>
             <Link href="/jobs" className="mobile-link" onClick={() => setMobileOpen(false)}>Jobs</Link>
             <Link href="/academy" className="mobile-link" onClick={() => setMobileOpen(false)}>Academy</Link>
             <Link href="/blog" className="mobile-link" onClick={() => setMobileOpen(false)}>Blog</Link>
@@ -112,7 +114,7 @@ export default function Navbar() {
           display: flex;
           align-items: center;
           gap: 2px;
-          margin-left: 24px;
+          margin-left: 12px;
           flex: 1;
           background: rgba(0,0,0,0.02);
           border: 1px solid var(--border);
@@ -120,9 +122,9 @@ export default function Navbar() {
           padding: 4px;
         }
         .nav-link {
-          padding: 7px 16px;
+          padding: 7px 12px;
           border-radius: var(--radius-full);
-          font-size: 13.5px;
+          font-size: 13px;
           font-weight: 500;
           color: var(--text-muted);
           transition: all var(--transition);
@@ -190,7 +192,7 @@ export default function Navbar() {
           transition: color var(--transition);
         }
         .mobile-link:hover { color: var(--accent-primary); }
-        @media (max-width: 768px) {
+        @media (max-width: 1140px) {
           .navbar-links, .navbar-actions { display: none; }
           .mobile-menu-btn { display: flex; }
         }
