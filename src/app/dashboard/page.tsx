@@ -3,6 +3,8 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { redirect } from "next/navigation";
 import DashboardClient, { DashboardData } from "@/components/DashboardClient";
 import { prisma } from "@/lib/prisma";
+import { getPricingPolicy } from "@/lib/proxies/pricing";
+import { getOrCreateWallet } from "@/lib/wallet/service";
 
 export default async function DashboardServerPage() {
   const session = await getServerSession(authOptions);
@@ -100,7 +102,19 @@ export default async function DashboardServerPage() {
     })),
     
     reports: [],
+    fundingBalance: null,
+    fundingCurrency: null,
   };
+
+  try {
+    const policy = await getPricingPolicy();
+    const wallet = await getOrCreateWallet(userId, policy.currency);
+    userData.fundingBalance = wallet.balance;
+    userData.fundingCurrency = wallet.currency;
+  } catch {
+    userData.fundingBalance = "0.00";
+    userData.fundingCurrency = "NGN";
+  }
 
   return <DashboardClient userData={userData} />;
 }

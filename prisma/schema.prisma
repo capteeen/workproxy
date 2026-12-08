@@ -28,6 +28,8 @@ model User {
   matches       Match[]
   notifications Notification[]
   blogPosts     BlogPost[]
+  proxyOrders   ProxyOrder[]
+  wallet        Wallet?
 }
 
 model WorkerApplication {
@@ -173,4 +175,175 @@ model SignedDocument {
 
   @@index([docType])
   @@index([email])
+}
+
+// Reseller shop. Prices are computed at checkout from the supplier quote plus
+// this markup. A missing row falls back to PROXY_MARKUP_* environment defaults.
+model ProxyShopSetting {
+  id            String   @id @default("default")
+  markupPercent String   @default("30")
+  markupFixed   String   @default("0")
+  fxRate        String   @default("1600")
+  currency      String   @default("NGN")
+  updatedAt     DateTime @updatedAt
+}
+
+model ProxyOrder {
+  id               String   @id @default(uuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id])
+  email            String
+  serviceId        String
+  serviceLabel     String
+  planId           String?
+  planLabel        String?
+  config           Json
+  supplierCost     String
+  supplierCurrency String
+  fxRate           String
+  markupPercent    String
+  markupFixed      String
+  sellAmount       String
+  sellCurrency     String
+  priceSource      String
+  // wallet | card
+  paidVia          String   @default("wallet")
+  // AWAITING_PAYMENT, PAID, FULFILLING, PENDING_PROXIES, FULFILLED, FULFILMENT_FAILED, CANCELLED
+  status           String   @default("AWAITING_PAYMENT")
+  fulfilmentError  String?
+  supplierOrderId  String?
+  supplierPayload  Json?
+  testMode         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  proxies          ProxyInstance[]
+  payments         ProxyPayment[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@index([supplierOrderId])
+}
+
+model ProxyInstance {
+  id                   String    @id @default(uuid())
+  orderId              String
+  order                ProxyOrder @relation(fields: [orderId], references: [id])
+  supplierProxyId      String    @unique
+  status               String
+  networkType          String?
+  proxyType            String?
+  countryCode          String?
+  publicIp             String?
+  connectIp            String?
+  ipVersion            String?
+  httpPort             Int?
+  httpsPort            Int?
+  socks5Port           Int?
+  username             String?
+  password             String?
+  whitelistedIps       String[]  @default([])
+  ispName              String?
+  bandwidthTotal       String?
+  bandwidthUsed        String?
+  autoExtendEnabled    Boolean?
+  expiresAt            DateTime?
+  supplierCreatedAt    DateTime?
+  maintenanceWindowId  String?
+  maintenanceStartsAt  DateTime?
+  maintenanceEndsAt    DateTime?
+  sample               Boolean   @default(false)
+  raw                  Json?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  payments             ProxyPayment[]
+
+  @@index([orderId])
+  @@index([status])
+}
+
+model ProxyPayment {
+  id               String    @id @default(uuid())
+  orderId          String?
+  order            ProxyOrder? @relation(fields: [orderId], references: [id])
+  proxyInstanceId  String?
+  proxyInstance    ProxyInstance? @relation(fields: [proxyInstanceId], references: [id])
+  userId           String
+  // PURCHASE, EXTEND, BANDWIDTH
+  kind             String
+  reference        String    @unique
+  checkoutId       String?   @unique
+  amount           String
+  currency         String
+  supplierCost     String?
+  // open, paid, expired, failed
+  status           String    @default("open")
+  paymentStatus    String?
+  // PENDING, IN_PROGRESS, DONE, FAILED, HELD
+  fulfilmentStatus String    @default("PENDING")
+  heldReason       String?
+  testMode         Boolean   @default(false)
+  periodInMonths   Int?
+  bandwidthGb      Int?
+  fulfilmentError  String?
+  paidAt           DateTime?
+  fulfilledAt      DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([orderId])
+  @@index([proxyInstanceId])
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+// id is the payment provider event id, or the supplier Webhook-Id.
+model BillingWebhookEvent {
+  id        String   @id
+  source    String
+  type      String
+  createdAt DateTime @default(now())
+}
+
+// One spending balance for the whole Work Proxy account. Proxy purchases
+// debit it, and later products should debit it too instead of keeping a
+// second balance. `product` records which service moved the money.
+model Wallet {
+  id           String              @id @default(uuid())
+  userId       String              @unique
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance      String              @default("0.00")
+  currency     String              @default("NGN")
+  updatedAt    DateTime            @updatedAt
+  transactions WalletTransaction[]
+}
+
+model WalletTransaction {
+  id           String    @id @default(uuid())
+  walletId     String
+  wallet       Wallet    @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  userId       String
+  // DEPOSIT, PURCHASE, REFUND, ADJUSTMENT
+  kind         String
+  // CREDIT or DEBIT
+  direction    String
+  // "wallet" for a deposit. "proxy" for a proxy purchase. Future services use their own key.
+  product      String
+  amount       String
+  currency     String
+  balanceAfter String?
+  description  String
+  // PENDING, POSTED, FAILED, EXPIRED, HELD
+  status       String    @default("PENDING")
+  reference    String    @unique
+  checkoutId   String?   @unique
+  externalType String?
+  externalId   String?
+  heldReason   String?
+  testMode     Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  postedAt     DateTime?
+
+  @@index([userId, createdAt])
+  @@index([walletId, createdAt])
+  @@index([status])
+  @@index([product])
 }

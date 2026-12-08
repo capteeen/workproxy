@@ -194,6 +194,7 @@ export default function AdminClient({ adminData }: { adminData: AdminData }) {
             </button>
           ))}
           <span className="sidebar-section-label" style={{ marginTop: 8 }}>Quick Links</span>
+          <Link href="/admin/proxies" className="sidebar-link"><span className="icon"><MonitorPlay size={16} /></span>Proxy orders</Link>
           <Link href="/" className="sidebar-link"><span className="icon"><Home size={16} /></span>Homepage</Link>
           <Link href="/auth/login" className="sidebar-link" style={{ color: "var(--accent-rose)" }}><span className="icon"><LogOut size={16} /></span>Sign Out</Link>
         </nav>
