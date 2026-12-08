@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import Image from "next/image";
 import { ExternalLink, LayoutGrid, Search, X } from "lucide-react";
 import { PLATFORMS } from "./data";
 
@@ -103,12 +102,9 @@ export default function PlatformsExplorer() {
                 <article key={platform.name} className="pf-card">
                   <div className="pf-card-top">
                     <div className="pf-logo">
-                      <Image
+                      <img
                         src={platform.logo}
                         alt={`${platform.name} logo`}
-                        fill
-                        sizes="160px"
-                        style={{ objectFit: "contain" }}
                         loading={index < 6 ? "eager" : "lazy"}
                       />
                     </div>
@@ -331,6 +327,10 @@ export default function PlatformsExplorer() {
           border: 1px solid rgba(15, 23, 42, 0.06);
         }
         .pf-logo img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
           padding: 6px 8px;
           object-fit: contain;
         }
