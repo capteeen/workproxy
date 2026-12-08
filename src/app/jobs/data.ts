@@ -1,4 +1,18 @@
-export const JOBS = [
+export type Job = {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  type: string;
+  compensation: string;
+  description: string;
+  applyLink: string;
+  featured: boolean;
+  isCustomLayout: boolean;
+  fullDescription?: string;
+};
+
+export const JOBS: Job[] = [
   {
     id: "film-daily-life",
     title: "Get Paid to Film Your Daily Life",
