@@ -21,7 +21,6 @@ export default function Navbar() {
           </Link>
 
           <div className="navbar-links">
-            <Link href="/listings" className="nav-link">Browse Accounts</Link>
             <Link href="/rdp" className="nav-link">RDP Servers</Link>
             <Link href="/services" className="nav-link">Onboarding Services</Link>
             <Link href="/agents" className="nav-link">Become an Agent</Link>
@@ -57,7 +56,6 @@ export default function Navbar() {
 
         {mobileOpen && (
           <div className="mobile-menu">
-            <Link href="/listings" className="mobile-link" onClick={() => setMobileOpen(false)}>Browse Accounts</Link>
             <Link href="/rdp" className="mobile-link" onClick={() => setMobileOpen(false)}>RDP Servers</Link>
             <Link href="/services" className="mobile-link" onClick={() => setMobileOpen(false)}>Onboarding Services</Link>
             <Link href="/agents" className="mobile-link" onClick={() => setMobileOpen(false)}>Become an Agent</Link>

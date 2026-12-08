@@ -22,7 +22,6 @@ export default function Footer() {
 
           <div className="footer-col">
             <h4>Platform</h4>
-            <Link href="/listings">Browse Listings</Link>
             <Link href="/services">Onboarding Services</Link>
             <Link href="/workers/apply">Become a Worker</Link>
             <Link href="/auth/register?role=owner">List an Account</Link>
