@@ -2,6 +2,7 @@ import "server-only";
 import { Bachs, webhooks, type WebhookEvent } from "@bachs/sdk";
 import { HttpError } from "@/lib/http";
 import { readEnv } from "@/lib/billing/config";
+import { interpretCheckout, type PaidCheckout } from "@/lib/billing/paid";
 
 export function bachsClient(): Bachs {
   const apiKey = readEnv("BACHS_API_KEY");
@@ -73,19 +74,7 @@ export async function createBachsCheckout(request: Request, input: {
   }
 }
 
-export async function readPaidCheckout(checkoutId: string): Promise<{
-  paid: boolean;
-  amount: string;
-  currency: string;
-  reference: string | null;
-  pending: boolean;
-}> {
+export async function readPaidCheckout(checkoutId: string): Promise<PaidCheckout> {
   const session = await bachsClient().checkoutSessions.get(checkoutId);
-  return {
-    paid: session.payment_status === "paid",
-    pending: session.payment_status == null,
-    amount: session.amount ?? "",
-    currency: (session.currency ?? "").toUpperCase(),
-    reference: session.reference ?? null,
-  };
+  return interpretCheckout(session);
 }

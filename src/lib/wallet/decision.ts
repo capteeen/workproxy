@@ -8,7 +8,8 @@ export function decideDeposit(
 ): DepositDecision {
   if (!current) return "reject";
   if (current.status === "POSTED") return "duplicate";
-  if (current.status !== "PENDING") return "reject";
+  // checkout.expired is not final: a bank transfer can still settle afterwards.
+  if (current.status !== "PENDING" && current.status !== "EXPIRED") return "reject";
   if (!paid.paid) return "reject";
   if (!moneyEqual(current.amount, paid.amount) || current.currency.toUpperCase() !== paid.currency.toUpperCase()) {
     return "hold";

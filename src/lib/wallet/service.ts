@@ -64,12 +64,12 @@ export async function settleDeposit(reference: string, checkoutId: string | null
         const txn = await tx.walletTransaction.findUnique({ where: { reference } });
         if (!txn) return "missing";
         if (txn.status === "POSTED") return "duplicate";
-        if (txn.status !== "PENDING") return "blocked";
+        if (txn.status !== "PENDING" && txn.status !== "EXPIRED") return "blocked";
         const wallet = await tx.wallet.findUnique({ where: { id: txn.walletId } });
         if (!wallet) return "missing";
         const next = moneyAdd(wallet.balance, txn.amount);
         const claimed = await tx.walletTransaction.updateMany({
-          where: { id: txn.id, status: "PENDING" },
+          where: { id: txn.id, status: { in: ["PENDING", "EXPIRED"] } },
           data: {
             status: "POSTED",
             balanceAfter: next,

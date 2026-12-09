@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
-import { confirmCheckoutReference } from "@/lib/billing/events";
+import { confirmReturnedCheckout } from "@/lib/billing/events";
 import { currentUser } from "@/lib/access";
 
 export const dynamic = "force-dynamic";
 
-export default async function WalletReturnPage({ searchParams }: { searchParams: Promise<{ reference?: string }> }) {
+export default async function WalletReturnPage({ searchParams }: { searchParams: Promise<{ reference?: string; checkout_id?: string }> }) {
   const user = await currentUser();
   if (!user) redirect("/auth/login");
-  const { reference } = await searchParams;
-  if (reference) await confirmCheckoutReference(reference).catch(() => undefined);
+  const query = await searchParams;
+  await confirmReturnedCheckout({ reference: query.reference, checkoutId: query.checkout_id }).catch(() => undefined);
   redirect("/dashboard/wallet/history");
 }
