@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  CircleHelp, Gamepad2, Gift, Globe, GraduationCap, History, Menu, Monitor,
-  Plus, Server, UserRound, Wallet,
+  CircleHelp, Gamepad2, Gift, Globe, GraduationCap, Hash, History, Menu, Monitor,
+  Phone, Plus, Server, UserRound, Wallet,
 } from "lucide-react";
 import { formatMoney } from "@/lib/geo";
 import type { WalletTxnView } from "@/lib/proxies/types";
@@ -14,6 +14,8 @@ import styles from "./account.module.css";
 const NAV = [
   { href: "/proxies", label: "Buy Proxies", icon: Globe, match: (path: string) => path === "/proxies" || path.startsWith("/proxies/orders") },
   { href: "/proxies/mine", label: "My proxies", icon: Server, match: (path: string) => path.startsWith("/proxies/mine") },
+  { href: "/numbers", label: "Virtual numbers", icon: Phone, match: (path: string) => path === "/numbers" },
+  { href: "/numbers/mine", label: "My numbers", icon: Hash, match: (path: string) => path.startsWith("/numbers/mine") },
   { href: "/rdp", label: "RDP servers", icon: Monitor, match: (path: string) => path.startsWith("/rdp") },
   { href: "/services", label: "Onboarding", icon: Gift, match: (path: string) => path.startsWith("/services") },
   { href: "/academy", label: "Tasker training", icon: GraduationCap, match: (path: string) => path.startsWith("/academy") },

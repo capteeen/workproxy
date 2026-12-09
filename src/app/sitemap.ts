@@ -9,7 +9,7 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
-    "", "/services", "/agents", "/rdp", "/proxies", "/platforms", "/jobs", "/academy", "/blog",
+    "", "/services", "/agents", "/rdp", "/proxies", "/numbers", "/platforms", "/jobs", "/academy", "/blog",
   ].map((path) => ({
     url: `${SITE}${path}`,
     lastModified: new Date(),

@@ -34,8 +34,12 @@ export default function LoginPage() {
         return;
       }
 
-      // We will let the dashboard or layout fetch the session to know the role
-      router.push("/dashboard");
+      const next = new URLSearchParams(window.location.search).get("next");
+      const safe = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !next.includes("://")
+        ? next
+        : "/dashboard";
+      router.push(safe);
+      router.refresh();
     } catch (err) {
       setError("An unexpected error occurred.");
       setLoading(false);

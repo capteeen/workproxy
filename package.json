@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/money.test.ts src/lib/billing/config.test.ts src/lib/wallet/decision.test.ts src/lib/proxies/*.test.ts",
+    "test": "tsx --test src/lib/money.test.ts src/lib/billing/config.test.ts src/lib/wallet/decision.test.ts src/lib/proxies/*.test.ts src/lib/numbers/*.test.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

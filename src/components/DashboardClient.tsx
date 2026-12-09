@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { signOut } from "next-auth/react";
 import {
   Key, LayoutDashboard, FolderOpen, ClipboardList, FileText,
-  Wallet, User, Search, Home, LogOut, Bell, MonitorPlay,
+  Wallet, User, Search, Home, LogOut, Bell, MonitorPlay, Phone,
   DollarSign, CalendarDays, Clock, TrendingUp
 } from "lucide-react";
 
@@ -92,6 +92,10 @@ function DashboardContent({ workerData }: { workerData: DashboardData }) {
           <Link href="/proxies" className="sidebar-link">
             <span className="icon"><MonitorPlay size={16} /></span>
             Buy proxies
+          </Link>
+          <Link href="/numbers" className="sidebar-link">
+            <span className="icon"><Phone size={16} /></span>
+            Virtual numbers
           </Link>
           <span className="sidebar-section-label" style={{ marginTop: 8 }}>Account</span>
           <Link href="/listings" className="sidebar-link">

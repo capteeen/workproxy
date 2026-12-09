@@ -28,8 +28,9 @@ model User {
   matches       Match[]
   notifications Notification[]
   blogPosts     BlogPost[]
-  proxyOrders   ProxyOrder[]
-  wallet        Wallet?
+  proxyOrders    ProxyOrder[]
+  wallet         Wallet?
+  virtualNumbers VirtualNumber[]
 }
 
 model WorkerApplication {
@@ -346,4 +347,50 @@ model WalletTransaction {
   @@index([walletId, createdAt])
   @@index([status])
   @@index([product])
+}
+
+// Retail prices for virtual numbers. These are what a Work Proxy customer
+// pays from the wallet. They are not the supplier's wholesale cost.
+// Change a row to change the shop price. Months stay 1, 3, 6, and 12.
+model NumberRetailPlan {
+  id           String   @id
+  months       Int
+  label        String
+  amount       String
+  currency     String   @default("NGN")
+  durationText String
+  features     String[]
+  sortOrder    Int
+  updatedAt    DateTime @updatedAt
+}
+
+// A foreign virtual number bought from the account wallet.
+// supplierId is internal. Customer pages must not render it.
+model VirtualNumber {
+  id                String    @id @default(uuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  country           String
+  planId            String
+  planLabel         String
+  months            Int
+  sellAmount        String
+  sellCurrency      String
+  supplierId        String
+  supplierNumberId  String?
+  supplierMonthly   String?
+  supplierCurrency  String?
+  e164              String?
+  // ACTIVE, PENDING_SETUP
+  status            String
+  // PAID, NOT_CHARGED, UNPAID
+  paymentStatus     String
+  demo              Boolean   @default(false)
+  reference         String    @unique
+  expiresAt         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status])
 }
