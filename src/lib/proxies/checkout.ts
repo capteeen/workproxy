@@ -150,7 +150,7 @@ export async function payProxyByCard(user: AppUser, request: Request, body: unkn
       reference,
       email: user.email,
       name: user.name ?? user.email,
-      successPath: `/proxies/return?reference=${reference}`,
+      successPath: `/proxies/return/${reference}`,
       cancelPath: `/proxies/cancelled?reference=${reference}`,
       metadata: { reference, kind: "proxy_order" },
     });

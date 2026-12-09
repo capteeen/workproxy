@@ -174,7 +174,7 @@ export async function payAddonByCard(user: AppUser, request: Request, instanceId
     reference,
     email: user.email,
     name: user.name ?? user.email,
-    successPath: `/proxies/return?reference=${reference}`,
+    successPath: `/proxies/return/${reference}`,
     cancelPath: `/proxies/cancelled?reference=${reference}`,
     metadata: { reference, kind: kind === "EXTEND" ? "proxy_extend" : "proxy_bandwidth" },
   });

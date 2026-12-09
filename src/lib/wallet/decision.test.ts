@@ -20,4 +20,8 @@ describe("deposit decisions", () => {
   it("rejects an unpaid session", () => {
     assert.equal(decideDeposit(pending, { paid: false, amount: "5000.00", currency: "NGN" }), "reject");
   });
+
+  it("posts a verified payment that arrives after the checkout expired", () => {
+    assert.equal(decideDeposit({ ...pending, status: "EXPIRED" }, { paid: true, amount: "5000.00", currency: "NGN" }), "post");
+  });
 });

@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       reference: txn.reference,
       email: user.email,
       name: user.name ?? user.email,
-      successPath: `/dashboard/wallet/return?reference=${txn.reference}`,
+      successPath: `/dashboard/wallet/return/${txn.reference}`,
       cancelPath: `/dashboard/wallet/cancelled?reference=${txn.reference}`,
       metadata: { reference: txn.reference, kind: "wallet_deposit" },
     });
