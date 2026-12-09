@@ -22,6 +22,9 @@ export default function Footer() {
 
           <div className="footer-col">
             <h4>Platform</h4>
+            <Link href="/proxies">Proxy shop</Link>
+            <Link href="/numbers">Virtual numbers</Link>
+            <Link href="/dashboard/wallet">Fund wallet</Link>
             <Link href="/services">Onboarding Services</Link>
             <Link href="/workers/apply">Become a Worker</Link>
             <Link href="/auth/register?role=owner">List an Account</Link>
