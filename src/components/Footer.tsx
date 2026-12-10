@@ -36,6 +36,8 @@ export default function Footer() {
             <Link href="/#how">How It Works</Link>
             <Link href="/#earnings">Earnings Model</Link>
             <Link href="/#faq">FAQ</Link>
+            <Link href="/academy">Academy</Link>
+            <Link href="/academy/ai-trainer">AI Trainer Course</Link>
             <Link href="/how-to-register">How to Register</Link>
             <Link href="/agent-referral">Agent Referral Programme</Link>
             <Link href="/creator-program">Creator Programme</Link>

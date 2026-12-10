@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -199,6 +200,30 @@ export default function AcademyPage() {
               <div className="ac-card-divider" />
               <div className="ac-card-stat"><span>$2K</span><small>top earner</small></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="ac-also" id="courses">
+        <div className="container">
+          <div className="ac-also-head">
+            <span className="ac-eyebrow">Academy</span>
+            <h2 className="ac-h2">Two ways to train.</h2>
+            <p className="ac-head-sub">The live cohort stays on this page. The self-paced AI Trainer Course is free.</p>
+          </div>
+          <div className="ac-also-grid">
+            <article className="ac-also-card">
+              <span className="badge badge-amber">Paid cohort · this page</span>
+              <h3>Outlier AI Mastery</h3>
+              <p>Two weeks of live training, a certificate, and placement support. ₦100,000.</p>
+              <a href="#enroll" className="btn btn-primary btn-sm">Enroll</a>
+            </article>
+            <article className="ac-also-card">
+              <span className="badge badge-green">Free</span>
+              <h3>AI Trainer Course</h3>
+              <p>20 classes, quizzes with explanations, and a 60-minute final exam. No payment.</p>
+              <Link href="/academy/ai-trainer" className="btn btn-outline btn-sm">Start the free course</Link>
+            </article>
           </div>
         </div>
       </section>
@@ -613,6 +638,17 @@ export default function AcademyPage() {
         .ac-cta-h { font-family: var(--font-display); font-size: clamp(26px, 4vw, 42px); font-weight: 800; color: #fff; letter-spacing: -.025em; margin-bottom: 14px; }
         .ac-cta-sub { color: #94A3B8; font-size: 17px; max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
         .ac-cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+        .ac-also { padding: 28px 0 8px; }
+        .ac-also-head { text-align: center; max-width: 640px; margin: 0 auto 22px; }
+        .ac-also-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 720px) { .ac-also-grid { grid-template-columns: 1fr; } }
+        .ac-also-card {
+          background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
+          padding: 22px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+        }
+        .ac-also-card h3 { font-family: var(--font-display); font-size: 22px; }
+        .ac-also-card p { color: var(--text-secondary); font-size: 14.5px; line-height: 1.6; }
       `}</style>
     </div>
   );

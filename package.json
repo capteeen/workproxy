@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/money.test.ts src/lib/billing/config.test.ts src/lib/billing/paid.test.ts src/lib/wallet/decision.test.ts src/lib/proxies/*.test.ts src/lib/numbers/*.test.ts",
+    "test": "tsx --test src/lib/money.test.ts src/lib/billing/config.test.ts src/lib/billing/paid.test.ts src/lib/wallet/decision.test.ts src/lib/proxies/*.test.ts src/lib/numbers/*.test.ts src/lib/academy/*.test.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^7.7.0",
     "bcryptjs": "^3.0.3",
+    "katex": "^0.19.1",
     "lucide-react": "^1.8.0",
     "next": "16.2.3",
     "next-auth": "^4.24.13",
@@ -23,7 +24,10 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
     "resend": "^6.11.0"
   },
   "devDependencies": {
