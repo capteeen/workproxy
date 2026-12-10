@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // PDF.js (via unpdf) and mammoth ship files the bundler should not rewrite.
+  serverExternalPackages: ["unpdf", "pdfjs-dist", "mammoth"],
   async redirects() {
     return [
       {
