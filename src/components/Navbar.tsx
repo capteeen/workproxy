@@ -15,7 +15,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="container">
         <div className="navbar-inner">
-          <Link href="/" className="navbar-logo">
+          <Link href={status === "authenticated" ? "/proxies" : "/"} className="navbar-logo">
             <img src="/logo.jpg" alt="Work Proxy Logo" style={{ width: 32, height: 32, borderRadius: 6, objectFit: 'cover' }} />
             <span className="logo-text" style={{ color: "var(--text-primary)" }}>Work Proxy</span>
           </Link>
@@ -32,7 +32,7 @@ export default function Navbar() {
 
           <div className="navbar-actions">
             {status === 'authenticated' ? (
-              <Link href={(session.user as any)?.role === 'admin' ? '/admin' : '/dashboard'} className="avatar-link">
+              <Link href={(session.user as any)?.role === 'admin' ? '/admin' : '/proxies'} className="avatar-link">
                 <div className="avatar avatar-sm" style={(session.user as any)?.role === 'admin' ? { background: "linear-gradient(135deg, #f59e0b, #f43f5e)" } : {}}>{initial}</div>
                 <span className="nav-link" style={{ fontWeight: 600 }}>
                   {(session.user as any)?.role === 'admin' ? 'Admin Panel' : 'My Dashboard'}
@@ -66,7 +66,7 @@ export default function Navbar() {
             <Link href="/blog" className="mobile-link" onClick={() => setMobileOpen(false)}>Blog</Link>
 
             {status === 'authenticated' ? (
-              <Link href={(session.user as any)?.role === 'admin' ? '/admin' : '/dashboard'} className="mobile-link" onClick={() => setMobileOpen(false)}>
+              <Link href={(session.user as any)?.role === 'admin' ? '/admin' : '/proxies'} className="mobile-link" onClick={() => setMobileOpen(false)}>
                 {(session.user as any)?.role === 'admin' ? 'Go to Admin Panel' : 'Go to Dashboard'} ({session.user?.name})
               </Link>
             ) : (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { useSession } from "next-auth/react";
 import { Eye, EyeOff } from "lucide-react";
 
 export function AuthShell({
@@ -12,10 +13,12 @@ export function AuthShell({
   aside: ReactNode;
   children: ReactNode;
 }) {
+  const { status } = useSession();
+  const home = status === "authenticated" ? "/proxies" : "/";
   return (
     <div className="wp-auth">
       <header className="wp-auth-bar">
-        <Link href="/" className="wp-auth-brand" aria-label="Work Proxy home">
+        <Link href={home} className="wp-auth-brand" aria-label="Work Proxy home">
           <Image src="/logo.jpg" alt="" width={28} height={28} />
           <span>Work Proxy</span>
         </Link>

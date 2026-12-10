@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminProxiesPage() {
   const session = await getServerSession(authOptions);
-  if (!session?.user || (session.user as { role?: string }).role !== "admin") redirect("/dashboard");
+  if (!session?.user || (session.user as { role?: string }).role !== "admin") redirect("/proxies");
   const [orders, policy] = await Promise.all([
     prisma.proxyOrder.findMany({ orderBy: { createdAt: "desc" }, take: 100, include: { proxies: true } }),
     getPricingPolicy(),

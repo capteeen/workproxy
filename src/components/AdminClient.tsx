@@ -163,7 +163,7 @@ export default function AdminClient({ adminData }: { adminData: AdminData }) {
       {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none" }}>
+          <Link href="/proxies" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none" }}>
             <img src="/logo.jpg" alt="Logo" style={{ width: 24, height: 24, borderRadius: 4, objectFit: 'cover' }} />
             <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "var(--accent-primary)" }}>
               Work Proxy

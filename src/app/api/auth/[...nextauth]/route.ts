@@ -2,6 +2,7 @@ import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { SIGNED_IN_HOME, signedInDestination } from "@/lib/signed-in-home";
 
 export const authOptions: NextAuthOptions = {
   session: {
@@ -48,6 +49,20 @@ export const authOptions: NextAuthOptions = {
     })
   ],
   callbacks: {
+    async redirect({ url, baseUrl }) {
+      let next = SIGNED_IN_HOME;
+      if (url.startsWith("/")) {
+        next = signedInDestination(url);
+      } else {
+        try {
+          const parsed = new URL(url);
+          if (parsed.origin === baseUrl) next = signedInDestination(`${parsed.pathname}${parsed.search}`);
+        } catch {
+          next = SIGNED_IN_HOME;
+        }
+      }
+      return `${baseUrl}${next}`;
+    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;

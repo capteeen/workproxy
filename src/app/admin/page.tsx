@@ -9,7 +9,7 @@ export default async function AdminPage() {
 
   // Security check: Only allow admins
   if (!session?.user || (session.user as any).role !== "admin") {
-    redirect("/dashboard");
+    redirect("/proxies");
   }
 
   // Fetch real platform data

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import { signedInDestination } from "@/lib/signed-in-home";
 import { AuthShell, PasswordField } from "../AuthShell";
 
 export default function LoginPage() {
@@ -35,10 +36,7 @@ export default function LoginPage() {
       }
 
       const next = new URLSearchParams(window.location.search).get("next");
-      const safe = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !next.includes("://")
-        ? next
-        : "/dashboard";
-      router.push(safe);
+      router.push(signedInDestination(next));
       router.refresh();
     } catch {
       setError("An unexpected error occurred.");
