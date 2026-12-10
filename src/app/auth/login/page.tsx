@@ -34,7 +34,12 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/dashboard");
+      const next = new URLSearchParams(window.location.search).get("next");
+      const safe = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !next.includes("://")
+        ? next
+        : "/dashboard";
+      router.push(safe);
+      router.refresh();
     } catch {
       setError("An unexpected error occurred.");
       setLoading(false);

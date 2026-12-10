@@ -1013,6 +1013,19 @@ export default function HomePage() {
         `}</style>
       </section>
 
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="card" style={{ display: "flex", justifyContent: "space-between", gap: 18, alignItems: "center", flexWrap: "wrap" }}>
+            <div>
+              <span className="badge badge-violet">Proxy shop</span>
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: 32, margin: "10px 0 8px" }}>Datacenter, residential, and mobile proxies</h2>
+              <p className="text-secondary">Pick a type and country, pay from your account wallet, and manage the proxies in one place.</p>
+            </div>
+            <Link href="/proxies" className="btn btn-primary">Browse proxies</Link>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="section">
         <div className="container" style={{ maxWidth: 780 }}>

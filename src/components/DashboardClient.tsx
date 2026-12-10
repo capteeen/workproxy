@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { signOut } from "next-auth/react";
 import {
   Key, LayoutDashboard, FolderOpen, ClipboardList, FileText,
-  Wallet, User, Search, Home, LogOut, Bell, MonitorPlay,
+  Wallet, User, Search, Home, LogOut, Bell, MonitorPlay, Phone,
   DollarSign, CalendarDays, Clock, TrendingUp
 } from "lucide-react";
 
@@ -30,6 +30,8 @@ export type DashboardData = {
   reports: any[];
   transactions: any[];
   notifications: any[];
+  fundingBalance?: string | null;
+  fundingCurrency?: string | null;
 };
 
 function DashboardContent({ workerData }: { workerData: DashboardData }) {
@@ -78,6 +80,23 @@ function DashboardContent({ workerData }: { workerData: DashboardData }) {
               {tab.charAt(0).toUpperCase() + tab.slice(1)}
             </button>
           ))}
+          <span className="sidebar-section-label" style={{ marginTop: 8 }}>Wallet</span>
+          <Link href="/dashboard/wallet" className="sidebar-link">
+            <span className="icon"><Wallet size={16} /></span>
+            Fund wallet
+          </Link>
+          <Link href="/dashboard/wallet/history" className="sidebar-link">
+            <span className="icon"><Clock size={16} /></span>
+            Transaction history
+          </Link>
+          <Link href="/proxies" className="sidebar-link">
+            <span className="icon"><MonitorPlay size={16} /></span>
+            Buy proxies
+          </Link>
+          <Link href="/numbers" className="sidebar-link">
+            <span className="icon"><Phone size={16} /></span>
+            Virtual numbers
+          </Link>
           <span className="sidebar-section-label" style={{ marginTop: 8 }}>Account</span>
           <Link href="/listings" className="sidebar-link">
             <span className="icon"><Search size={16} /></span>
@@ -357,6 +376,15 @@ function OverviewTab({ workerData }: { workerData: DashboardData }) {
   const d = workerData;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+      {d.fundingCurrency && (
+        <div className="card" style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+          <div>
+            <p className="text-sm text-muted">Account wallet</p>
+            <p style={{ fontFamily: "var(--font-display)", fontSize: 28 }}>{d.fundingBalance} {d.fundingCurrency}</p>
+          </div>
+          <Link href="/dashboard/wallet" className="btn btn-primary">Fund wallet</Link>
+        </div>
+      )}
       <div className="grid-4">
         <StatCard icon={<DollarSign size={20} />} label="Total Earned" value={`$${d.earnings.total}`} color="var(--accent-primary)" />
         <StatCard icon={<CalendarDays size={20} />} label="This Month" value={`$${d.earnings.thisMonth}`} color="#0099ff" />
@@ -515,6 +543,13 @@ function ReportsTab({ workerData }: { workerData: DashboardData }) {
 function WalletTab({ workerData }: { workerData: DashboardData }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      <div className="card" style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+        <div>
+          <p className="text-sm text-muted">Spending wallet</p>
+          <p style={{ fontFamily: "var(--font-display)", fontSize: 28 }}>{workerData.fundingBalance ?? "0.00"} {workerData.fundingCurrency ?? "NGN"}</p>
+        </div>
+        <Link href="/dashboard/wallet" className="btn btn-primary">Top up</Link>
+      </div>
       <div className="grid-3">
         <StatCard icon={<Wallet size={20} />} label="Available Balance" value={`$${workerData.earnings.total}`} color="var(--accent-primary)" />
         <StatCard icon={<Clock size={20} />} label="Pending Clearance" value={`$${workerData.earnings.pending}`} color="#f59e0b" />

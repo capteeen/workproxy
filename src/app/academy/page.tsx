@@ -2,9 +2,10 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BuyProduct from "@/components/shop/BuyProduct";
 import {
   GraduationCap, BookOpen, Award, Users, Clock, CheckCircle,
-  ArrowRight, Star, Zap, Target, Send, Phone,
+  ArrowRight, Star, Zap, Target, Phone,
   Brain, Code2, MessageSquare, TrendingUp, Shield,
   ChevronDown, ChevronUp, BadgeCheck, Flame
 } from "lucide-react";
@@ -113,24 +114,11 @@ const faqs = [
   { q: "How long does the course take?", a: "2 weeks of intensive daily training. Sessions are focused and practical — most students are assessment-ready by the end of week 2." },
   { q: "What happens after I finish?", a: "You sit the certification exam. Graduates get a certificate and direct placement access through Work Proxy's verified account network." },
   { q: "Will I definitely pass the Outlier assessment?", a: "We can't guarantee it 100%, but our 94% first-try pass rate speaks for itself. If you fail, we give you extra sessions at no charge." },
-  { q: "How is payment made?", a: "One-time ₦100,000 payment via bank transfer or USDT. After WhatsApp confirmation, you get immediate access to all materials." },
+  { q: "How is payment made?", a: "One-time ₦100,000. Pay from your Work Proxy wallet, or pay with a card through Bachs. Access is granted when the payment is confirmed. The wallet is funded by Bachs." },
 ];
 
 export default function AcademyPage() {
-  const [formData, setFormData] = useState({ fullName: "", email: "", phone: "", experience: "" });
-  const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const msg = `🎓 *WORK PROXY ACADEMY — OUTLIER AI ENROLMENT*%0A%0A*Name:* ${formData.fullName}%0A*Email:* ${formData.email}%0A*Phone:* ${formData.phone}%0A*Experience:* ${formData.experience || "None provided"}%0A%0ACourse: Outlier AI Mastery (2 weeks · ₦100,000)`;
-    window.open(`https://wa.me/2347076245153?text=${msg}`, "_blank");
-    setSubmitted(true);
-  };
 
   return (
     <div style={{ background: "var(--bg-primary)", minHeight: "100vh" }}>
@@ -308,7 +296,7 @@ export default function AcademyPage() {
           </div>
           <div className="ac-steps">
             {[
-              { n: "01", title: "Enroll & Pay", desc: "Fill the form below. Pay ₦100,000 via bank transfer or USDT. Instant access to all course materials." },
+              { n: "01", title: "Enroll & Pay", desc: "Pay ₦100,000 from your wallet or by card. Access is granted when Bachs confirms the payment." },
               { n: "02", title: "Train for 2 Weeks", desc: "Work through all modules at an intensive pace. Attend live sessions daily and submit practise tasks for feedback." },
               { n: "03", title: "Sit the Assessment", desc: "A real mock Outlier assessment under timed conditions. 1-on-1 feedback call with your trainer after." },
               { n: "04", title: "Get Certified & Placed", desc: "Receive your certificate. Get matched to a verified Outlier account through Work Proxy — skip the queue." },
@@ -352,53 +340,23 @@ export default function AcademyPage() {
             <span className="badge badge-amber reveal"><GraduationCap size={13} style={{ display: "inline", marginRight: 6 }} />Enrolment</span>
             <h2 className="ac-h2 reveal" style={{ ['--delay' as string]: '50ms' }}>Join the next cohort.</h2>
             <p className="ac-head-sub reveal" style={{ ['--delay' as string]: '100ms' }}>
-              Fill in your details below. You'll be taken to WhatsApp to confirm payment — then you're in.
+              Sign in and pay ₦100,000 from your wallet or by card. Course pages can check access with hasAccess.
             </p>
           </div>
-
-          {submitted ? (
-            <div className="ac-success reveal">
-              <div className="ac-success-icon"><CheckCircle size={52} /></div>
-              <h3>Application sent!</h3>
-              <p>Check your WhatsApp — our team will confirm your payment and send you access details within a few hours. Welcome to Work Proxy Academy 🎓</p>
-              <button className="btn btn-outline" onClick={() => setSubmitted(false)}>Submit another</button>
+          <div className="ac-form reveal" style={{ ['--delay' as string]: '120ms' }}>
+            <div className="ac-form-course">
+              <div className="ac-form-course-icon"><Target size={22} /></div>
+              <div>
+                <div className="ac-form-course-name">Outlier AI Mastery</div>
+                <div className="ac-form-course-meta">2 weeks · Live sessions · Certificate included</div>
+              </div>
+              <div className="ac-form-course-price">₦100,000</div>
             </div>
-          ) : (
-            <form className="ac-form reveal" style={{ ['--delay' as string]: '120ms' }} onSubmit={handleSubmit}>
-              <div className="ac-form-course">
-                <div className="ac-form-course-icon"><Target size={22} /></div>
-                <div>
-                  <div className="ac-form-course-name">Outlier AI Mastery</div>
-                  <div className="ac-form-course-meta">2 weeks · Live sessions · Certificate included</div>
-                </div>
-                <div className="ac-form-course-price">₦100,000</div>
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Full Name *</label>
-                <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} className="form-input" placeholder="Enter your full name" required />
-              </div>
-              <div className="form-group">
-                <label className="form-label">Email Address *</label>
-                <input type="email" name="email" value={formData.email} onChange={handleChange} className="form-input" placeholder="your@email.com" required />
-              </div>
-              <div className="form-group">
-                <label className="form-label">WhatsApp Number *</label>
-                <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className="form-input" placeholder="+234 XXX XXX XXXX" required />
-              </div>
-              <div className="form-group">
-                <label className="form-label">Any prior remote / freelance experience? <span className="text-muted" style={{ fontWeight: 400 }}>(optional)</span></label>
-                <textarea name="experience" value={formData.experience} onChange={handleChange} className="form-input" placeholder="Brief description or leave blank" rows={3} style={{ resize: "vertical" }} />
-              </div>
-
-              <button type="submit" className="btn btn-primary btn-lg w-full" style={{ justifyContent: "center", gap: 10 }}>
-                <Send size={17} /> Enroll via WhatsApp
-              </button>
-              <p style={{ textAlign: "center", fontSize: 12, color: "var(--text-muted)", marginTop: 8 }}>
-                You'll be redirected to WhatsApp to complete payment. One-time fee. No subscriptions.
-              </p>
-            </form>
-          )}
+            <BuyProduct productId="outlier-ai-mastery" returnPath="/academy" />
+            <p style={{ textAlign: "center", fontSize: 12, color: "var(--text-muted)", marginTop: 8 }}>
+              One-time fee. No subscriptions. Questions stay on WhatsApp.
+            </p>
+          </div>
         </div>
       </section>
 
