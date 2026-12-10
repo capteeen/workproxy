@@ -3,16 +3,12 @@ import { Bachs, webhooks, type WebhookEvent } from "@bachs/sdk";
 import { HttpError } from "@/lib/http";
 import { readEnv } from "@/lib/billing/config";
 import { interpretCheckout, type PaidCheckout } from "@/lib/billing/paid";
+import { bachsClientOptions } from "@/lib/billing/client";
 
 export function bachsClient(): Bachs {
   const apiKey = readEnv("BACHS_API_KEY");
   if (!apiKey) throw new Error("Bachs API key is not configured.");
-  const baseURL = readEnv("BACHS_API_BASE_URL");
-  return new Bachs({
-    apiKey,
-    ...(baseURL ? { baseURL } : {}),
-    logLevel: "warn",
-  });
+  return new Bachs(bachsClientOptions(apiKey));
 }
 
 export function verifyBachsWebhook(rawBody: string, headers: Headers): WebhookEvent {

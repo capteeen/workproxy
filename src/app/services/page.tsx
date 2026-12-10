@@ -2,11 +2,12 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BuyProduct from "@/components/shop/BuyProduct";
 import { useState } from "react";
 import { 
   Monitor, CheckCircle2, Circle, 
   ArrowRight, Shield, Zap, 
-  ChevronRight, BadgeCheck, MessageSquare, 
+  ChevronRight, BadgeCheck, 
   CreditCard, GraduationCap, UserPlus, 
   Briefcase, Sparkles
 } from "lucide-react";
@@ -80,23 +81,10 @@ export default function ServicesPage() {
   const currentPrice = managed ? selectedService.managedPrice : selectedService.selfPrice;
   const currentNote = managed ? selectedService.managedNote : selectedService.selfNote;
 
-  const handleBooking = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const message = `Hello Work Proxy, I want to book a service:
-
-*Service:* ${selectedService.title}
-*Price:* ${currentPrice}
-*Account Management:* ${managed ? "Yes — Work Proxy managing my account" : "No — standalone service"}
-*Platform:* ${formData.platform}
-*Name:* ${formData.name}
-*Email:* ${formData.email}
-
-Please provide payment details to proceed.`;
-
-    const whatsappUrl = `https://wa.me/2347076245153?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
-  };
+  const productId = selectedService.id === "training"
+    ? "training"
+    : `${selectedService.id}-${managed ? "managed" : "standalone"}`;
+  const note = `Platform: ${formData.platform}${formData.name ? ` · Name: ${formData.name}` : ""}${formData.email ? ` · Email: ${formData.email}` : ""}`;
 
   return (
     <div className="min-h-screen bg-primary">
@@ -177,11 +165,11 @@ Please provide payment details to proceed.`;
                     </div>
                     <div>
                       <h2 style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700 }}>Complete Your Booking</h2>
-                      <p className="text-sm text-muted">Submit your details to receive payment instructions on WhatsApp.</p>
+                      <p className="text-sm text-muted">Pay from your wallet or by card. The price is the one stored for this service.</p>
                     </div>
                   </div>
 
-                  <form onSubmit={handleBooking} className="svc-form">
+                  <form className="svc-form" onSubmit={(event) => event.preventDefault()}>
                     <div className="form-group">
                       <label className="form-label">Full Name</label>
                       <input 
@@ -235,11 +223,11 @@ Please provide payment details to proceed.`;
                       )}
                     </div>
 
-                    <button type="submit" className="btn btn-primary btn-lg w-full" style={{ justifyContent: "center", gap: 8, marginTop: 12 }}>
-                      <MessageSquare size={20} /> Book via WhatsApp
-                    </button>
+                    <div style={{ marginTop: 12 }}>
+                      <BuyProduct key={productId} productId={productId} note={note} returnPath="/services" />
+                    </div>
                     <p className="text-xs text-center text-muted" style={{ marginTop: 16 }}>
-                      🔒 Secure booking. Payment verified by Work Proxy admin.
+                      Card payments are confirmed by the Bachs webhook before access is granted.
                     </p>
                   </form>
                 </div>
