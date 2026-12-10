@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { SIGNED_IN_HOME } from "@/lib/signed-in-home";
 import { AuthShell, PasswordField } from "../AuthShell";
 
 function splitName(fullName: string) {
@@ -60,7 +61,7 @@ export default function RegisterPage() {
         return;
       }
 
-      router.push("/auth/login");
+      router.push(`/auth/login?next=${encodeURIComponent(SIGNED_IN_HOME)}`);
     } catch {
       setError("Network error. Please try again.");
       setLoading(false);

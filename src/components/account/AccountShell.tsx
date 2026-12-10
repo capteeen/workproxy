@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { signOut } from "next-auth/react";
 import {
-  CircleHelp, Gamepad2, Gift, Globe, GraduationCap, Hash, History, Menu, Monitor,
+  CircleHelp, FileText, Gamepad2, Gift, Globe, GraduationCap, Hash, History, LogOut, Menu, Monitor,
   Phone, Plus, Server, UserRound, Wallet,
 } from "lucide-react";
 import { formatMoney } from "@/lib/geo";
@@ -19,6 +20,7 @@ const NAV = [
   { href: "/rdp", label: "RDP servers", icon: Monitor, match: (path: string) => path.startsWith("/rdp") },
   { href: "/services", label: "Onboarding", icon: Gift, match: (path: string) => path.startsWith("/services") },
   { href: "/academy", label: "AI Training Master Class", icon: GraduationCap, match: (path: string) => path.startsWith("/academy") },
+  { href: "/cv", label: "Tailor your CV", icon: FileText, match: (path: string) => path === "/cv" || path.startsWith("/cv/") },
 ];
 
 function money(amount: string, currency: string) {
@@ -55,6 +57,7 @@ export default function AccountShell({
   const [open, setOpen] = useState(false);
   const fundActive = path.startsWith("/dashboard/wallet") && !path.includes("history");
   const historyActive = path.includes("/dashboard/wallet/history");
+  const profileActive = path === "/profile" || path.startsWith("/profile/");
   const initial = (user?.name || user?.email || "A").charAt(0).toUpperCase();
 
   const side = (
@@ -86,18 +89,28 @@ export default function AccountShell({
       </div>
       <div className={styles.group}>
         <p>MORE</p>
+        <Link href={user ? "/profile" : "/auth/login?next=/profile"} className={`${styles.link} ${profileActive ? styles.active : ""}`} onClick={() => setOpen(false)}>
+          <UserRound size={18} /> Profile
+        </Link>
         <Link href="/#faq" className={styles.link} onClick={() => setOpen(false)}>
           <CircleHelp size={18} /> Help Center
         </Link>
         <div className={styles.soon}><Gamepad2 size={18} /> Invite & Earn <em>Soon</em></div>
       </div>
-      <Link href={user ? "/dashboard" : "/auth/login"} className={styles.account} onClick={() => setOpen(false)}>
-        <span className={styles.avatar}>{user ? initial : <UserRound size={16} />}</span>
-        <span>
-          <b>{user ? "Account" : "Sign in"}</b>
-          <small>{user ? "Profile, orders, sign out" : "Open your Work Proxy account"}</small>
-        </span>
-      </Link>
+      <div className={styles.accountBlock}>
+        <Link href={user ? "/profile" : "/auth/login"} className={`${styles.account} ${profileActive ? styles.accountOn : ""}`} onClick={() => setOpen(false)}>
+          <span className={styles.avatar}>{user ? initial : <UserRound size={16} />}</span>
+          <span>
+            <b>{user ? (user.name || "Profile") : "Sign in"}</b>
+            <small>{user ? "Profile and sign out" : "Open your Work Proxy account"}</small>
+          </span>
+        </Link>
+        {user && (
+          <button type="button" className={styles.signOut} onClick={() => signOut({ callbackUrl: "/auth/login" })}>
+            <LogOut size={16} /> Sign out
+          </button>
+        )}
+      </div>
     </aside>
   );
 

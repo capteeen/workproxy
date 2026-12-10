@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { SIGNED_IN_HOME } from "@/lib/signed-in-home";
 import { Key, Camera, Fingerprint, Rocket, ArrowLeft, Check, Upload, Briefcase, User, Wifi, Mail } from "lucide-react";
 
 function SuccessModal({ email, onDone }: { email: string, onDone: () => void }) {
@@ -124,7 +125,7 @@ export default function WorkerApplyPage() {
           <span style={{ color: "var(--accent-primary)" }}>Work Proxy</span>
          </div>
 
-        {showSuccess && <SuccessModal email={form.email} onDone={() => router.push("/auth/login")} />}
+        {showSuccess && <SuccessModal email={form.email} onDone={() => router.push(`/auth/login?next=${encodeURIComponent(SIGNED_IN_HOME)}`)} />}
 
         {step === 0 && (
           <div className="card" style={{ animation: "fadeInUp 0.3s ease" }}>

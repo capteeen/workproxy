@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/dashboard",
+        destination: "/proxies",
+        permanent: true,
+      },
+      {
+        source: "/dashboard/overview",
+        destination: "/proxies",
+        permanent: true,
+      },
+      {
         source: "/academy/ai-trainer",
         destination: "/academy",
         permanent: true,

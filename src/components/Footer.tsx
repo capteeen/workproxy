@@ -28,7 +28,7 @@ export default function Footer() {
             <Link href="/services">Onboarding Services</Link>
             <Link href="/workers/apply">Become a Worker</Link>
             <Link href="/auth/register?role=owner">List an Account</Link>
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/proxies">Dashboard</Link>
           </div>
 
           <div className="footer-col">

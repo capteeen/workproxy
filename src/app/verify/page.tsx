@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
+import { SIGNED_IN_HOME } from '@/lib/signed-in-home';
 
 export default async function VerifyPage({ searchParams }: { searchParams: Promise<{ token: string }> }) {
   const { token } = await searchParams;
@@ -47,6 +48,5 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
     console.log("Token already deleted or race condition.");
   }
 
-  // Verification successful! Send them to login (or dashboard if we wanted to auto-login, but login is safer)
-  redirect('/auth/login?verified=true');
+  redirect(`/auth/login?verified=true&next=${encodeURIComponent(SIGNED_IN_HOME)}`);
 }

@@ -71,8 +71,8 @@
 .soon { color: #a8a29e; cursor: default; }
 .soon em { margin-left: auto; font-style: normal; font-size: 11px; }
 
+.accountBlock { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
 .account {
-  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -82,6 +82,21 @@
   border-radius: 16px;
   text-decoration: none;
   color: inherit;
+}
+.accountOn { border-color: var(--orange); background: var(--orange-soft); }
+.signOut {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #be123c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px 2px;
+  cursor: pointer;
 }
 
 .avatar {
@@ -241,6 +256,24 @@
 .presetOn { border-color: var(--orange); background: var(--orange-soft); color: var(--orange); }
 .pay { width: 100%; border: 0; background: var(--orange); color: white; border-radius: 14px; padding: 16px; font-weight: 800; font-size: 16px; cursor: pointer; }
 .pay:disabled { opacity: 0.5; cursor: not-allowed; }
+.profileForm { display: flex; flex-direction: column; gap: 14px; }
+.profileForm label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #57534e; }
+.profileForm input, .profileForm textarea {
+  border: 1.5px solid #efeae4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  background: white;
+  color: var(--ink);
+}
+.profileForm textarea { resize: vertical; min-height: 88px; }
+.profileForm input:disabled { background: #f6f4f1; color: #8a8178; }
+.skillRow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.skillRow button { border: 0; cursor: pointer; }
+.skillAdd { display: flex; gap: 8px; align-items: center; }
+.skillAdd input { flex: 1; border: 1.5px solid #efeae4; border-radius: 12px; padding: 10px 12px; font: inherit; }
+.save { align-self: flex-start; border: 0; background: var(--orange); color: white; border-radius: 12px; padding: 12px 16px; font-weight: 800; cursor: pointer; }
+.save:disabled { opacity: 0.6; cursor: not-allowed; }
 .note { background: #eff6ff; color: #1e40af; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
 .error { color: #b91c1c; font-size: 14px; margin-bottom: 10px; }
 
