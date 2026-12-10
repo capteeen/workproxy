@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle, Clock, GraduationCap } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Markdown } from "@/components/academy/Markdown";
 import BuyProduct from "@/components/shop/BuyProduct";
+import { PriceOffer } from "@/components/shop/PriceOffer";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Heading } from "@/components/ui/Heading";
 import styles from "@/components/academy/academy.module.css";
 import { hasAccess } from "@/lib/shop/access";
+import { loadCatalogOffer } from "@/lib/shop/catalog-price";
 import {
   COURSE_NAME,
-  COURSE_PRICE_LABEL,
   MASTERCLASS_PRODUCT_ID,
   TRAINER_CREDITS,
   TRAINER_EXAM,
@@ -24,7 +26,7 @@ import { loadViewer } from "@/lib/academy/progress";
 
 export const dynamic = "force-dynamic";
 
-const description = `${COURSE_NAME}: 20 classes, quizzes, and a 60-minute exam. Module 1 is free. The rest is ${COURSE_PRICE_LABEL}.`;
+const description = `${COURSE_NAME}: 20 classes, quizzes, and a 60-minute exam. Module 1 is free. The rest of the class is discounted.`;
 
 export const metadata: Metadata = {
   title: COURSE_NAME,
@@ -36,27 +38,31 @@ export const metadata: Metadata = {
 export default async function AcademyPage() {
   const { userId, progress } = await loadViewer();
   const owned = userId ? await hasAccess(userId, MASTERCLASS_PRODUCT_ID).catch(() => false) : false;
+  const offer = await loadCatalogOffer(MASTERCLASS_PRODUCT_ID);
   const parts = modulesByPart();
   const completed = new Set(progress?.completed ?? []);
   const doneCount = course.modules.filter((item) => completed.has(item.slug)).length;
 
   return (
     <div className={styles.page}>
-      <Navbar />
       <header className={styles.hero}>
         <div className={styles.heroInner}>
           <div>
-            <div className={styles.kicker}>
-              <span className="badge badge-amber">{COURSE_PRICE_LABEL}</span>
-              <span className="badge badge-green">Module 1 free</span>
-              <span className="badge badge-blue">Edition {course.edition}</span>
-            </div>
-            <h1 className={styles.h1}>{COURSE_NAME}</h1>
-            <p className={styles.lede}>{course.disclaimer}</p>
+            <Heading
+              title={COURSE_NAME}
+              lede={course.disclaimer}
+              eyebrow={
+                <>
+                  <PriceOffer offer={offer} size="sm" />
+                  <span className="badge badge-green">Module 1 free</span>
+                  <span className="badge badge-blue">Edition {course.edition}</span>
+                </>
+              }
+            />
             <div className={styles.actions}>
-              <a href="#classes" className="btn btn-primary btn-lg">Browse classes</a>
-              <Link href={TRAINER_EXAM} className="btn btn-outline btn-lg">Final exam</Link>
-              <Link href={TRAINER_CREDITS} className="btn btn-ghost btn-lg">Credits</Link>
+              <Button href="#classes">Browse classes</Button>
+              <Button href={TRAINER_EXAM} variant="ghost">Final exam</Button>
+              <Button href={TRAINER_CREDITS} variant="ghost">Credits</Button>
             </div>
             {userId && progress && (
               <div className={styles.progress}>
@@ -92,15 +98,16 @@ export default async function AcademyPage() {
         ))}
 
         <section className={styles.section} id="buy">
-          <div className={styles.card}>
-            <h2 className={styles.h2}>{COURSE_PRICE_LABEL}</h2>
+          <Card>
+            <h2 className={styles.h2}>Buy the class</h2>
+            <PriceOffer offer={offer} />
             <p className={styles.sub}>
               {owned
                 ? "This account has the master class. Every class, quiz, and the exam are open."
-                : "Module 1 is a free preview. The other 19 classes, their quizzes, and the final exam are ₦250. Pay from your wallet or by card."}
+                : "Module 1 is a free preview. The other 19 classes, their quizzes, and the final exam are discounted. Pay from your wallet or by card."}
             </p>
             <BuyProduct productId={MASTERCLASS_PRODUCT_ID} returnPath={TRAINER_HOME} />
-          </div>
+          </Card>
         </section>
 
         <section id="classes" className={styles.section}>
@@ -135,28 +142,27 @@ export default async function AcademyPage() {
         </section>
 
         <section className={styles.section}>
-          <div className={styles.card}>
+          <Card>
             <span className="badge badge-violet"><GraduationCap size={13} /> Exam</span>
             <h2 className={styles.h2}>Final exam</h2>
             <p className={styles.sub}>
               {course.finalExam.timeLimitMinutes} minutes. Pass mark {course.finalExam.passMark.passPoints} of {course.finalExam.passMark.totalPoints} ({course.finalExam.passMark.percent}%).
             </p>
             <p className={styles.sub}>{course.finalExam.passMark.rule}</p>
-            <Link href={TRAINER_EXAM} className="btn btn-primary">Start the exam</Link>
-          </div>
+            <Button href={TRAINER_EXAM}>Start the exam</Button>
+          </Card>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.card}>
+          <Card>
             <h2 className={styles.h2}>Credits</h2>
             <p className={styles.sub}>
               Every photograph, paper figure, and screenshot has a caption and a credit under the image. The full source list and licences are on one page.
             </p>
-            <Link href={TRAINER_CREDITS} className="btn btn-outline">Sources and licences</Link>
-          </div>
+            <Button href={TRAINER_CREDITS} variant="ghost">Sources and licences</Button>
+          </Card>
         </section>
       </div>
-      <Footer />
     </div>
   );
 }

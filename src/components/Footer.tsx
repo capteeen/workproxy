@@ -62,7 +62,7 @@ export default function Footer() {
 
       <style>{`
         .footer {
-          background: #f8fafc;
+          background: var(--bg-secondary);
           border-top: 1px solid var(--border);
           padding: 64px 0 32px;
           margin-top: 40px;

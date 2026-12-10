@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, CheckCircle, Clock } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Markdown } from "@/components/academy/Markdown";
 import { ModuleQuiz } from "@/components/academy/ModuleQuiz";
 import { Paywall } from "@/components/academy/Paywall";
@@ -49,7 +47,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     return (
       <Paywall
         title={lesson.title}
-        detail="This class is part of the AI Training Master Class. Module 1 is the free preview. Pay ₦250 to open this class, its quiz, and the exam."
+        detail="This class is part of the AI Training Master Class. Module 1 is the free preview. Buy the class to open this lesson, its quiz, and the exam."
       />
     );
   }
@@ -60,7 +58,6 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className={styles.page}>
-      <Navbar />
       <div className={styles.wrap}>
         <div className={styles.narrow}>
           <Link href={TRAINER_HOME} className={styles.back}><ArrowLeft size={15} /> All classes</Link>
@@ -189,7 +186,6 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           </nav>
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

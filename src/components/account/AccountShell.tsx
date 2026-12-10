@@ -169,7 +169,6 @@ export default function AccountShell({
           </section>
         </aside>
       )}
-      <a className={styles.help} href="https://wa.me/2347076245153" target="_blank" rel="noreferrer"><CircleHelp size={16} /> Help</a>
     </div>
   );
 }

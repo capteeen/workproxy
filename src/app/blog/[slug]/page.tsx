@@ -254,7 +254,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         .bp-hero-img-wrap { position: absolute; inset: 0; overflow: hidden; }
         .bp-hero-img { width: 100%; height: 100%; object-fit: cover; }
         .bp-hero-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,11,20,0.92) 0%, rgba(7,11,20,0.5) 60%, rgba(7,11,20,0.2) 100%); }
-        .bp-hero-gradient { position: absolute; inset: 0; background: linear-gradient(135deg, #0B1220 0%, #1E1B4B 60%, #0B1120 100%); }
+        .bp-hero-gradient { position: absolute; inset: 0; background: var(--bg-dark); }
         .bp-hero-dots { position: absolute; inset: 0; background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.07) 1px, transparent 0); background-size: 28px 28px; }
 
         .bp-hero-content { position: relative; padding-bottom: 52px; padding-top: 80px; max-width: 820px; }

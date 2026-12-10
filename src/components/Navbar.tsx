@@ -17,7 +17,7 @@ export default function Navbar() {
         <div className="navbar-inner">
           <Link href={status === "authenticated" ? "/proxies" : "/"} className="navbar-logo">
             <img src="/logo.jpg" alt="Work Proxy Logo" style={{ width: 32, height: 32, borderRadius: 6, objectFit: 'cover' }} />
-            <span className="logo-text" style={{ color: "var(--text-primary)" }}>Work Proxy</span>
+            <span className="logo-text">Work <span className="logo-accent">Proxy</span></span>
           </Link>
 
           <div className="navbar-links">
@@ -85,7 +85,7 @@ export default function Navbar() {
           top: 0;
           z-index: 100;
           border-bottom: 1px solid var(--border);
-          background: rgba(255, 255, 255, 0.85);
+          background: color-mix(in srgb, var(--bg-secondary) 92%, transparent);
           backdrop-filter: blur(20px) saturate(140%);
           -webkit-backdrop-filter: blur(20px) saturate(140%);
           box-shadow: 0 4px 16px rgba(0,0,0,0.02);
@@ -107,9 +107,11 @@ export default function Navbar() {
         .logo-text {
           font-family: var(--font-display);
           font-size: 20px;
-          font-weight: 700;
+          font-weight: 800;
+          letter-spacing: -0.03em;
           color: var(--text-primary);
         }
+        .logo-accent { color: var(--accent-primary); }
         .navbar-links {
           display: flex;
           align-items: center;

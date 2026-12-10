@@ -1,12 +1,13 @@
 .page {
-  background: var(--bg-primary);
-  min-height: 100vh;
+  background: transparent;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .wrap {
   width: min(1120px, 100%);
   margin: 0 auto;
-  padding: 28px 16px 72px;
+  padding: 8px 0 48px;
 }
 
 .narrow {
@@ -15,19 +16,13 @@
 }
 
 .hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border);
-  padding: 36px 0 28px;
+  padding: 0 0 8px;
 }
 
 .heroInner {
-  width: min(1120px, 100%);
-  margin: 0 auto;
-  padding: 0 16px;
+  width: 100%;
   display: grid;
-  gap: 22px;
+  gap: 8px;
 }
 
 @media (min-width: 880px) {
@@ -66,10 +61,7 @@
 }
 
 .grad {
-  background: var(--grad-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-primary);
 }
 
 .lede {
@@ -126,7 +118,7 @@
 .bar span {
   display: block;
   height: 100%;
-  background: var(--grad-primary);
+  background: var(--accent-primary);
 }
 
 .section {
@@ -644,6 +636,9 @@ a.moduleCard:hover {
   border-radius: 0 12px 12px 0;
 }
 .md :global(.academy-table-wrap) {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   margin: 0.9em 0;
   -webkit-overflow-scrolling: touch;

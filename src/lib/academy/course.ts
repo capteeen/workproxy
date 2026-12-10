@@ -9,7 +9,6 @@ export const TRAINER_EXAM = "/academy/exam";
 export const TRAINER_CREDITS = "/academy/credits";
 
 export const COURSE_NAME = "AI Training Master Class";
-export const COURSE_PRICE_LABEL = "₦250";
 export const MASTERCLASS_PRODUCT_ID = "ai-training-masterclass";
 
 export function lessonPath(slug: string): string {

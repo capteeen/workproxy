@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import SignedInFrame from "@/components/account/SignedInFrame";
+import { Card } from "@/components/ui/Card";
 import { currentUser } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { formatMoney } from "@/lib/geo";
@@ -22,8 +24,8 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
     CANCELLED: "This order was cancelled.",
   };
   return (
-    <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#f6f4f1", padding: 24 }}>
-      <section style={{ background: "white", borderRadius: 24, padding: 32, maxWidth: 520 }}>
+    <SignedInFrame>
+      <Card>
         <p style={{ color: "#2563eb", fontWeight: 800, letterSpacing: "0.08em", fontSize: 12 }}>ORDER</p>
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: 36 }}>{order.serviceLabel}</h1>
         <p style={{ margin: "8px 0" }}>{formatMoney(order.sellAmount, order.sellCurrency)}</p>
@@ -33,7 +35,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           <Link href="/proxies/mine">My proxies</Link>
           <Link href="/proxies">Buy another</Link>
         </div>
-      </section>
-    </main>
+      </Card>
+    </SignedInFrame>
   );
 }

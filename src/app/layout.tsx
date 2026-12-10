@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { HelpButton } from "@/components/ui/HelpButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://workproxy.fun"),
@@ -38,6 +39,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Providers>{children}</Providers>
+        <HelpButton />
       </body>
     </html>
   );

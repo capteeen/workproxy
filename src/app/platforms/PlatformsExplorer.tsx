@@ -137,7 +137,7 @@ export default function PlatformsExplorer() {
 
       <style>{`
         .pf-page {
-          background: #eef2ff;
+          background: var(--bg-primary);
           min-height: 100vh;
         }
         .pf-sr {
@@ -152,11 +152,8 @@ export default function PlatformsExplorer() {
           border: 0;
         }
         .pf-hero {
-          background:
-            radial-gradient(ellipse 70% 80% at 100% -10%, rgba(37, 99, 235, 0.35), transparent 55%),
-            radial-gradient(ellipse 50% 70% at 0% 110%, rgba(124, 58, 237, 0.28), transparent 50%),
-            linear-gradient(180deg, #070b14 0%, #10182d 100%);
-          color: #fff;
+          background: transparent;
+          color: var(--text-primary);
           padding: 56px 0 52px;
         }
         .pf-eyebrow {
@@ -166,9 +163,9 @@ export default function PlatformsExplorer() {
           margin-bottom: 16px;
           padding: 6px 12px 6px 10px;
           border-radius: 999px;
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          color: rgba(255, 255, 255, 0.78);
+          background: #fff;
+          border: 1px solid var(--border);
+          color: var(--accent-primary);
           font-size: 12px;
           font-weight: 700;
           letter-spacing: 0.14em;
@@ -176,22 +173,19 @@ export default function PlatformsExplorer() {
         }
         .pf-hero h1 {
           max-width: 740px;
-          color: #fff;
+          color: var(--text-primary);
           font-size: clamp(40px, 5.4vw, 60px);
           line-height: 1.02;
           letter-spacing: -0.035em;
           font-weight: 800;
         }
         .pf-hero h1 span {
-          background: linear-gradient(90deg, #93c5fd 0%, #c4b5fd 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
+          color: var(--accent-primary);
         }
         .pf-lead {
           max-width: 620px;
           margin-top: 16px;
-          color: rgba(226, 232, 240, 0.82);
+          color: var(--text-secondary);
           font-size: 16.5px;
           line-height: 1.6;
         }
