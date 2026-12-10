@@ -4,18 +4,11 @@ import type { ClientQuestion, Course, CourseModule, QuizQuestion } from "./types
 
 export const course = raw as Course;
 
-/** Catalog id for a future hasAccess(userId, productId) check. The course is free. */
-export const AI_TRAINER_PRODUCT_ID = "ai-trainer";
-
-export function moduleProductId(slug: string): string {
-  return `${AI_TRAINER_PRODUCT_ID}:${slug}`;
-}
-
-export const TRAINER_HOME = "/academy/ai-trainer";
-export const TRAINER_EXAM = `${TRAINER_HOME}/exam`;
+export const TRAINER_HOME = "/academy";
+export const TRAINER_EXAM = "/academy/exam";
 
 export function lessonPath(slug: string): string {
-  return `${TRAINER_HOME}/${slug}`;
+  return `/academy/${slug}`;
 }
 
 const bySlug = new Map(course.modules.map((module) => [module.slug, module]));

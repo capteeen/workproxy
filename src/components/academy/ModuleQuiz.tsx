@@ -177,7 +177,7 @@ export function ModuleQuiz({
           <p>{summary.saved ? "Score saved, and this class is marked complete." : "Sign in to save this score and mark the class complete."}</p>
         )}
         {summary && !summary.saved && (
-          <p><Link href={`/auth/login?next=${encodeURIComponent(`/academy/ai-trainer/${moduleSlug}`)}`} style={{ color: "white", textDecoration: "underline" }}>Sign in</Link></p>
+          <p><Link href={`/auth/login?next=${encodeURIComponent(`/academy/${moduleSlug}`)}`} style={{ color: "white", textDecoration: "underline" }}>Sign in</Link></p>
         )}
       </div>
       {error && <p className={styles.error}>{error}</p>}

@@ -5,10 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { FinalExam } from "@/components/academy/FinalExam";
 import { Markdown } from "@/components/academy/Markdown";
-import { Locked } from "@/components/academy/Locked";
 import styles from "@/components/academy/academy.module.css";
-import { isLocked } from "@/lib/academy/access";
-import { TRAINER_EXAM, TRAINER_HOME, course, moduleProductId, presentQuestion } from "@/lib/academy/course";
+import { TRAINER_EXAM, TRAINER_HOME, course, presentQuestion } from "@/lib/academy/course";
 import { loadViewer } from "@/lib/academy/progress";
 
 export const dynamic = "force-dynamic";
@@ -20,10 +18,6 @@ export const metadata: Metadata = {
 
 export default async function ExamPage() {
   const { userId, progress } = await loadViewer();
-  if (await isLocked(userId, moduleProductId("exam"))) {
-    return <Locked title="Final exam" />;
-  }
-
   const exam = course.finalExam;
 
   return (

@@ -28,9 +28,10 @@ model User {
   matches       Match[]
   notifications Notification[]
   blogPosts     BlogPost[]
-  proxyOrders    ProxyOrder[]
-  wallet         Wallet?
-  virtualNumbers VirtualNumber[]
+  proxyOrders           ProxyOrder[]
+  wallet                Wallet?
+  virtualNumbers        VirtualNumber[]
+  productPurchases      ProductPurchase[]
   academyLessonProgress AcademyLessonProgress[]
   academyQuizAttempts   AcademyQuizAttempt[]
   academyExamAttempts   AcademyExamAttempt[]
@@ -390,11 +391,52 @@ model VirtualNumber {
   paymentStatus     String
   demo              Boolean   @default(false)
   reference         String    @unique
+  checkoutId        String?   @unique
   expiresAt         DateTime?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
   @@index([userId, createdAt])
+  @@index([status])
+}
+
+// One-off products sold through Bachs or the Bachs-funded wallet.
+// Course pages call hasAccess(userId, id). id is a stable slug.
+model CatalogProduct {
+  id          String            @id
+  kind        String
+  title       String
+  summary     String            @default("")
+  amount      String
+  currency    String            @default("NGN")
+  active      Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  purchases   ProductPurchase[]
+
+  @@index([kind, active])
+}
+
+model ProductPurchase {
+  id            String         @id @default(uuid())
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId     String
+  product       CatalogProduct @relation(fields: [productId], references: [id])
+  reference     String         @unique
+  checkoutId    String?        @unique
+  amount        String
+  currency      String
+  method        String
+  status        String         @default("open")
+  paymentStatus String?
+  note          String?
+  grantedAt     DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([userId, productId])
+  @@index([userId, productId, paymentStatus])
   @@index([status])
 }
 

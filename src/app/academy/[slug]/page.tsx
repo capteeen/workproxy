@@ -6,9 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Markdown } from "@/components/academy/Markdown";
 import { ModuleQuiz } from "@/components/academy/ModuleQuiz";
-import { Locked } from "@/components/academy/Locked";
 import styles from "@/components/academy/academy.module.css";
-import { isLocked } from "@/lib/academy/access";
 import { academyImageSrc } from "@/lib/academy/render";
 import {
   TRAINER_EXAM,
@@ -17,7 +15,6 @@ import {
   getModule,
   lessonPath,
   moduleNeighbors,
-  moduleProductId,
   presentQuestion,
   unplacedImages,
 } from "@/lib/academy/course";
@@ -41,10 +38,6 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (!lesson) notFound();
 
   const { userId, progress } = await loadViewer();
-  if (await isLocked(userId, moduleProductId(lesson.slug))) {
-    return <Locked title={lesson.title} />;
-  }
-
   const { prev, next } = moduleNeighbors(lesson.slug);
   const quizScore = progress?.quizzes[lesson.slug];
   const finished = progress?.completed.includes(lesson.slug) ?? false;

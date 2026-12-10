@@ -8,6 +8,8 @@ import { cleanReference } from "@/lib/billing/paid";
 import { applyVerifiedDeposit, expireDeposit } from "@/lib/wallet/service";
 import { fulfilPaidOrder } from "@/lib/proxies/fulfilment";
 import { runPaidAddon } from "@/lib/proxies/addon";
+import { expireProductPurchase, settleProductPurchase } from "@/lib/shop/purchase";
+import { expireNumberCheckout, settleNumberPayment } from "@/lib/numbers/purchase";
 
 export class RetryError extends Error {
   constructor() {
@@ -21,20 +23,80 @@ function text(data: Record<string, unknown> | null, key: string): string | null 
   return typeof value === "string" ? value : null;
 }
 
-async function lookupReference(reference: string): Promise<{ known: boolean; checkoutId: string | null }> {
+async function lookupReference(reference: string): Promise<{ known: boolean; checkoutId: string | null; awaiting: boolean }> {
   if (reference.startsWith("wal_")) {
     const row = await prisma.walletTransaction.findUnique({ where: { reference } });
-    return { known: row != null, checkoutId: row?.checkoutId ?? null };
+    return {
+      known: row != null,
+      checkoutId: row?.checkoutId ?? null,
+      awaiting: row?.status === "PENDING" || row?.status === "EXPIRED",
+    };
+  }
+  if (reference.startsWith("buy_")) {
+    const row = await prisma.productPurchase.findUnique({ where: { reference } });
+    return {
+      known: row != null,
+      checkoutId: row?.checkoutId ?? null,
+      awaiting: row?.paymentStatus == null && row?.status === "open",
+    };
+  }
+  if (reference.startsWith("num_")) {
+    const row = await prisma.virtualNumber.findUnique({ where: { reference } });
+    return {
+      known: row != null,
+      checkoutId: row?.checkoutId ?? null,
+      awaiting: row?.status === "AWAITING_PAYMENT" || row?.status === "EXPIRED" || row?.status === "PROVISIONING",
+    };
   }
   const row = await prisma.proxyPayment.findUnique({ where: { reference } });
-  return { known: row != null, checkoutId: row?.checkoutId ?? null };
+  return {
+    known: row != null,
+    checkoutId: row?.checkoutId ?? null,
+    awaiting: row?.paymentStatus == null && row?.status === "open",
+  };
 }
 
 async function referenceForCheckout(checkoutId: string): Promise<string | null> {
   const wallet = await prisma.walletTransaction.findUnique({ where: { checkoutId } });
   if (wallet) return wallet.reference;
+  const purchase = await prisma.productPurchase.findUnique({ where: { checkoutId } });
+  if (purchase) return purchase.reference;
+  const number = await prisma.virtualNumber.findUnique({ where: { checkoutId } });
+  if (number) return number.reference;
   const payment = await prisma.proxyPayment.findUnique({ where: { checkoutId } });
   return payment?.reference ?? null;
+}
+
+async function settleReference(ref: string, paid: { paid: boolean; amount: string; currency: string }, checkoutId: string) {
+  if (ref.startsWith("wal_")) {
+    await applyVerifiedDeposit(ref, paid, checkoutId);
+    return;
+  }
+  if (ref.startsWith("buy_")) {
+    await settleProductPurchase(ref, paid, checkoutId);
+    return;
+  }
+  if (ref.startsWith("num_")) {
+    await settleNumberPayment(ref, paid, checkoutId);
+    return;
+  }
+  await settleProxyPayment(ref, paid, checkoutId);
+}
+
+async function expireReference(ref: string) {
+  if (ref.startsWith("wal_")) {
+    await expireDeposit(ref);
+    return;
+  }
+  if (ref.startsWith("buy_")) {
+    await expireProductPurchase(ref);
+    return;
+  }
+  if (ref.startsWith("num_")) {
+    await expireNumberCheckout(ref);
+    return;
+  }
+  await expireProxyPayment(ref);
 }
 
 async function checkoutIdFor(reference: string | null): Promise<string | null> {
@@ -90,8 +152,7 @@ export async function handleBachsEvent(event: WebhookEvent) {
   }
   if (event.type === "checkout.expired") {
     const ref = reference ?? (checkoutId ? cleanReference(await referenceForCheckout(checkoutId)) : null);
-    if (ref?.startsWith("wal_")) await expireDeposit(ref);
-    else if (ref) await expireProxyPayment(ref);
+    if (ref) await expireReference(ref);
     return;
   }
   if (event.type !== "checkout.completed" && event.type !== "collection.succeeded") return;
@@ -99,7 +160,7 @@ export async function handleBachsEvent(event: WebhookEvent) {
   if (!id && reference) {
     const found = await lookupReference(reference);
     if (found.checkoutId) id = found.checkoutId;
-    else if (found.known) throw new RetryError();
+    else if (found.known && found.awaiting) throw new RetryError();
   }
   if (!id) return;
   const paid = await readPaidCheckout(id);
@@ -108,11 +169,7 @@ export async function handleBachsEvent(event: WebhookEvent) {
   if (sessionReference && reference && sessionReference !== reference) return;
   const ref = sessionReference ?? reference;
   if (!ref) return;
-  if (ref.startsWith("wal_")) {
-    await applyVerifiedDeposit(ref, paid, id);
-    return;
-  }
-  await settleProxyPayment(ref, paid, id);
+  await settleReference(ref, paid, id);
 }
 
 export async function confirmCheckoutReference(reference: string) {
@@ -128,7 +185,7 @@ export async function confirmCheckoutReference(reference: string) {
     const result = await applyVerifiedDeposit(ref, paid, checkoutId);
     return { state: result };
   }
-  await settleProxyPayment(ref, paid, checkoutId);
+  await settleReference(ref, paid, checkoutId);
   return { state: "posted" as const };
 }
 

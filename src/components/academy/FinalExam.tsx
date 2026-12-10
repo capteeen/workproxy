@@ -299,7 +299,7 @@ export function FinalExam({
       {phase === "result" && (
         <div className={styles.row}>
           <button type="button" className="btn btn-outline" onClick={retake}>Retake exam</button>
-          <Link href="/academy/ai-trainer" className="btn btn-ghost">Back to classes</Link>
+          <Link href="/academy" className="btn btn-ghost">Back to classes</Link>
         </div>
       )}
     </div>
