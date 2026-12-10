@@ -6,6 +6,7 @@ export const course = raw as Course;
 
 export const TRAINER_HOME = "/academy";
 export const TRAINER_EXAM = "/academy/exam";
+export const TRAINER_CREDITS = "/academy/credits";
 
 export function lessonPath(slug: string): string {
   return `/academy/${slug}`;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { course, getModule, modulesByPart } from "./course";
-import { academyImageSrc, renderMarkdown } from "./render";
+import { academyImageSrc, renderMarkdown, splitImageText } from "./render";
 import { examOutcome, examWithinTime, gradeQuiz, parseWrittenScore, scoreMcq, WRITTEN_POINT_MINIMUM, WRITTEN_POINT_MAX } from "./score";
 
 describe("academy scoring", () => {
@@ -79,20 +79,32 @@ describe("academy course content", () => {
     assert.equal(slugs.size, 20);
   });
 
-  it("rewrites lesson images and renders module 15 maths", () => {
-    assert.equal(academyImageSrc("images/fig_m15_math_steps.png"), "/academy/images/fig_m15_math_steps.png");
+  it("rewrites lesson images, shows credits, and renders module 15 maths", () => {
+    assert.equal(academyImageSrc("images/mock_m15_math.jpg"), "/academy/images/mock_m15_math.jpg");
     const stem = getModule("stem-and-latex-math-solving");
     assert.ok(stem);
     const html = renderMarkdown(stem.lesson);
     assert.match(html, /katex/);
-    assert.match(html, /src="\/academy\/images\/fig_m15_math_steps\.png"/);
+    assert.match(html, /src="\/academy\/images\/mock_m15_math\.jpg"/);
+    assert.match(html, /class="academy-caption"/);
+    assert.match(html, /class="academy-credit"/);
+    assert.match(html, /Illustrative mockup/);
     assert.match(html, /unbalanced/);
     for (const item of course.modules) {
       const lesson = renderMarkdown(item.lesson);
       assert.ok(lesson.length > 80);
       assert.equal(lesson.includes('src="images/'), false);
+      const images = item.lesson.match(/!\[[^\]]*\]\(images\/[^)]+\)/g) ?? [];
+      const figures = lesson.match(/<figure class="academy-figure">/g) ?? [];
+      assert.equal(figures.length, images.length);
     }
-    const exam = renderMarkdown(course.finalExam.intro);
-    assert.match(exam, /src="\/academy\/images\/fig_exam_workflow\.png"/);
+    for (const section of [...course.intro, ...course.appendix]) {
+      for (const alt of section.markdown.matchAll(/!\[([^\]]*)\]\(images\/[^)]+\)/g)) {
+        const parts = splitImageText(alt[1]);
+        assert.ok(parts.caption.length > 0);
+        assert.ok(parts.credit);
+      }
+    }
+    assert.equal(renderMarkdown(course.finalExam.intro).includes("fig_exam_workflow"), false);
   });
 });

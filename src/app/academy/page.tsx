@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Markdown } from "@/components/academy/Markdown";
 import styles from "@/components/academy/academy.module.css";
-import { TRAINER_EXAM, course, lessonPath, mcqCount, modulesByPart } from "@/lib/academy/course";
+import { TRAINER_CREDITS, TRAINER_EXAM, course, lessonPath, mcqCount, modulesByPart } from "@/lib/academy/course";
 import { loadViewer } from "@/lib/academy/progress";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +36,7 @@ export default async function AcademyPage() {
             <div className={styles.actions}>
               <a href="#classes" className="btn btn-primary btn-lg">Browse classes</a>
               <Link href={TRAINER_EXAM} className="btn btn-outline btn-lg">Final exam</Link>
+              <Link href={TRAINER_CREDITS} className="btn btn-ghost btn-lg">Credits</Link>
             </div>
             {userId && progress && (
               <div className={styles.progress}>
@@ -59,7 +60,6 @@ export default async function AcademyPage() {
               </p>
             )}
           </div>
-          <img src="/academy/images/cover.png" alt="" className={styles.cover} />
         </div>
       </header>
 
@@ -113,12 +113,15 @@ export default async function AcademyPage() {
           </div>
         </section>
 
-        {course.appendix.map((section) => (
-          <section key={section.title} className={styles.section}>
-            <h2 className={styles.h2}>{section.title}</h2>
-            <Markdown source={section.markdown} />
-          </section>
-        ))}
+        <section className={styles.section}>
+          <div className={styles.card}>
+            <h2 className={styles.h2}>Credits</h2>
+            <p className={styles.sub}>
+              Every photograph, paper figure, and screenshot has a caption and a credit under the image. The full source list and licences are on one page.
+            </p>
+            <Link href={TRAINER_CREDITS} className="btn btn-outline">Sources and licences</Link>
+          </div>
+        </section>
       </div>
       <Footer />
     </div>

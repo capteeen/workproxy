@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { course, lessonPath, TRAINER_EXAM, TRAINER_HOME } from "@/lib/academy/course";
+import { course, lessonPath, TRAINER_CREDITS, TRAINER_EXAM, TRAINER_HOME } from "@/lib/academy/course";
 import { prisma } from "@/lib/prisma";
 
 const SITE = "https://workproxy.fun";
@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "", "/services", "/agents", "/rdp", "/proxies", "/numbers", "/platforms", "/jobs", TRAINER_HOME, "/blog",
     TRAINER_EXAM,
+    TRAINER_CREDITS,
     ...course.modules.map((module) => lessonPath(module.slug)),
   ].map((path) => ({
     url: `${SITE}${path}`,

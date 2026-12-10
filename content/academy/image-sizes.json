@@ -1,0 +1,298 @@
+{
+  "mock_m01_dashboard.jpg": {
+    "w": 1600,
+    "h": 772
+  },
+  "mock_m02_screening.jpg": {
+    "w": 1600,
+    "h": 794
+  },
+  "mock_m03_pairwise.jpg": {
+    "w": 1600,
+    "h": 862
+  },
+  "mock_m05_factcheck.jpg": {
+    "w": 1600,
+    "h": 670
+  },
+  "mock_m06_constraints.jpg": {
+    "w": 1600,
+    "h": 764
+  },
+  "mock_m07_safety.jpg": {
+    "w": 1600,
+    "h": 796
+  },
+  "mock_m08_json.jpg": {
+    "w": 1600,
+    "h": 633
+  },
+  "mock_m09_session.jpg": {
+    "w": 1600,
+    "h": 746
+  },
+  "mock_m10_code.jpg": {
+    "w": 1600,
+    "h": 826
+  },
+  "mock_m11_sql.jpg": {
+    "w": 1600,
+    "h": 699
+  },
+  "mock_m12_interview.jpg": {
+    "w": 1600,
+    "h": 657
+  },
+  "mock_m13_creative.jpg": {
+    "w": 1600,
+    "h": 736
+  },
+  "mock_m14_soap.jpg": {
+    "w": 1600,
+    "h": 641
+  },
+  "mock_m15_math.jpg": {
+    "w": 1600,
+    "h": 776
+  },
+  "mock_m16_robot.jpg": {
+    "w": 1600,
+    "h": 779
+  },
+  "mock_m17_failure.jpg": {
+    "w": 1600,
+    "h": 807
+  },
+  "mock_m18_ego.jpg": {
+    "w": 1600,
+    "h": 715
+  },
+  "mock_m19_exam.jpg": {
+    "w": 1600,
+    "h": 553
+  },
+  "mock_m20_rubric.jpg": {
+    "w": 1600,
+    "h": 731
+  },
+  "paper_aea_anonymization.jpg": {
+    "w": 1200,
+    "h": 669
+  },
+  "paper_aea_gaze.jpg": {
+    "w": 1032,
+    "h": 954
+  },
+  "paper_aea_viewer.jpg": {
+    "w": 1200,
+    "h": 705
+  },
+  "paper_autort_env1.jpg": {
+    "w": 1200,
+    "h": 675
+  },
+  "paper_autort_safety.jpg": {
+    "w": 642,
+    "h": 512
+  },
+  "paper_autort_scene.jpg": {
+    "w": 1200,
+    "h": 675
+  },
+  "paper_dp3_setup.jpg": {
+    "w": 1200,
+    "h": 365
+  },
+  "paper_dp3_tasks.jpg": {
+    "w": 1200,
+    "h": 586
+  },
+  "paper_droid_gui.jpg": {
+    "w": 1200,
+    "h": 675
+  },
+  "paper_fig41_helpfulness_instructions.jpg": {
+    "w": 889,
+    "h": 1628
+  },
+  "paper_fig41_redteam_instructions.jpg": {
+    "w": 873,
+    "h": 2156
+  },
+  "paper_fig42_advanced_instructions.jpg": {
+    "w": 1600,
+    "h": 1445
+  },
+  "paper_fig42_example_one.jpg": {
+    "w": 1600,
+    "h": 975
+  },
+  "paper_fig43_slack_advanced_instructions.jpg": {
+    "w": 1600,
+    "h": 1402
+  },
+  "paper_fig6_feedback_interface.jpg": {
+    "w": 1600,
+    "h": 1192
+  },
+  "photo_intro_1.jpg": {
+    "w": 1200,
+    "h": 1200
+  },
+  "photo_intro_2.jpg": {
+    "w": 1200,
+    "h": 1200
+  },
+  "photo_m01_1.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m01_2.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m02_1.jpg": {
+    "w": 1200,
+    "h": 900
+  },
+  "photo_m02_2.jpg": {
+    "w": 1200,
+    "h": 900
+  },
+  "photo_m03_1.jpg": {
+    "w": 1200,
+    "h": 801
+  },
+  "photo_m03_2.jpg": {
+    "w": 1200,
+    "h": 801
+  },
+  "photo_m04_1.jpg": {
+    "w": 1200,
+    "h": 801
+  },
+  "photo_m04_2.jpg": {
+    "w": 1200,
+    "h": 797
+  },
+  "photo_m05_1.jpg": {
+    "w": 904,
+    "h": 1200
+  },
+  "photo_m05_2.jpg": {
+    "w": 1200,
+    "h": 798
+  },
+  "photo_m06_1.jpg": {
+    "w": 1200,
+    "h": 795
+  },
+  "photo_m06_2.jpg": {
+    "w": 900,
+    "h": 1200
+  },
+  "photo_m07_1.jpg": {
+    "w": 1024,
+    "h": 683
+  },
+  "photo_m07_2.jpg": {
+    "w": 900,
+    "h": 1200
+  },
+  "photo_m08_1.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m08_2.jpg": {
+    "w": 1200,
+    "h": 675
+  },
+  "photo_m09_1.jpg": {
+    "w": 1200,
+    "h": 799
+  },
+  "photo_m09_2.jpg": {
+    "w": 1200,
+    "h": 900
+  },
+  "photo_m10_1.jpg": {
+    "w": 1200,
+    "h": 441
+  },
+  "photo_m10_2.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m11_1.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m11_2.jpg": {
+    "w": 1024,
+    "h": 720
+  },
+  "photo_m12_1.jpg": {
+    "w": 1200,
+    "h": 900
+  },
+  "photo_m12_2.jpg": {
+    "w": 1200,
+    "h": 801
+  },
+  "photo_m13_1.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m13_2.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m14_1.jpg": {
+    "w": 1200,
+    "h": 783
+  },
+  "photo_m14_2.jpg": {
+    "w": 1200,
+    "h": 857
+  },
+  "photo_m14_3.jpg": {
+    "w": 1200,
+    "h": 675
+  },
+  "photo_m15_1.jpg": {
+    "w": 1200,
+    "h": 900
+  },
+  "photo_m15_2.jpg": {
+    "w": 1200,
+    "h": 900
+  },
+  "photo_m16_1.jpg": {
+    "w": 1200,
+    "h": 675
+  },
+  "photo_m17_1.jpg": {
+    "w": 1200,
+    "h": 971
+  },
+  "photo_m18_1.jpg": {
+    "w": 1200,
+    "h": 900
+  },
+  "photo_m19_1.jpg": {
+    "w": 1200,
+    "h": 600
+  },
+  "photo_m19_2.jpg": {
+    "w": 1200,
+    "h": 800
+  },
+  "photo_m20_1.jpg": {
+    "w": 904,
+    "h": 1200
+  },
+  "photo_m20_2.jpg": {
+    "w": 900,
+    "h": 1200
+  }
+}
