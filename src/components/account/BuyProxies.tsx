@@ -24,7 +24,7 @@ const OFFERINGS = [
   { href: "/proxies", title: "Proxies", subtitle: "Your own IP abroad", icon: Globe, fresh: true, current: true },
   { href: "/rdp", title: "RDP servers", subtitle: "Remote Windows desktops", icon: Monitor, fresh: true, current: false },
   { href: "/services", title: "Onboarding", subtitle: "Assessments and setup", icon: Sparkles, fresh: false, current: false },
-  { href: "/academy", title: "Tasker training", subtitle: "Learn the platforms", icon: GraduationCap, fresh: false, current: false },
+  { href: "/academy", title: "AI Training Master Class", subtitle: "Module 1 is free", icon: GraduationCap, fresh: false, current: false },
 ];
 
 export default function BuyProxies({ name, email }: { name: string | null; email: string | null }) {

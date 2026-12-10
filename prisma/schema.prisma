@@ -28,10 +28,13 @@ model User {
   matches       Match[]
   notifications Notification[]
   blogPosts     BlogPost[]
-  proxyOrders      ProxyOrder[]
-  wallet           Wallet?
-  virtualNumbers   VirtualNumber[]
-  productPurchases ProductPurchase[]
+  proxyOrders           ProxyOrder[]
+  wallet                Wallet?
+  virtualNumbers        VirtualNumber[]
+  productPurchases      ProductPurchase[]
+  academyLessonProgress AcademyLessonProgress[]
+  academyQuizAttempts   AcademyQuizAttempt[]
+  academyExamAttempts   AcademyExamAttempt[]
 }
 
 model WorkerApplication {
@@ -435,4 +438,48 @@ model ProductPurchase {
   @@index([userId, productId])
   @@index([userId, productId, paymentStatus])
   @@index([status])
+}
+
+// Free AI Trainer Course progress. Guests can take classes without a row.
+// Quiz and exam scores are written only for a signed-in user.
+model AcademyLessonProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  moduleSlug  String
+  completedAt DateTime @default(now())
+
+  @@unique([userId, moduleSlug])
+  @@index([userId])
+}
+
+model AcademyQuizAttempt {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  moduleSlug String
+  correct    Int
+  total      Int
+  answers    Json
+  createdAt  DateTime @default(now())
+
+  @@index([userId, moduleSlug, createdAt])
+}
+
+model AcademyExamAttempt {
+  id            String    @id @default(uuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mcqCorrect    Int
+  mcqTotal      Int
+  writtenPoints Int?
+  totalPoints   Int?
+  passed        Boolean?
+  passMark      Int
+  withinTime    Boolean   @default(true)
+  answers       Json
+  startedAt     DateTime?
+  submittedAt   DateTime  @default(now())
+
+  @@index([userId, submittedAt])
 }
