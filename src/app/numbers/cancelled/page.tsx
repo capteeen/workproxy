@@ -1,13 +1,15 @@
-import Link from "next/link";
+import SignedInFrame from "@/components/account/SignedInFrame";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Heading } from "@/components/ui/Heading";
 
 export default function NumberCancelledPage() {
   return (
-    <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#f6f4f1", padding: 24 }}>
-      <section style={{ background: "white", borderRadius: 24, padding: 32, maxWidth: 460 }}>
-        <h1 style={{ fontFamily: "var(--font-display)", fontSize: 36 }}>Payment cancelled</h1>
-        <p style={{ color: "#78716c", margin: "8px 0 18px" }}>The number was not ordered.</p>
-        <Link href="/numbers" style={{ background: "#2563eb", color: "white", borderRadius: 12, padding: "12px 16px", fontWeight: 700 }}>Back to numbers</Link>
-      </section>
-    </main>
+    <SignedInFrame>
+      <Card>
+        <Heading title="Payment cancelled" lede="The number was not ordered." />
+        <Button href="/numbers">Back to numbers</Button>
+      </Card>
+    </SignedInFrame>
   );
 }

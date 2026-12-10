@@ -217,10 +217,7 @@ export default async function BlogPage() {
           letter-spacing: -.03em; line-height: 1.04;
           color: var(--text-primary); margin-bottom: 16px;
         }
-        .bl-h1-grad {
-          background: linear-gradient(120deg, #2563EB, #7C3AED);
-          -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
+        .bl-h1-grad { color: var(--accent-primary); }
         .bl-h1-sub { font-size: 17px; color: var(--text-secondary); line-height: 1.7; max-width: 480px; }
         .bl-header-chips { display: flex; gap: 8px; flex-wrap: wrap; }
         .bl-chip {

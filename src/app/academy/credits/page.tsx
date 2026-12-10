@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Markdown } from "@/components/academy/Markdown";
 import styles from "@/components/academy/academy.module.css";
 import { COURSE_NAME, TRAINER_HOME, course } from "@/lib/academy/course";
@@ -19,7 +17,6 @@ export const metadata: Metadata = {
 export default function CreditsPage() {
   return (
     <div className={styles.page}>
-      <Navbar />
       <div className={styles.wrap}>
         <div className={styles.narrow}>
           <Link href={TRAINER_HOME} className={styles.back}><ArrowLeft size={15} /> All classes</Link>
@@ -39,7 +36,6 @@ export default function CreditsPage() {
           ))}
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

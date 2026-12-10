@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { FinalExam } from "@/components/academy/FinalExam";
 import { Markdown } from "@/components/academy/Markdown";
 import { Paywall } from "@/components/academy/Paywall";
@@ -27,7 +25,7 @@ export default async function ExamPage() {
     return (
       <Paywall
         title="Final exam"
-        detail="The final exam is part of the AI Training Master Class. Pay ₦250 to sit it. Module 1 stays free to preview."
+        detail="The final exam is part of the AI Training Master Class. Buy the class to sit it. Module 1 stays free to preview."
       />
     );
   }
@@ -35,7 +33,6 @@ export default async function ExamPage() {
 
   return (
     <div className={styles.page}>
-      <Navbar />
       <div className={styles.wrap}>
         <div className={styles.narrow}>
           <Link href={TRAINER_HOME} className={styles.back}><ArrowLeft size={15} /> All classes</Link>
@@ -65,7 +62,6 @@ export default async function ExamPage() {
           />
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

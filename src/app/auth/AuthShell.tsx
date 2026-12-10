@@ -32,7 +32,7 @@ export function AuthShell({
           min-height: 100vh;
           display: flex;
           flex-direction: column;
-          background: #f6f3ee;
+          background: var(--bg-primary);
           color: #161616;
           font-family: var(--font-body);
         }

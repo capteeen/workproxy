@@ -1,7 +1,5 @@
 'use client';
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import BuyProduct from "@/components/shop/BuyProduct";
 import { useState } from "react";
 import { 
@@ -87,9 +85,7 @@ export default function ServicesPage() {
   const note = `Platform: ${formData.platform}${formData.name ? ` · Name: ${formData.name}` : ""}${formData.email ? ` · Email: ${formData.email}` : ""}`;
 
   return (
-    <div className="min-h-screen bg-primary">
-      <Navbar />
-
+    <div>
       {/* Hero Header */}
       <section className="svc-hero">
         <div className="container">
@@ -98,7 +94,7 @@ export default function ServicesPage() {
             <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(32px, 5vw, 56px)", fontWeight: 800, marginBottom: 20 }}>
               Unlock Your <span className="gradient-text">Earning Potential</span>
             </h1>
-            <p className="text-secondary" style={{ maxWidth: 640, margin: "0 auto", fontSize: 18, lineHeight: 1.7 }}>
+            <p className="text-secondary" style={{ maxWidth: 640, fontSize: 18, lineHeight: 1.7 }}>
               Our expert-led services help you navigate the complex onboarding and training required to excel on global AI platforms.
             </p>
           </div>
@@ -262,13 +258,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <Footer />
-
       <style>{`
         .svc-hero {
-          padding: 120px 0 60px;
-          text-align: center;
-          background: #ffffff;
+          padding: 8px 0 36px;
+          text-align: left;
+          background: transparent;
         }
         .svc-hero-inner { animation: fadeInUp 0.5s ease; }
         

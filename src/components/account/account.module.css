@@ -1,11 +1,11 @@
 .shell {
-  --bg: #f6f4f1;
-  --ink: #1c1917;
-  --muted: #8a8178;
-  --line: #efeae4;
-  --orange: #2563eb;
+  --bg: var(--bg-primary);
+  --ink: var(--text-primary);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --orange: var(--accent-primary);
   --orange-soft: #eff6ff;
-  --card: #ffffff;
+  --card: var(--bg-card);
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
@@ -24,7 +24,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  background: #fbfaf8;
+  background: var(--bg-secondary);
 }
 
 .brand {
@@ -112,7 +112,8 @@
 .account small { display: block; color: var(--muted); font-size: 12px; }
 .account b { font-size: 14px; }
 
-.main { min-width: 0; padding: 28px 28px 88px; }
+.main { min-width: 0; max-width: 100%; padding: 28px 28px 88px; }
+.shell > div { min-width: 0; max-width: 100%; }
 .rail { padding: 22px 18px 88px 0; display: flex; flex-direction: column; gap: 14px; }
 
 .balance {
@@ -199,7 +200,7 @@
 }
 
 @media (max-width: 800px) {
-  .shell, .shellNoRail { grid-template-columns: 1fr; }
+  .shell, .shellNoRail { grid-template-columns: minmax(0, 1fr); }
   .side { display: none; position: fixed; z-index: 40; width: min(300px, 88vw); height: 100vh; box-shadow: 8px 0 30px rgba(0,0,0,0.08); }
   .sideOpen { display: flex; }
   .backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.28); z-index: 35; border: 0; }
@@ -210,7 +211,7 @@
     padding: 14px 16px;
     position: sticky;
     top: 0;
-    background: rgba(246, 244, 241, 0.92);
+    background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
     backdrop-filter: blur(12px);
     z-index: 20;
   }
@@ -296,6 +297,10 @@
 .serviceOn { border-color: var(--orange); }
 .service b { display: block; margin-top: 22px; }
 .service span { color: #a8a29e; font-size: 13px; }
+.service :global(.wp-price) { display: flex; margin-top: 8px; color: var(--ink); font-size: 12px; }
+.service :global(.wp-price) s,
+.service :global(.wp-price) strong,
+.service :global(.wp-discount) { font-size: 12px; }
 .tag { position: absolute; top: 12px; right: 12px; color: var(--orange); font-size: 12px; font-weight: 700; }
 .back { border: 0; background: transparent; color: #57534e; font-weight: 700; padding: 18px 0 8px; cursor: pointer; }
 .typeTitle { font-family: var(--font-display); font-size: 36px; letter-spacing: -0.04em; }

@@ -265,7 +265,7 @@ export default function HomePage() {
           .svc-visual-card {
             width: 100%;
             max-width: 340px;
-            background: linear-gradient(135deg, #0B1120 0%, #1E1B4B 100%);
+            background: var(--bg-dark);
             border: 1px solid rgba(37,99,235,0.25);
             border-radius: var(--radius-lg);
             padding: 24px;
@@ -324,7 +324,7 @@ export default function HomePage() {
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <div className="features-head reveal">
             <div>
-              <span className="badge" style={{ background: "rgba(124,58,237,0.18)", color: "#C4B5FD", border: "1px solid rgba(124,58,237,0.3)" }}>Platform Features</span>
+              <span className="badge badge-violet">Platform Features</span>
               <h2 className="features-title">Built for trust.<br /><span className="features-title-accent">Built for scale.</span></h2>
             </div>
             <p className="features-sub">Six systems working together so workers, owners, and Work Proxy can transact with zero blind trust.</p>
@@ -377,7 +377,7 @@ export default function HomePage() {
           .features-section {
             position: relative;
             padding: 96px 0 104px;
-            background: radial-gradient(ellipse 100% 60% at 50% 0%, #131C3A 0%, #070B14 60%);
+            background: transparent;
             overflow: hidden;
           }
           .features-grid-bg {
@@ -406,18 +406,15 @@ export default function HomePage() {
             letter-spacing: -0.03em;
             line-height: 1.04;
             margin-top: 16px;
-            color: #F8FAFC;
+            color: var(--text-primary);
           }
           .features-title-accent {
-            background: linear-gradient(120deg, #60A5FA, #A78BFA, #34D399);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--accent-primary);
           }
           .features-sub {
             font-size: 15px;
             line-height: 1.75;
-            color: #94A3B8;
+            color: var(--text-secondary);
             max-width: 340px;
             padding-bottom: 8px;
           }
@@ -433,8 +430,8 @@ export default function HomePage() {
 
           .bento-card {
             position: relative;
-            background: linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 100%);
-            border: 1px solid rgba(255,255,255,0.07);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             border-radius: var(--radius-xl);
             padding: 26px;
             overflow: hidden;
@@ -446,7 +443,7 @@ export default function HomePage() {
           .bento-card:hover {
             transform: translateY(-5px);
             border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-            background: linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+            background: var(--bg-secondary);
           }
           /* featured tile: spans 2 cols + 2 rows */
           .bento-card--featured { grid-column: span 2; grid-row: span 2; }
@@ -491,21 +488,21 @@ export default function HomePage() {
             font-family: var(--font-display);
             font-size: 13px;
             font-weight: 700;
-            color: rgba(255,255,255,0.22);
+            color: var(--text-light);
             letter-spacing: 0.05em;
           }
           .bento-title {
             font-family: var(--font-display);
             font-size: 18px;
             font-weight: 700;
-            color: #F1F5F9;
+            color: var(--text-primary);
             margin-bottom: 8px;
           }
           .bento-card--featured .bento-title { font-size: 24px; }
           .bento-desc {
             font-size: 13.5px;
             line-height: 1.72;
-            color: #94A3B8;
+            color: var(--text-secondary);
           }
           .bento-card--featured .bento-desc { font-size: 14.5px; max-width: 380px; }
 
@@ -522,7 +519,7 @@ export default function HomePage() {
             align-items: center;
             justify-content: space-between;
             font-size: 12.5px;
-            color: #CBD5E1;
+            color: var(--text-secondary);
             font-weight: 500;
           }
           .bento-visual-row svg { color: var(--accent); }
@@ -530,7 +527,7 @@ export default function HomePage() {
           .bento-visual-bar {
             height: 6px;
             border-radius: 99px;
-            background: rgba(255,255,255,0.07);
+            background: #f3eee8;
             overflow: hidden;
           }
           .bento-visual-bar span {
@@ -946,7 +943,7 @@ export default function HomePage() {
           .rdp-plan-chip--pop {
             border-color: var(--accent-primary);
             box-shadow: 0 0 0 1px rgba(37,99,235,0.15), var(--shadow-sm);
-            background: linear-gradient(160deg, #ffffff, #EEF2FF);
+            background: #ffffff;
           }
           .rdp-plan-chip-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 6px; }
           .rdp-plan-chip--pop .rdp-plan-chip-name { color: var(--accent-primary); }
@@ -960,7 +957,7 @@ export default function HomePage() {
           .rdp-landing-visual { display: flex; justify-content: center; }
           .rdp-server-card {
             width: 100%; max-width: 420px;
-            background: #0B1220;
+            background: var(--bg-dark);
             border: 1px solid rgba(37,99,235,0.22);
             border-radius: var(--radius-xl);
             overflow: hidden;
@@ -1058,7 +1055,7 @@ export default function HomePage() {
               Whether you have an idle account or you&apos;re a skilled worker looking to access global platforms — Work Proxy is your launchpad.
             </p>
             <div className="flex gap-4 justify-center" style={{ flexWrap: "wrap" }}>
-              <Link href="/workers/apply" className="btn btn-lg" style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg, #6366f1, #8b5cf6)", color: "#fff", boxShadow: "0 8px 24px rgba(99,102,241,0.4)" }}>
+              <Link href="/workers/apply" className="btn btn-primary btn-lg" style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <Rocket size={18} /> Get Started as Worker
               </Link>
               <Link href="/auth/register?role=owner" className="btn btn-outline btn-lg" style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -1077,7 +1074,7 @@ export default function HomePage() {
           position: relative;
           padding: 148px 0 108px;
           overflow: hidden;
-          background: #EEF2FF;
+          background: var(--bg-primary);
         }
         .hero-bg {
           position: absolute;
@@ -1096,22 +1093,17 @@ export default function HomePage() {
         }
         .hero-glow--1 {
           width: 600px; height: 320px;
-          background: rgba(37,99,235,0.14);
+          background: rgba(37,99,235,0.05);
           top: -80px; left: 50%;
           transform: translateX(-50%);
         }
         .hero-glow--2 {
           width: 320px; height: 220px;
-          background: rgba(124,58,237,0.1);
+          background: rgba(28, 25, 23, 0.03);
           bottom: 0; right: 8%;
         }
         .hero-gradient-text {
-          background: linear-gradient(135deg, #2563EB 0%, #7C3AED 55%, #2563EB 100%);
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          animation: shimmerText 4s linear infinite;
+          color: var(--text-primary);
         }
         @keyframes shimmerText {
           0%   { background-position: 0% center; }
@@ -1310,7 +1302,7 @@ export default function HomePage() {
           box-shadow: var(--shadow-lg);
         }
         .how-card--center {
-          background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+          background: #ffffff;
           border-color: var(--border-accent);
           box-shadow: var(--shadow-md);
         }
@@ -1362,7 +1354,7 @@ export default function HomePage() {
 
         /* ── CTA ── */
         .cta-box {
-          background: linear-gradient(135deg, #0B1120 0%, #1E1B4B 45%, #0B1120 100%);
+          background: var(--bg-dark);
           color: #ffffff;
           border-radius: var(--radius-3xl);
           padding: 96px 40px;
@@ -1374,6 +1366,7 @@ export default function HomePage() {
         }
         .cta-box .btn-outline {
           color: #fff;
+          background: transparent;
           border-color: rgba(255,255,255,0.25);
         }
         .cta-box .btn-outline:hover {
@@ -1394,6 +1387,11 @@ export default function HomePage() {
           background: radial-gradient(ellipse, rgba(124,58,237,0.2) 0%, transparent 70%);
         }
         .platform-dot { flex-shrink: 0; }
+        @media (max-width: 640px) {
+          .hero-section { padding: 56px 0 40px; }
+          .hero-actions { margin-bottom: 36px; }
+          .hero-desc { margin-bottom: 28px; }
+        }
       `}</style>
     </>
   );

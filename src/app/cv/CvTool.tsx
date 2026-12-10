@@ -1163,20 +1163,20 @@ function Style() {
   return (
     <style>{`
       .cv-wrap { padding: 12px 0 48px; }
-      .cv-hero { text-align: center; padding: 28px 0 8px; }
-      .cv-hero h1 { font-size: clamp(32px, 5vw, 52px); margin: 14px 0 10px; }
+      .cv-hero { text-align: left; padding: 4px 0 8px; }
+      .cv-hero h1 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -0.04em; margin: 8px 0 10px; }
       .cv-hero p, .cv-lead { color: var(--text-secondary); }
-      .cv-hero p { max-width: 680px; margin: 0 auto; }
+      .cv-hero p { max-width: 680px; margin: 0; }
       .cv-note, .cv-error, .cv-ok { border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
       .cv-note { background: #fff7ed; color: #9a3412; }
       .cv-error { background: #fef2f2; color: #991b1b; }
       .cv-ok { background: #ecfdf5; color: #065f46; }
-      .cv-steps { display: flex; gap: 8px; justify-content: center; list-style: none; margin: 18px 0; flex-wrap: wrap; padding: 0; }
+      .cv-steps { display: flex; gap: 8px; justify-content: flex-start; list-style: none; margin: 18px 0; flex-wrap: wrap; padding: 0; }
       .cv-steps li { padding: 8px 14px; border-radius: 999px; background: white; border: 1px solid var(--border); color: var(--text-muted); font-weight: 600; font-size: 14px; }
-      .cv-steps li.on { background: var(--grad-primary); color: white; border-color: transparent; }
+      .cv-steps li.on { background: var(--accent-primary); color: white; border-color: transparent; }
       .cv-card { background: white; border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-sm); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
       .cv-card h2 { font-size: 28px; }
-      .cv-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 1.5px dashed rgba(37,99,235,.45); border-radius: 16px; padding: 28px 16px; background: #f8faff; cursor: pointer; text-align: center; }
+      .cv-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 1.5px dashed var(--border); border-radius: 16px; padding: 28px 16px; background: var(--bg-secondary); cursor: pointer; text-align: center; }
       .cv-drop input { margin-bottom: 8px; }
       .cv-paste, details { display: flex; flex-direction: column; gap: 10px; }
       .cv-review { display: flex; flex-direction: column; gap: 16px; }

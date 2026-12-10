@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import { Globe, GraduationCap, Monitor, Sparkles } from "lucide-react";
 import { countryName, firstName, flagEmoji, formatMoney } from "@/lib/geo";
+import type { PriceOfferView } from "@/lib/shop/compare-at";
+import { PriceOffer } from "@/components/shop/PriceOffer";
 import type { CatalogueResponse, Quote, ServiceOptions } from "@/lib/proxies/types";
 import styles from "./account.module.css";
 
@@ -27,7 +29,15 @@ const OFFERINGS = [
   { href: "/academy", title: "AI Training Master Class", subtitle: "Module 1 is free", icon: GraduationCap, fresh: false, current: false },
 ];
 
-export default function BuyProxies({ name, email }: { name: string | null; email: string | null }) {
+export default function BuyProxies({
+  name,
+  email,
+  academyOffer = null,
+}: {
+  name: string | null;
+  email: string | null;
+  academyOffer?: PriceOfferView | null;
+}) {
   const { status } = useSession();
   const [catalogue, setCatalogue] = useState<CatalogueResponse | null>(null);
   const [serviceId, setServiceId] = useState<string | null>(null);
@@ -141,6 +151,9 @@ export default function BuyProxies({ name, email }: { name: string | null; email
                 <Icon size={18} />
                 <b>{item.title}</b>
                 <span>{item.subtitle}</span>
+                {item.href === "/academy" && academyOffer && (
+                  <PriceOffer offer={academyOffer} size="sm" />
+                )}
               </Link>
             );
           }

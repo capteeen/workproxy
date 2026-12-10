@@ -1,7 +1,5 @@
 'use client';
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import BuyProduct from "@/components/shop/BuyProduct";
 import { useState } from "react";
 import {
@@ -146,8 +144,6 @@ export default function RdpPage() {
 
   return (
     <div className="rdp-root">
-      <Navbar />
-
       {/* ───────────────── HERO ───────────────── */}
       <section className="rdp-hero">
         <div className="rdp-hero-grid" aria-hidden />
@@ -377,8 +373,6 @@ session ready in 47s — welcome aboard.`}
         </div>
       </section>
 
-      <Footer />
-
       <style>{`
         .rdp-root { background: var(--bg-primary); min-height: 100vh; }
 
@@ -388,7 +382,7 @@ session ready in 47s — welcome aboard.`}
           background: var(--bg-secondary);
           color: var(--text-primary);
           overflow: hidden;
-          padding: 96px 0 80px;
+          padding: 12px 0 48px;
           border-bottom: 1px solid var(--border);
         }
         .rdp-hero-grid {
@@ -431,10 +425,7 @@ session ready in 47s — welcome aboard.`}
           font-weight: 800; line-height: 1.02; letter-spacing: -0.03em;
           margin-bottom: 22px; color: var(--text-primary);
         }
-        .rdp-h1-accent {
-          background: linear-gradient(100deg, #2563EB, #0891B2 55%, #7C3AED);
-          -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
+        .rdp-h1-accent { color: var(--accent-primary); }
         .rdp-sub {
           max-width: 620px; margin: 0 auto 32px;
           font-size: 18px; line-height: 1.7; color: var(--text-secondary);

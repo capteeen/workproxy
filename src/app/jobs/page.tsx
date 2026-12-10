@@ -314,7 +314,7 @@ function JobRow({ job }: { job: Job }) {
 
 const styles = `
   .jb-page {
-    background: #eef2ff;
+    background: var(--bg-primary);
     min-height: 100vh;
   }
   .jb-sr {
@@ -329,11 +329,8 @@ const styles = `
     border: 0;
   }
   .jb-hero {
-    background:
-      radial-gradient(ellipse 70% 80% at 100% -10%, rgba(37, 99, 235, 0.35), transparent 55%),
-      radial-gradient(ellipse 50% 70% at 0% 110%, rgba(124, 58, 237, 0.28), transparent 50%),
-      linear-gradient(180deg, #070b14 0%, #10182d 100%);
-    color: #fff;
+    background: transparent;
+    color: var(--text-primary);
     padding: 46px 0 0;
   }
   .jb-hero-grid {
@@ -348,31 +345,28 @@ const styles = `
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.62);
+    color: var(--accent-primary);
   }
   .jb-hero h1 {
-    color: #fff;
+    color: var(--text-primary);
     font-size: clamp(36px, 5vw, 54px);
     line-height: 1.02;
     letter-spacing: -0.035em;
     font-weight: 800;
   }
   .jb-hero h1 span {
-    background: linear-gradient(90deg, #93c5fd 0%, #c4b5fd 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent-primary);
   }
   .jb-lead {
     max-width: 560px;
     margin-top: 16px;
-    color: rgba(226, 232, 240, 0.82);
+    color: var(--text-secondary);
     font-size: 16px;
     line-height: 1.6;
   }
   .jb-note {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #fff;
+    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 18px 18px 16px;
   }
@@ -383,17 +377,17 @@ const styles = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(147, 197, 253, 0.16);
-    color: #bfdbfe;
+    background: #eff6ff;
+    color: var(--accent-primary);
   }
   .jb-note strong {
     display: block;
     margin: 10px 0 6px;
-    color: #fff;
+    color: var(--text-primary);
     font-size: 16px;
   }
   .jb-note p {
-    color: rgba(226, 232, 240, 0.78);
+    color: var(--text-secondary);
     font-size: 13px;
     line-height: 1.55;
     margin-bottom: 12px;
@@ -402,11 +396,11 @@ const styles = `
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #93c5fd;
+    color: var(--accent-primary);
     font-weight: 700;
     font-size: 14px;
   }
-  .jb-note a:hover { color: #dbeafe; }
+  .jb-note a:hover { color: var(--accent-secondary); }
   .jb-search {
     margin-top: 28px;
     display: flex;
@@ -464,13 +458,13 @@ const styles = `
     flex-shrink: 0;
     padding: 12px 0 14px;
     border-bottom: 2px solid transparent;
-    color: rgba(255, 255, 255, 0.62);
+    color: var(--text-muted);
     font-size: 14.5px;
     font-weight: 600;
   }
   .jb-tabs a[aria-current="page"] {
-    color: #fff;
-    border-bottom-color: #60a5fa;
+    color: var(--text-primary);
+    border-bottom-color: var(--accent-primary);
   }
   .jb-chips {
     display: flex;
@@ -554,14 +548,14 @@ const styles = `
     margin-top: 4px;
     border: 0;
     border-radius: 10px;
-    background: #0b1120;
+    background: var(--bg-dark);
     color: #fff;
     font: inherit;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
-  .jb-apply:hover { background: #1e293b; }
+  .jb-apply:hover { background: #2a2a2a; }
   .jb-filter-note {
     margin-top: 12px;
     color: #64748b;
@@ -584,7 +578,7 @@ const styles = `
     flex-wrap: wrap;
     margin-bottom: 18px;
     padding: 16px 18px;
-    background: #f7faff;
+    background: var(--bg-secondary);
     border: 1px solid #d5e0f0;
     border-radius: 14px;
   }
