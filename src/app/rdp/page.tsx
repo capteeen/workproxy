@@ -2,6 +2,7 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BuyProduct from "@/components/shop/BuyProduct";
 import { useState } from "react";
 import {
   Cpu, MemoryStick, HardDrive, Infinity as InfinityIcon,
@@ -143,17 +144,6 @@ export default function RdpPage() {
     setTimeout(() => setCopied(null), 1400);
   };
 
-  const order = () => {
-    const message = `Hello Work Proxy, I'd like to order an RDP plan:
-
-*Plan:* ${selectedPlan.name} — $${selectedPlan.price}/mo
-*Specs:* ${selectedPlan.cores} · ${selectedPlan.ram} · ${selectedPlan.disk}
-*Includes:* Unmetered Bandwidth, Dual 25 Gbps, 1 Dedicated IP, Licensed Windows
-
-Please share the available locations and payment details.`;
-    window.open(`https://wa.me/2347044207206?text=${encodeURIComponent(message)}`, "_blank");
-  };
-
   return (
     <div className="rdp-root">
       <Navbar />
@@ -275,9 +265,7 @@ session ready in 47s — welcome aboard.`}
             </div>
             <div className="rdp-order-right">
               <div className="rdp-order-price">${selectedPlan.price}<span>/mo</span></div>
-              <button className="btn btn-primary" onClick={order}>
-                Order on WhatsApp <ArrowRight size={16} />
-              </button>
+              <BuyProduct productId={`rdp-${selectedPlan.id}`} returnPath="/rdp" />
             </div>
           </div>
         </div>
@@ -384,10 +372,8 @@ session ready in 47s — welcome aboard.`}
         <div className="container rdp-cta-inner">
           <Zap size={28} className="rdp-cta-spark" />
           <h2 className="rdp-cta-h">Spin up your remote desktop today.</h2>
-          <p className="rdp-cta-sub">Pick a plan, choose a city, and we'll have your licensed Windows RDP live within the hour.</p>
-          <button className="btn btn-primary btn-lg" onClick={order}>
-            Order {selectedPlan.name} — ${selectedPlan.price}/mo <ArrowRight size={16} />
-          </button>
+          <p className="rdp-cta-sub">The price is the first month in USD. Pay by card, or from a USD wallet. Renewal is not charged automatically.</p>
+          <BuyProduct productId={`rdp-${selectedPlan.id}`} returnPath="/rdp" />
         </div>
       </section>
 

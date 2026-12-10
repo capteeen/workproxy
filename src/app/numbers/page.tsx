@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AccountShell from "@/components/account/AccountShell";
 import NumbersShop from "@/components/numbers/NumbersShop";
+import { bachsConfigured } from "@/lib/billing/config";
 import { loadShopCountries, loadShopPlans } from "@/lib/numbers/purchase";
 import { shellData } from "@/lib/shell-data";
 
@@ -21,6 +22,7 @@ export default async function NumbersPage() {
         signedIn={Boolean(data.user)}
         balance={data.wallet?.balance ?? null}
         currency={data.wallet?.currency ?? plans[0]?.currency ?? "NGN"}
+        cardPayments={bachsConfigured()}
       />
     </AccountShell>
   );
