@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/access";
+import { assertLessonApi } from "@/lib/academy/access";
 import { getModule } from "@/lib/academy/course";
 import { saveQuizAttempt } from "@/lib/academy/progress";
 import { gradeQuiz, parseAnswerMap } from "@/lib/academy/score";
@@ -15,6 +16,8 @@ export async function POST(req: Request) {
     if (!body || typeof body.moduleSlug !== "string") throw new HttpError(400, "Choose a class quiz.");
     const lesson = getModule(body.moduleSlug);
     if (!lesson) throw new HttpError(404, "That class was not found.");
+    const user = await currentUser();
+    await assertLessonApi(user?.id ?? null, lesson.slug);
 
     const answers = parseAnswerMap(body.answers);
     if (!answers) throw new HttpError(400, "Those answers could not be read.");
@@ -24,7 +27,6 @@ export async function POST(req: Request) {
       throw new HttpError(400, "Answer every multiple-choice question before saving.");
     }
 
-    const user = await currentUser();
     let saved = false;
     if (user) {
       await saveQuizAttempt({

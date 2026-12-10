@@ -109,6 +109,10 @@ export function FinalExam({
         body: JSON.stringify({ answers: answersRef.current, startedAt: startedRef.current }),
       });
       const payload = await response.json() as ExamGrade & { error?: string };
+      if (response.status === 401) {
+        window.location.assign(`/auth/login?next=${encodeURIComponent(returnPath)}`);
+        return;
+      }
       if (!response.ok) throw new Error(payload.error || "The exam could not be scored.");
       setGrade(payload);
       setPhase("review");
@@ -143,6 +147,10 @@ export function FinalExam({
         }),
       });
       const payload = await response.json() as ExamGrade & { error?: string };
+      if (response.status === 401) {
+        window.location.assign(`/auth/login?next=${encodeURIComponent(returnPath)}`);
+        return;
+      }
       if (!response.ok) throw new Error(payload.error || "The result could not be recorded.");
       setGrade(payload);
       setPhase("result");

@@ -50,6 +50,10 @@ export function ModuleQuiz({
         body: JSON.stringify({ moduleSlug, questionId: question.id, answer }),
       });
       const payload = await response.json() as { error?: string; type?: string; correct?: boolean; correctIndex?: number; explanationHtml?: string; modelAnswerHtml?: string };
+      if (response.status === 401) {
+        window.location.assign(`/auth/login?next=${encodeURIComponent(`/academy/${moduleSlug}`)}`);
+        return;
+      }
       if (!response.ok) throw new Error(payload.error || "That answer could not be checked.");
       if (payload.type === "mcq") {
         setMcq((current) => ({
@@ -90,6 +94,10 @@ export function ModuleQuiz({
         body: JSON.stringify({ moduleSlug, answers }),
       });
       const payload = await response.json() as { error?: string; saved?: boolean; correct?: number; total?: number };
+      if (response.status === 401) {
+        window.location.assign(`/auth/login?next=${encodeURIComponent(`/academy/${moduleSlug}`)}`);
+        return;
+      }
       if (!response.ok) throw new Error(payload.error || "The quiz could not be saved.");
       setSummary({ saved: Boolean(payload.saved), correct: payload.correct ?? correctCount, total: payload.total ?? mcqQuestions.length });
     } catch (reason) {

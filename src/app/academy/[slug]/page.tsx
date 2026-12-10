@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, CheckCircle, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Markdown } from "@/components/academy/Markdown";
 import { ModuleQuiz } from "@/components/academy/ModuleQuiz";
+import { Paywall } from "@/components/academy/Paywall";
 import styles from "@/components/academy/academy.module.css";
+import { openLesson } from "@/lib/academy/access";
 import { academyImageSrc } from "@/lib/academy/render";
 import {
+  COURSE_NAME,
   TRAINER_EXAM,
   TRAINER_HOME,
   course,
   getModule,
+  isPreviewLesson,
   lessonPath,
+  loginPath,
   moduleNeighbors,
   presentQuestion,
   unplacedImages,
@@ -27,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const lesson = getModule(slug);
   if (!lesson) return { title: "Class" };
   return {
-    title: lesson.title,
+    title: `${lesson.title} · ${COURSE_NAME}`,
     description: lesson.goals[0] ?? lesson.title,
   };
 }
@@ -38,6 +43,16 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (!lesson) notFound();
 
   const { userId, progress } = await loadViewer();
+  const gate = await openLesson(userId, lesson.slug);
+  if (gate === "login") redirect(loginPath(lessonPath(lesson.slug)));
+  if (gate === "pay") {
+    return (
+      <Paywall
+        title={lesson.title}
+        detail="This class is part of the AI Training Master Class. Module 1 is the free preview. Pay ₦250 to open this class, its quiz, and the exam."
+      />
+    );
+  }
   const { prev, next } = moduleNeighbors(lesson.slug);
   const quizScore = progress?.quizzes[lesson.slug];
   const finished = progress?.completed.includes(lesson.slug) ?? false;
@@ -52,7 +67,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           <div className={styles.lessonHead}>
             <div className={styles.kicker}>
               <span className="badge badge-blue">{lesson.part}</span>
-              <span className="badge badge-green">Free</span>
+              {isPreviewLesson(lesson.slug) && <span className="badge badge-green">Free preview</span>}
               {finished && <span className="badge badge-green">Complete</span>}
             </div>
             <h1 className={styles.h1}>

@@ -18,7 +18,7 @@ const NAV = [
   { href: "/numbers/mine", label: "My numbers", icon: Hash, match: (path: string) => path.startsWith("/numbers/mine") },
   { href: "/rdp", label: "RDP servers", icon: Monitor, match: (path: string) => path.startsWith("/rdp") },
   { href: "/services", label: "Onboarding", icon: Gift, match: (path: string) => path.startsWith("/services") },
-  { href: "/academy", label: "Tasker training", icon: GraduationCap, match: (path: string) => path.startsWith("/academy") },
+  { href: "/academy", label: "AI Training Master Class", icon: GraduationCap, match: (path: string) => path.startsWith("/academy") },
 ];
 
 function money(amount: string, currency: string) {

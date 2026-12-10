@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { course, getModule, modulesByPart } from "./course";
+import { COURSE_NAME, MASTERCLASS_PRODUCT_ID, course, getModule, isPreviewLesson, modulesByPart } from "./course";
 import { academyImageSrc, renderMarkdown, splitImageText } from "./render";
 import { examOutcome, examWithinTime, gradeQuiz, parseWrittenScore, scoreMcq, WRITTEN_POINT_MINIMUM, WRITTEN_POINT_MAX } from "./score";
 
@@ -77,6 +77,11 @@ describe("academy course content", () => {
     assert.equal(getModule("exam"), undefined);
     const slugs = new Set(course.modules.map((module) => module.slug));
     assert.equal(slugs.size, 20);
+    assert.equal(COURSE_NAME, "AI Training Master Class");
+    assert.equal(MASTERCLASS_PRODUCT_ID, "ai-training-masterclass");
+    const preview = course.modules.filter((item) => isPreviewLesson(item.slug));
+    assert.equal(preview.length, 1);
+    assert.equal(preview[0]?.number, 1);
   });
 
   it("rewrites lesson images, shows credits, and renders module 15 maths", () => {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/access";
+import { assertExamApi } from "@/lib/academy/access";
 import { course } from "@/lib/academy/course";
 import { saveExamAttempt } from "@/lib/academy/progress";
 import { renderMarkdown } from "@/lib/academy/render";
@@ -36,6 +37,8 @@ export async function POST(req: Request) {
       startedAt?: unknown;
     } | null;
     if (!body) throw new HttpError(400, "The exam could not be read.");
+    const user = await currentUser();
+    await assertExamApi(user?.id ?? null);
 
     const answers = parseAnswerMap(body.answers);
     if (!answers) throw new HttpError(400, "Those answers could not be read.");
@@ -56,7 +59,6 @@ export async function POST(req: Request) {
     const withinTime = examWithinTime(startedAt ? startedAt.toISOString() : null, exam.timeLimitMinutes);
 
     const ready = outcome.passed != null;
-    const user = ready ? await currentUser() : null;
     let saved = false;
     if (user && ready) {
       await saveExamAttempt({

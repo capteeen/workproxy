@@ -68,7 +68,8 @@ export default function BuyProduct({
         window.location.assign(payload.checkoutUrl);
         return;
       }
-      router.push("/shop/purchases");
+      const next = returnPath && returnPath.startsWith("/") && !returnPath.startsWith("//") ? returnPath : "/shop/purchases";
+      router.push(next);
       router.refresh();
     } catch {
       setError("Payment could not be started.");

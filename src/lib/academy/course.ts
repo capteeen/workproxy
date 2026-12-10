@@ -8,6 +8,10 @@ export const TRAINER_HOME = "/academy";
 export const TRAINER_EXAM = "/academy/exam";
 export const TRAINER_CREDITS = "/academy/credits";
 
+export const COURSE_NAME = "AI Training Master Class";
+export const COURSE_PRICE_LABEL = "₦250";
+export const MASTERCLASS_PRODUCT_ID = "ai-training-masterclass";
+
 export function lessonPath(slug: string): string {
   return `/academy/${slug}`;
 }
@@ -16,6 +20,16 @@ const bySlug = new Map(course.modules.map((module) => [module.slug, module]));
 
 export function getModule(slug: string): CourseModule | undefined {
   return bySlug.get(slug);
+}
+
+/** Module 1 is the free preview. Every later class needs a paid purchase. */
+export function isPreviewLesson(slug: string): boolean {
+  return getModule(slug)?.number === 1;
+}
+
+export function loginPath(nextPath: string): string {
+  const safe = nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : TRAINER_HOME;
+  return `/auth/login?next=${encodeURIComponent(safe)}`;
 }
 
 export function modulesByPart(modules: CourseModule[] = course.modules): { part: string; modules: CourseModule[] }[] {

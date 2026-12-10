@@ -5,11 +5,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Markdown } from "@/components/academy/Markdown";
 import styles from "@/components/academy/academy.module.css";
-import { TRAINER_HOME, course } from "@/lib/academy/course";
+import { COURSE_NAME, TRAINER_HOME, course } from "@/lib/academy/course";
 
 export const metadata: Metadata = {
-  title: "AI Trainer Course credits",
-  description: "Sources, credits, and licences for the images and examples in the free AI Trainer Course.",
+  title: `${COURSE_NAME} credits`,
+  description: `Sources, credits, and licences for the images and examples in the ${COURSE_NAME}.`,
+  openGraph: {
+    title: `${COURSE_NAME} credits`,
+    description: `Sources, credits, and licences for the images and examples in the ${COURSE_NAME}.`,
+  },
 };
 
 export default function CreditsPage() {
@@ -21,9 +25,9 @@ export default function CreditsPage() {
           <Link href={TRAINER_HOME} className={styles.back}><ArrowLeft size={15} /> All classes</Link>
           <div className={styles.kicker}>
             <span className="badge badge-blue">Credits</span>
-            <span className="badge badge-green">Free</span>
           </div>
-          <h1 className={styles.h1}>Sources and licences</h1>
+          <h1 className={styles.h1}>{COURSE_NAME}</h1>
+          <p className={styles.sub}>Sources and licences</p>
           <p className={styles.lede}>
             {course.license} Captions under each image name the picture. This page lists where those images came from and which licence covers them.
           </p>

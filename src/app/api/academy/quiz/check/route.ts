@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { currentUser } from "@/lib/access";
+import { assertLessonApi } from "@/lib/academy/access";
 import { getModule } from "@/lib/academy/course";
 import { renderMarkdown } from "@/lib/academy/render";
 import { gradeQuiz, parseAnswerMap } from "@/lib/academy/score";
@@ -17,6 +19,8 @@ export async function POST(req: Request) {
     const lesson = getModule(body.moduleSlug);
     const question = lesson?.quiz.questions.find((item) => item.id === body.questionId);
     if (!lesson || !question) throw new HttpError(404, "That question was not found.");
+    const user = await currentUser();
+    await assertLessonApi(user?.id ?? null, lesson.slug);
 
     const answers = parseAnswerMap({ [question.id]: body.answer });
     if (!answers) throw new HttpError(400, "Enter an answer before checking.");

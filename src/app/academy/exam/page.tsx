@@ -1,23 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { FinalExam } from "@/components/academy/FinalExam";
 import { Markdown } from "@/components/academy/Markdown";
+import { Paywall } from "@/components/academy/Paywall";
 import styles from "@/components/academy/academy.module.css";
-import { TRAINER_EXAM, TRAINER_HOME, course, presentQuestion } from "@/lib/academy/course";
+import { openExam } from "@/lib/academy/access";
+import { COURSE_NAME, TRAINER_EXAM, TRAINER_HOME, course, loginPath, presentQuestion } from "@/lib/academy/course";
 import { loadViewer } from "@/lib/academy/progress";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "AI Trainer final exam",
-  description: "60-minute final exam for the free AI Trainer Course. Pass mark 30 of 40.",
+  title: `${COURSE_NAME} final exam`,
+  description: "60-minute final exam for the AI Training Master Class. Pass mark 30 of 40.",
 };
 
 export default async function ExamPage() {
   const { userId, progress } = await loadViewer();
+  const gate = await openExam(userId);
+  if (gate === "login") redirect(loginPath(TRAINER_EXAM));
+  if (gate === "pay") {
+    return (
+      <Paywall
+        title="Final exam"
+        detail="The final exam is part of the AI Training Master Class. Pay ₦250 to sit it. Module 1 stays free to preview."
+      />
+    );
+  }
   const exam = course.finalExam;
 
   return (
@@ -28,7 +41,6 @@ export default async function ExamPage() {
           <Link href={TRAINER_HOME} className={styles.back}><ArrowLeft size={15} /> All classes</Link>
           <div className={styles.kicker}>
             <span className="badge badge-violet">Final exam</span>
-            <span className="badge badge-green">Free</span>
           </div>
           <h1 className={styles.h1}>Final exam</h1>
           <div className={styles.metaGrid}>
@@ -42,11 +54,7 @@ export default async function ExamPage() {
               Latest saved result: {progress.exam.passed ? "passed" : "not passed"}, {progress.exam.totalPoints} points.
             </p>
           )}
-          {!userId && (
-            <p className={styles.sub}>
-              Guests can sit the exam. <Link href={`/auth/login?next=${encodeURIComponent(TRAINER_EXAM)}`}>Sign in</Link> to save the attempt.
-            </p>
-          )}
+          <p className={styles.sub}>Your result is saved on this account.</p>
           <Markdown source={exam.intro} />
           <p className={styles.sub}>{exam.passMark.scoring}</p>
           <FinalExam
