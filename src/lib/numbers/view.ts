@@ -17,7 +17,13 @@ type NumberRow = {
 };
 
 export function toCustomerNumber(row: NumberRow): CustomerNumber {
-  const status = row.status === "ACTIVE" ? "ACTIVE" : "PENDING_SETUP";
+  const pastExpiry = row.status === "ACTIVE" && Boolean(row.expiresAt && row.expiresAt.getTime() <= Date.now());
+  const status: CustomerNumber["status"] =
+    row.status === "EXPIRED" || pastExpiry
+      ? "EXPIRED"
+      : row.status === "ACTIVE"
+        ? "ACTIVE"
+        : "PENDING_SETUP";
   const paymentStatus = row.paymentStatus === "PAID" || row.paymentStatus === "UNPAID" ? row.paymentStatus : "NOT_CHARGED";
   return {
     id: row.id,
@@ -28,7 +34,7 @@ export function toCustomerNumber(row: NumberRow): CustomerNumber {
     months: row.months,
     amount: row.sellAmount,
     currency: row.sellCurrency,
-    e164: status === "ACTIVE" ? row.e164 : null,
+    e164: status === "ACTIVE" || (status === "EXPIRED" && row.paymentStatus === "PAID") ? row.e164 : null,
     status,
     paymentStatus,
     demo: row.demo,

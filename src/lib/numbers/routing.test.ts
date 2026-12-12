@@ -30,6 +30,18 @@ describe("number supplier routing", () => {
     assert.equal(routeCountry("US", custom).supplierId, "zernio");
   });
 
+  it("routes all countries to SignalWire when SignalWire credentials are configured", () => {
+    const swEnv = {
+      SIGNALWIRE_SPACE_URL: "work-proxy.signalwire.com",
+      SIGNALWIRE_PROJECT_ID: "proj-123",
+      SIGNALWIRE_API_TOKEN: "PSK_abc",
+    };
+    assert.equal(routeCountry("US", swEnv).supplierId, "signalwire");
+    assert.equal(routeCountry("CA", swEnv).supplierId, "signalwire");
+    assert.equal(routeCountry("GB", swEnv).supplierId, "signalwire");
+    assert.equal(routeCountry("AU", swEnv).supplierId, "signalwire");
+  });
+
   it("refuses Nigerian numbers and drops them from the picker", () => {
     assert.throws(() => routeCountry("NG", env), /Nigerian numbers are not offered/);
     assert.throws(() => routeCountry("NG", { NUMBERS_SUPPLIER_NG: "zernio" }), /Nigerian numbers are not offered/);

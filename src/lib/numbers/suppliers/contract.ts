@@ -1,6 +1,14 @@
-export type SupplierId = "didhub" | "zernio";
+export type SupplierId = "signalwire" | "didhub" | "zernio";
 
 export type Paperwork = "none" | "required" | "unknown";
+
+export type InboundMessage = {
+  id: string;
+  from: string;
+  to: string;
+  body: string;
+  receivedAt: string;
+};
 
 export type InventoryNumber = {
   display: string;
@@ -53,4 +61,6 @@ export interface NumberSupplier {
   price(input: { country: string }): Promise<SupplierQuote>;
   buy(input: { country: string; reference: string }): Promise<ProvisionResult>;
   details(input: { supplierNumberId?: string | null; e164?: string | null }): Promise<NumberDetails>;
+  messages?(input: { e164: string; since?: Date | null; until?: Date | null; limit?: number }): Promise<InboundMessage[]>;
+  release?(input: { supplierNumberId: string }): Promise<{ ok: boolean; held?: boolean }>;
 }

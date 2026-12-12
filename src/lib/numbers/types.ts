@@ -8,7 +8,7 @@ export type CustomerNumber = {
   amount: string;
   currency: string;
   e164: string | null;
-  status: "ACTIVE" | "PENDING_SETUP";
+  status: "ACTIVE" | "PENDING_SETUP" | "EXPIRED";
   paymentStatus: "PAID" | "NOT_CHARGED" | "UNPAID";
   demo: boolean;
   expiresAt: string | null;

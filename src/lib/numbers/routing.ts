@@ -24,7 +24,9 @@
 //   NUMBERS_COUNTRIES=US,GB,CA,AU
 // NG is dropped even if it is listed there.
 
-export const SUPPLIER_IDS = ["didhub", "zernio"] as const;
+import { signalwireConfiguredInEnv } from "@/lib/numbers/signalwire-helpers";
+
+export const SUPPLIER_IDS = ["signalwire", "didhub", "zernio"] as const;
 export type SupplierId = (typeof SUPPLIER_IDS)[number];
 
 export const DEFAULT_OFFERED = [
@@ -53,7 +55,7 @@ export function blockedCountry(code: string): boolean {
 function parseSupplier(value: string | undefined): SupplierId | null {
   if (!value) return null;
   const id = value.trim().toLowerCase();
-  if (id === "didhub" || id === "zernio") return id;
+  if (id === "signalwire" || id === "didhub" || id === "zernio") return id;
   return null;
 }
 
@@ -87,13 +89,21 @@ export function routeCountry(input: string, env: Env = process.env): { country: 
   if (specific) return { country, supplierId: specific };
   const mapped = mapFromEnv(env.NUMBERS_SUPPLIER_MAP)[country];
   if (mapped) return { country, supplierId: mapped };
-  const builtin = BUILTIN_ROUTES[country];
-  if (builtin) return { country, supplierId: builtin };
-  const fallback = parseSupplier(env.NUMBERS_SUPPLIER_DEFAULT) ?? "zernio";
   if (env.NUMBERS_SUPPLIER_DEFAULT?.trim() && !parseSupplier(env.NUMBERS_SUPPLIER_DEFAULT)) {
     throw new Error("The default number supplier is not supported.");
   }
-  return { country, supplierId: fallback };
+  const explicitDefault = parseSupplier(env.NUMBERS_SUPPLIER_DEFAULT);
+  const builtin = BUILTIN_ROUTES[country];
+  if (signalwireConfiguredInEnv(env)) {
+    const legacyConfigured =
+      (builtin === "didhub" && Boolean(env.DIDHUB_API_KEY?.trim())) ||
+      (builtin === "zernio" && Boolean(env.ZERNIO_API_KEY?.trim()));
+    if (!explicitDefault && !legacyConfigured) {
+      return { country, supplierId: "signalwire" };
+    }
+  }
+  if (builtin) return { country, supplierId: builtin };
+  return { country, supplierId: explicitDefault ?? "zernio" };
 }
 
 export function offeredCountryCodes(env: Env = process.env): string[] {
