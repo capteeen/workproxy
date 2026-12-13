@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
-import { COURSE_NAME, MASTERCLASS_PRODUCT_ID, course, getModule, isPreviewLesson, modulesByPart } from "./course";
+import imageSizes from "../../../content/academy/image-sizes.json";
+import { COURSE_NAME, MASTERCLASS_PRODUCT_ID, course, getModule, isPreviewLesson, modulesByPart, unplacedImages } from "./course";
 import { academyImageSrc, renderMarkdown, splitImageText } from "./render";
 import { examOutcome, examWithinTime, gradeQuiz, parseWrittenScore, scoreMcq, WRITTEN_POINT_MINIMUM, WRITTEN_POINT_MAX } from "./score";
 
@@ -111,5 +114,34 @@ describe("academy course content", () => {
       }
     }
     assert.equal(renderMarkdown(course.finalExam.intro).includes("fig_exam_workflow"), false);
+  });
+
+  it("ensures every referenced image in lessons, examples, practice, and quizzes exists on disk with dimensions", () => {
+    const sizes = imageSizes as Record<string, { w: number; h: number }>;
+    const imgDir = path.join(process.cwd(), "public/academy/images");
+    const markdownBlobs: string[] = [
+      ...course.intro.map((s) => s.markdown),
+      ...course.appendix.map((s) => s.markdown),
+    ];
+    for (const mod of course.modules) {
+      assert.equal(unplacedImages(mod).length, 0, `Unplaced image in ${mod.slug}`);
+      markdownBlobs.push(mod.lesson, mod.practice.task, mod.practice.answer);
+      for (const ex of mod.examples) {
+        markdownBlobs.push(ex.setup, ex.prompt, ex.responseA, ex.responseB, ex.justification);
+      }
+      for (const q of mod.quiz.questions) {
+        markdownBlobs.push(q.prompt, q.context ?? "");
+      }
+    }
+    for (const blob of markdownBlobs) {
+      for (const match of blob.matchAll(/!\[([^\]]*)\]\(images\/([^)]+)\)/g)) {
+        const [, alt, file] = match;
+        assert.ok(fs.existsSync(path.join(imgDir, file)), `Missing image file: ${file}`);
+        assert.ok(sizes[file]?.w > 0 && sizes[file]?.h > 0, `Missing dimensions for: ${file}`);
+        const parts = splitImageText(alt);
+        assert.ok(parts.caption.length > 0, `Missing caption for: ${file}`);
+        assert.ok(parts.credit, `Missing credit for: ${file}`);
+      }
+    }
   });
 });

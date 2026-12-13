@@ -1,4 +1,36 @@
 {
+  "ex_m16_banana_clip.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m16_perception_boxes.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m16_sponge_plate.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m17_box_stack.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m17_failure_cases.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m17_marker_clip.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m18_jar_clip.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m18_tomato_clip.jpg": {
+    "w": 1600,
+    "h": 900
+  },
   "mock_m01_dashboard.jpg": {
     "w": 1600,
     "h": 772
@@ -10,6 +42,10 @@
   "mock_m03_pairwise.jpg": {
     "w": 1600,
     "h": 862
+  },
+  "mock_m04_rlhf.jpg": {
+    "w": 1600,
+    "h": 900
   },
   "mock_m05_factcheck.jpg": {
     "w": 1600,
@@ -41,7 +77,7 @@
   },
   "mock_m12_interview.jpg": {
     "w": 1600,
-    "h": 657
+    "h": 900
   },
   "mock_m13_creative.jpg": {
     "w": 1600,
@@ -57,15 +93,15 @@
   },
   "mock_m16_robot.jpg": {
     "w": 1600,
-    "h": 779
+    "h": 900
   },
   "mock_m17_failure.jpg": {
     "w": 1600,
-    "h": 807
+    "h": 900
   },
   "mock_m18_ego.jpg": {
     "w": 1600,
-    "h": 715
+    "h": 900
   },
   "mock_m19_exam.jpg": {
     "w": 1600,
