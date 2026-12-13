@@ -91,7 +91,7 @@ export default async function ExamPage() {
                 )}
 
                 <div className={styles.prereqListWrap}>
-                  <div className={styles.qLabel}>Your 21-Class Completion Checklist</div>
+                  <div className={styles.qLabel}>Your {course.modules.length}-Class Completion Checklist</div>
                   <ul className={styles.prereqList}>
                     {course.modules.map((mod) => {
                       const isDone = doneSet.has(mod.slug);
@@ -132,7 +132,7 @@ export default async function ExamPage() {
           <h1 className={styles.h1}>AI Contributor Final Exam</h1>
           <div className={styles.metaGrid}>
             <div><strong>{exam.timeLimitMinutes}:00</strong><span>Time limit</span></div>
-            <div><strong>{exam.passMark.passPoints}/{exam.passMark.totalPoints}</strong><span>Pass mark (75%)</span></div>
+            <div><strong>{exam.passMark.passPoints}/{exam.passMark.totalPoints}</strong><span>Pass mark ({exam.passMark.percent}%)</span></div>
             <div><strong>{canvasCount} Labs + {writtenCount} Audits</strong><span>Interactive &amp; practical</span></div>
           </div>
           <p className={styles.sub}>{exam.passMark.rule}</p>

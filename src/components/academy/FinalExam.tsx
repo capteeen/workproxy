@@ -36,6 +36,21 @@ function isAnswered(question: ClientQuestion, entry: AnswerEntry | undefined): b
   return false;
 }
 
+function sanitizeAnswers(raw: Record<string, AnswerEntry>): Record<string, AnswerEntry> {
+  const cleaned: Record<string, AnswerEntry> = {};
+  for (const [id, entry] of Object.entries(raw)) {
+    if (typeof entry === "string") {
+      const trimmed = entry.trim();
+      if (trimmed.length > 0) cleaned[id] = trimmed;
+      continue;
+    }
+    if (typeof entry === "number" || (entry && typeof entry === "object")) {
+      cleaned[id] = entry;
+    }
+  }
+  return cleaned;
+}
+
 export function FinalExam({
   questions,
   timeLimitMinutes,
@@ -66,15 +81,18 @@ export function FinalExam({
   const phaseRef = useRef(phase);
   const submitRef = useRef<(forced: boolean) => void>(() => {});
   const submittingRef = useRef(false);
+  const recordingRef = useRef(false);
   const warnedRef = useRef(false);
   answersRef.current = answers;
   phaseRef.current = phase;
 
   const counts = useMemo(() => {
     const mcq = questions.filter((q) => q.type === "mcq").length;
-    const annotation = questions.filter((q) => q.type === "annotation").length;
+    const annotationQuestions = questions.filter((q) => q.type === "annotation");
+    const annotation = annotationQuestions.length;
+    const annotationPoints = annotationQuestions.reduce((sum, q) => sum + (q.annotation?.points ?? 2), 0);
     const written = questions.filter((q) => q.type === "written").length;
-    return { mcq, annotation, written };
+    return { mcq, annotation, annotationPoints, written };
   }, [questions]);
 
   const answeredCount = useMemo(
@@ -87,17 +105,31 @@ export function FinalExam({
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (!saved) return;
       const draft = JSON.parse(saved) as Draft;
-      if (!draft.startedAt || !draft.answers) return;
-      setAnswers(draft.answers);
-      answersRef.current = draft.answers;
+      if (!draft?.startedAt || !draft?.answers || typeof draft.answers !== "object") {
+        sessionStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      const startedMs = Date.parse(draft.startedAt);
+      const ageMs = Date.now() - startedMs;
+      if (!Number.isFinite(startedMs) || ageMs < -60_000 || ageMs > 24 * 60 * 60 * 1000) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      const cleaned = sanitizeAnswers(draft.answers);
+      if (ageMs >= limitSeconds * 1000 && Object.keys(cleaned).length === 0) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      setAnswers(cleaned);
+      answersRef.current = cleaned;
       setStartedAt(draft.startedAt);
       startedRef.current = draft.startedAt;
       setPhase("exam");
       phaseRef.current = "exam";
     } catch {
-      // A broken draft just means the learner starts fresh.
+      sessionStorage.removeItem(STORAGE_KEY);
     }
-  }, []);
+  }, [limitSeconds]);
 
   useEffect(() => {
     if (phase !== "exam" || !startedAt) return;
@@ -114,6 +146,7 @@ export function FinalExam({
 
   function begin() {
     const started = new Date().toISOString();
+    setError("");
     setStartedAt(started);
     startedRef.current = started;
     setPhase("exam");
@@ -123,7 +156,11 @@ export function FinalExam({
   useEffect(() => {
     if (!startedAt || phase !== "exam") return;
     const draft: Draft = { startedAt, answers };
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    } catch {
+      // Ignore storage quota errors.
+    }
   }, [answers, phase, startedAt]);
 
   async function submit(forced: boolean) {
@@ -139,17 +176,18 @@ export function FinalExam({
       const parts: string[] = [];
       if (missingObjective.length > 0) parts.push(`${missingObjective.length} objective/canvas item(s)`);
       if (missingWritten.length > 0) parts.push(`${missingWritten.length} practical written task(s)`);
-      setError(`You still have ${parts.join(" and ")} unanswered. Click "Submit exam" again to submit anyway, or use the Question Navigator to finish them.`);
+      setError(`You still have ${parts.join(" and ")} unanswered. Click "Submit exam" again to submit anyway, or use the Question map to finish them.`);
       return;
     }
     submittingRef.current = true;
     setBusy(true);
     setError("");
     try {
+      const payloadAnswers = sanitizeAnswers(answersRef.current);
       const response = await fetch("/api/academy/exam", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers: answersRef.current, startedAt: startedRef.current }),
+        body: JSON.stringify({ answers: payloadAnswers, startedAt: startedRef.current }),
       });
       const payload = await response.json() as ExamGrade & { error?: string };
       if (response.status === 401) {
@@ -172,20 +210,22 @@ export function FinalExam({
   submitRef.current = (forced: boolean) => { void submit(forced); };
 
   async function record() {
-    if (!grade) return;
+    if (!grade || recordingRef.current) return;
     const writtenIds = grade.written.map((item) => item.id);
     if (writtenIds.some((id) => writtenScores[id] == null)) {
-      setError(`Score all ${writtenIds.length} practical tasks from 0 to 5 using the rubric guides above.`);
+      setError(`Score all ${writtenIds.length} practical tasks from 0 to ${grade.perTaskMax} using the rubric guides above.`);
       return;
     }
+    recordingRef.current = true;
     setBusy(true);
     setError("");
     try {
+      const payloadAnswers = sanitizeAnswers(answersRef.current);
       const response = await fetch("/api/academy/exam", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          answers: answersRef.current,
+          answers: payloadAnswers,
           writtenScores,
           startedAt: startedRef.current,
         }),
@@ -198,9 +238,11 @@ export function FinalExam({
       if (!response.ok) throw new Error(payload.error || "The result could not be recorded.");
       setGrade(payload);
       setPhase("result");
+      phaseRef.current = "result";
       sessionStorage.removeItem(STORAGE_KEY);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (reason) {
+      recordingRef.current = false;
       setError(reason instanceof Error ? reason.message : "The result could not be recorded.");
     } finally {
       setBusy(false);
@@ -214,6 +256,7 @@ export function FinalExam({
 
   function setAnswer(id: string, next: AnswerEntry | null) {
     warnedRef.current = false;
+    setError("");
     setAnswers((current) => {
       const copy = { ...current };
       if (next == null) delete copy[id];
@@ -235,7 +278,7 @@ export function FinalExam({
           </div>
           <div className={styles.examBlueprintItem}>
             <strong>Part C · {counts.annotation} Interactive Image Annotation Labs</strong>
-            <span>2 pts each ({counts.annotation * 2} pts) — Draw tight 2D bounding boxes (IoU graded) &amp; place PNR keypoints</span>
+            <span>2 pts each ({counts.annotationPoints} pts) — Draw tight 2D bounding boxes (IoU graded) &amp; place PNR keypoints</span>
           </div>
           <div className={styles.examBlueprintItem}>
             <strong>Part D · {counts.written} Practical Rubric &amp; QC Audits</strong>
@@ -320,10 +363,15 @@ export function FinalExam({
               </div>
             </div>
           )}
+          {error && (
+            <p className={styles.examAlert} role="alert">{error}</p>
+          )}
         </div>
       )}
 
-      {error && <p className={styles.error} style={{ marginBottom: 14 }}>{error}</p>}
+      {phase !== "exam" && error && (
+        <p className={styles.examAlert} role="alert" style={{ marginBottom: 14 }}>{error}</p>
+      )}
 
       {phase === "exam" && questions.map((question, index) => {
         const prevSection = index > 0 ? questions[index - 1]?.section : null;
@@ -357,17 +405,20 @@ export function FinalExam({
 
               {question.type === "mcq" && (
                 <div className={styles.choices} role="radiogroup" aria-label={`Question ${index + 1}`}>
-                  {question.optionsHtml.map((option, optionIndex) => (
-                    <label key={optionIndex} className={styles.choice}>
-                      <input
-                        type="radio"
-                        name={question.id}
-                        checked={entry === optionIndex}
-                        onChange={() => setAnswer(question.id, optionIndex)}
-                      />
-                      <HtmlBlock className={`${styles.md} ${styles.inline}`} html={option} />
-                    </label>
-                  ))}
+                  {question.optionsHtml.map((option, optionIndex) => {
+                    const checked = entry === optionIndex;
+                    return (
+                      <label key={optionIndex} className={`${styles.choice} ${checked ? styles.choiceSelected : ""}`}>
+                        <input
+                          type="radio"
+                          name={question.id}
+                          checked={checked}
+                          onChange={() => setAnswer(question.id, optionIndex)}
+                        />
+                        <HtmlBlock className={`${styles.md} ${styles.inline}`} html={option} />
+                      </label>
+                    );
+                  })}
                 </div>
               )}
 
@@ -402,11 +453,14 @@ export function FinalExam({
       })}
 
       {phase === "exam" && (
-        <div className={styles.examBottomSubmit}>
-          <span>Answered {answeredCount} of {questions.length} items</span>
-          <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={() => submit(false)}>
-            {busy ? "Scoring exam…" : "Submit Final Exam"}
-          </button>
+        <div className={styles.examBottomBlock}>
+          {error && <p className={styles.examAlert} role="alert">{error}</p>}
+          <div className={styles.examBottomSubmit}>
+            <span>Answered {answeredCount} of {questions.length} items</span>
+            <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={() => submit(false)}>
+              {busy ? "Scoring exam…" : "Submit Final Exam"}
+            </button>
+          </div>
         </div>
       )}
 
@@ -513,14 +567,19 @@ export function FinalExam({
                   </div>
                   {phase === "review" && (
                     <div style={{ marginTop: 12 }}>
-                      <div className={styles.qLabel}>Assign your rubric score (0 to {grade.perTaskMax})</div>
+                      <div className={styles.qLabel}>
+                        Assign your rubric score (0 to {grade.perTaskMax} · {grade.perTaskMinimum}+ required to pass)
+                      </div>
                       <div className={styles.scores} role="group" aria-label={`Score for practical task ${index + 1}`}>
                         {Array.from({ length: grade.perTaskMax + 1 }, (_, score) => (
                           <button
                             key={score}
                             type="button"
                             aria-pressed={writtenScores[item.id] === score}
-                            onClick={() => setWrittenScores((current) => ({ ...current, [item.id]: score }))}
+                            onClick={() => {
+                              setError("");
+                              setWrittenScores((current) => ({ ...current, [item.id]: score }));
+                            }}
                           >
                             {score}
                           </button>
@@ -542,6 +601,35 @@ export function FinalExam({
                   <div className={styles.qLabel}>MCQ {idx + 1}</div>
                   {question?.contextHtml && <HtmlBlock className={styles.md} html={question.contextHtml} />}
                   {question && <HtmlBlock className={styles.md} html={question.promptHtml} />}
+                  {question && question.optionsHtml.length > 0 && (
+                    <div className={styles.reviewChoices}>
+                      {question.optionsHtml.map((option, optIdx) => {
+                        const isCorrectOpt = optIdx === item.correctIndex;
+                        const isPickedOpt = optIdx === item.selected;
+                        const tone = isCorrectOpt
+                          ? styles.choiceCorrect
+                          : isPickedOpt
+                            ? styles.choiceWrong
+                            : "";
+                        return (
+                          <div key={optIdx} className={`${styles.reviewChoice} ${tone}`}>
+                            <span className={styles.reviewChoiceTag}>
+                              {String.fromCharCode(65 + optIdx)}
+                            </span>
+                            <div className={styles.reviewChoiceBody}>
+                              <HtmlBlock className={`${styles.md} ${styles.inline}`} html={option} />
+                              {isCorrectOpt && <em className={styles.good}>Correct answer</em>}
+                              {isPickedOpt && !isCorrectOpt && <em className={styles.bad}>Your answer</em>}
+                              {isPickedOpt && isCorrectOpt && <em className={styles.good}>Your answer</em>}
+                            </div>
+                          </div>
+                        );
+                      })}
+                      {item.selected == null && (
+                        <p className={styles.reviewUnanswered}>Not answered during exam.</p>
+                      )}
+                    </div>
+                  )}
                   <strong className={item.correct ? styles.good : styles.bad}>{item.correct ? "Correct (+1 pt)" : "Incorrect (0 pts)"}</strong>
                   <HtmlBlock className={styles.md} html={item.explanationHtml} />
                 </div>
@@ -552,10 +640,13 @@ export function FinalExam({
       )}
 
       {phase === "review" && (
-        <div className={styles.row} style={{ marginTop: 18 }}>
-          <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={record}>
-            {busy ? "Recording result…" : signedIn ? "Calculate & Save Final Score" : "Calculate Final Score"}
-          </button>
+        <div className={styles.examBottomBlock}>
+          {error && <p className={styles.examAlert} role="alert">{error}</p>}
+          <div className={styles.row} style={{ marginTop: 0 }}>
+            <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={record}>
+              {busy ? "Recording result…" : signedIn ? "Calculate & Save Final Score" : "Calculate Final Score"}
+            </button>
+          </div>
         </div>
       )}
       {phase === "result" && (

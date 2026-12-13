@@ -53,8 +53,12 @@ describe("academy scoring", () => {
       "final-lab-1": { kind: "bbox", box: [0.502, 0.342, 0.138, 0.247] },
       "final-lab-3": { kind: "point", point: [0.63, 0.5] },
       "final-d1": "Response A is much better because it follows every constraint.",
+      "final-d2": "   ",
+      "final-d3": "",
     });
     assert.ok(parsed);
+    assert.equal("final-d2" in parsed, false);
+    assert.equal("final-d3" in parsed, false);
     const graded = gradeQuiz(course.finalExam.questions, {
       "final-lab-1": { kind: "bbox", box: [0.502, 0.342, 0.138, 0.247] },
       "final-lab-2": { kind: "bbox", box: [0.642, 0.593, 0.181, 0.191] },

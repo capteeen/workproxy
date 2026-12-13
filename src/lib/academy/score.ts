@@ -71,7 +71,8 @@ export function parseAnswerMap(value: unknown): AnswerMap | null {
     }
     if (typeof raw === "string") {
       const text = raw.trim();
-      if (text.length < 1 || text.length > 8000) return null;
+      if (text.length === 0) continue;
+      if (text.length > 8000) return null;
       out[key] = text;
       continue;
     }

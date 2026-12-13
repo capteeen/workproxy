@@ -3,7 +3,7 @@ import { ArrowRight, Award, CheckCircle2, Lock, Sparkles } from "lucide-react";
 import BuyProduct from "@/components/shop/BuyProduct";
 import { PriceOffer } from "@/components/shop/PriceOffer";
 import type { CourseModule } from "@/lib/academy/types";
-import { MASTERCLASS_PRODUCT_ID, TRAINER_HOME, course, lessonPath, loginPath } from "@/lib/academy/course";
+import { MASTERCLASS_PRODUCT_ID, TRAINER_HOME, course, lessonPath, loginPath, mcqCount } from "@/lib/academy/course";
 import type { PriceOfferView } from "@/lib/shop/compare-at";
 import styles from "./academy.module.css";
 
@@ -39,6 +39,10 @@ export function PreviewUpsell({
 }) {
   const destination = nextLesson ? lessonPath(nextLesson.slug) : TRAINER_HOME;
   const remaining = course.modules.length - 1;
+  const examMcqs = mcqCount(course.finalExam.questions);
+  const examLabs = course.finalExam.questions.filter((q) => q.type === "annotation").length;
+  const examWritten = course.finalExam.questions.filter((q) => q.type === "written").length;
+  const examMins = course.finalExam.timeLimitMinutes;
 
   return (
     <section className={styles.upsellBox} aria-label="Unlock the full AI Training Master Class">
@@ -51,7 +55,7 @@ export function PreviewUpsell({
         </h2>
         <p className={styles.upsellLede}>
           You just finished Class 01. Unlock the remaining {remaining} hands-on classes, worked A-vs-B evaluations, interactive
-          graded quizzes, and the 60-minute Final Exam with a single one-time payment.
+          graded quizzes, and the {examMins}-minute Final Exam with a single one-time payment.
         </p>
       </div>
 
@@ -80,7 +84,7 @@ export function PreviewUpsell({
           </li>
           <li>
             <CheckCircle2 size={17} />
-            <span><b>60-Minute Graded Final Exam:</b> 30 timed MCQs + 2 practical rubric evaluations modelled on real platform assessments.</span>
+            <span><b>{examMins}-Minute Graded Final Exam:</b> {examMcqs} timed MCQs + {examLabs} image annotation labs + {examWritten} practical rubric evaluations modelled on real platform assessments.</span>
           </li>
           <li>
             <Award size={17} />

@@ -37,7 +37,7 @@ import { loadViewer } from "@/lib/academy/progress";
 export const dynamic = "force-dynamic";
 
 const description =
-  "Master RLHF evaluation, platform screening assessments, fact-checking, coding/STEM/medical specialist tasks, and robotics video annotation across 20 practical classes. Start Class 01 free.";
+  `Master RLHF evaluation, platform screening assessments, fact-checking, coding/STEM/medical specialist tasks, and robotics video annotation across ${course.modules.length} practical classes. Start Class 01 free.`;
 
 export const metadata: Metadata = {
   title: COURSE_NAME,
@@ -246,7 +246,7 @@ export default async function AcademyPage() {
                 </h2>
                 <p className={styles.sub}>
                   {owned
-                    ? "Every class, worked example, quiz, and the 60-minute Final Exam are unlocked on your account."
+                    ? `Every class, worked example, quiz, and the ${course.finalExam.timeLimitMinutes}-minute Final Exam (unlocks once all classes are complete) are included on your account.`
                     : "Go beyond general guesswork. Build the exact quality habits that pass screening assessments and keep you in good standing on paid projects."}
                 </p>
 

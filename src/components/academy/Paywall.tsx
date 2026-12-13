@@ -34,6 +34,10 @@ export async function Paywall({
   const previewLesson = course.modules[0];
   const leadImage = lesson?.images.find((item) => item.file.includes("mock_")) ?? lesson?.images[0] ?? null;
   const leadCaption = leadImage ? splitImageText(leadImage.alt).caption : null;
+  const examMcqs = mcqCount(course.finalExam.questions);
+  const examLabs = course.finalExam.questions.filter((q) => q.type === "annotation").length;
+  const examWritten = course.finalExam.questions.filter((q) => q.type === "written").length;
+  const examMins = course.finalExam.timeLimitMinutes;
 
   return (
     <div className={styles.page}>
@@ -92,12 +96,12 @@ export async function Paywall({
                   <span className={styles.upsellPill}>One-Time Unlock · Lifetime Access</span>
                   <h2 className={styles.h2}>{COURSE_NAME}</h2>
                   <p className={styles.sub}>
-                    Unlock {lesson ? `Class ${String(lesson.number).padStart(2, "0")} and all ${course.modules.length} practical classes` : `all ${course.modules.length} classes and the 60-minute Final Exam`} across CV tailoring, screening, RLHF, fact-checking, coding, SQL, medical scribing, STEM math, and robotics annotation.
+                    Unlock {lesson ? `Class ${String(lesson.number).padStart(2, "0")} and all ${course.modules.length} practical classes` : `all ${course.modules.length} classes and the ${examMins}-minute Final Exam`} across CV tailoring, screening, RLHF, fact-checking, coding, SQL, medical scribing, STEM math, and robotics annotation.
                   </p>
                   <ul className={styles.compactChecklist}>
                     <li><CheckCircle2 size={16} /> All {course.modules.length} self-paced classes &amp; worked A-vs-B rubric breakdowns</li>
                     <li><CheckCircle2 size={16} /> Interactive quizzes with instant scoring &amp; model written answers</li>
-                    <li><CheckCircle2 size={16} /> Timed 60-minute Final Exam (30 MCQs + 2 practical evaluations)</li>
+                    <li><CheckCircle2 size={16} /> Timed {examMins}-minute Final Exam ({examMcqs} MCQs + {examLabs} image annotation labs + {examWritten} practical evaluations)</li>
                   </ul>
                 </div>
 
@@ -106,7 +110,7 @@ export async function Paywall({
                   <p className={styles.checkoutHint}>
                     {lesson
                       ? `Opens "${lesson.title}" immediately after payment.`
-                      : `Opens the Final Exam and all ${course.modules.length} classes immediately after payment.`}
+                      : `Unlocks all ${course.modules.length} classes right after payment. Complete every class quiz to sit the Final Exam.`}
                   </p>
                   <BuyProduct productId={MASTERCLASS_PRODUCT_ID} returnPath={returnPath} />
                   {!signedIn && (

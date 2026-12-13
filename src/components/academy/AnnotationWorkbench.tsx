@@ -48,9 +48,14 @@ export function AnnotationWorkbench({
 
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (readOnly || !onChange) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
     const pt = relPoint(event.clientX, event.clientY);
     if (!pt) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore synthetic or unsupported pointer capture.
+    }
 
     if (spec.mode === "point") {
       onChange({ kind: "point", point: [round3(pt[0]), round3(pt[1])] });
@@ -72,7 +77,18 @@ export function AnnotationWorkbench({
     setDraftBox([x, y, w, h]);
   }
 
+  function releaseCapture(event: React.PointerEvent<HTMLDivElement>) {
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // Ignore if already released.
+    }
+  }
+
   function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    releaseCapture(event);
     if (readOnly || spec.mode !== "bbox" || !dragStart || !onChange) return;
     const pt = relPoint(event.clientX, event.clientY) ?? dragStart;
     const x = round3(Math.min(dragStart[0], pt[0]));
@@ -86,6 +102,12 @@ export function AnnotationWorkbench({
     }
   }
 
+  function handlePointerCancel(event: React.PointerEvent<HTMLDivElement>) {
+    releaseCapture(event);
+    setDragStart(null);
+    setDraftBox(null);
+  }
+
   const activeBox: NormalizedBox | null =
     draftBox ??
     (review ? review.studentBox : value?.kind === "bbox" ? value.box : null);
@@ -94,6 +116,10 @@ export function AnnotationWorkbench({
     review ? review.studentPoint : value?.kind === "point" ? value.point : null;
 
   const goldBox = review?.goldBox ?? null;
+  const imgW = spec.imageWidth > 0 ? spec.imageWidth : 1600;
+  const imgH = spec.imageHeight > 0 ? spec.imageHeight : 900;
+  const crossArm = Math.round(Math.min(imgW, imgH) * 0.028);
+  const pointRadius = Math.round(Math.min(imgW, imgH) * 0.016);
 
   return (
     <div className={styles.annoWrap}>
@@ -136,18 +162,19 @@ export function AnnotationWorkbench({
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
       >
         <img
           src={spec.imageSrc}
           alt={spec.imageAlt}
-          width={spec.imageWidth}
-          height={spec.imageHeight}
+          width={imgW}
+          height={imgH}
           draggable={false}
         />
 
         <svg
           className={styles.annoSvg}
-          viewBox="0 0 1000 1000"
+          viewBox={`0 0 ${imgW} ${imgH}`}
           preserveAspectRatio="none"
           aria-hidden="true"
         >
@@ -155,14 +182,15 @@ export function AnnotationWorkbench({
           {goldBox && (
             <g>
               <rect
-                x={goldBox[0] * 1000}
-                y={goldBox[1] * 1000}
-                width={goldBox[2] * 1000}
-                height={goldBox[3] * 1000}
+                x={goldBox[0] * imgW}
+                y={goldBox[1] * imgH}
+                width={goldBox[2] * imgW}
+                height={goldBox[3] * imgH}
                 fill="rgba(16, 185, 129, 0.16)"
                 stroke="#10b981"
-                strokeWidth="5"
-                strokeDasharray="12 6"
+                strokeWidth="3"
+                strokeDasharray="10 6"
+                vectorEffect="non-scaling-stroke"
               />
             </g>
           )}
@@ -171,13 +199,14 @@ export function AnnotationWorkbench({
           {activeBox && (
             <g>
               <rect
-                x={activeBox[0] * 1000}
-                y={activeBox[1] * 1000}
-                width={activeBox[2] * 1000}
-                height={activeBox[3] * 1000}
+                x={activeBox[0] * imgW}
+                y={activeBox[1] * imgH}
+                width={activeBox[2] * imgW}
+                height={activeBox[3] * imgH}
                 fill="rgba(37, 99, 235, 0.16)"
                 stroke="#2563eb"
-                strokeWidth="5"
+                strokeWidth="3"
+                vectorEffect="non-scaling-stroke"
               />
             </g>
           )}
@@ -186,32 +215,47 @@ export function AnnotationWorkbench({
           {activePoint && (
             <g>
               <line
-                x1={activePoint[0] * 1000 - 22}
-                y1={activePoint[1] * 1000}
-                x2={activePoint[0] * 1000 + 22}
-                y2={activePoint[1] * 1000}
+                x1={activePoint[0] * imgW - crossArm}
+                y1={activePoint[1] * imgH}
+                x2={activePoint[0] * imgW + crossArm}
+                y2={activePoint[1] * imgH}
                 stroke="#2563eb"
-                strokeWidth="5"
+                strokeWidth="3"
+                vectorEffect="non-scaling-stroke"
               />
               <line
-                x1={activePoint[0] * 1000}
-                y1={activePoint[1] * 1000 - 22}
-                x2={activePoint[0] * 1000}
-                y2={activePoint[1] * 1000 + 22}
+                x1={activePoint[0] * imgW}
+                y1={activePoint[1] * imgH - crossArm}
+                x2={activePoint[0] * imgW}
+                y2={activePoint[1] * imgH + crossArm}
                 stroke="#2563eb"
-                strokeWidth="5"
+                strokeWidth="3"
+                vectorEffect="non-scaling-stroke"
               />
               <circle
-                cx={activePoint[0] * 1000}
-                cy={activePoint[1] * 1000}
-                r="13"
+                cx={activePoint[0] * imgW}
+                cy={activePoint[1] * imgH}
+                r={pointRadius}
                 fill="rgba(37, 99, 235, 0.28)"
                 stroke="#ffffff"
-                strokeWidth="3"
+                strokeWidth="2.5"
+                vectorEffect="non-scaling-stroke"
               />
             </g>
           )}
         </svg>
+
+        {activeBox && activeBox[2] >= 0.02 && (
+          <span
+            className={styles.annoBoxTag}
+            style={{
+              left: `${Math.min(activeBox[0] * 100, 82)}%`,
+              top: `${Math.max(activeBox[1] * 100, 1)}%`,
+            }}
+          >
+            {spec.targetLabel}
+          </span>
+        )}
       </div>
 
       <div className={styles.annoFooter}>

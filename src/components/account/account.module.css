@@ -400,8 +400,8 @@
 
 @media (max-width: 560px) {
   .shellSearch kbd, .iconBtn { display: none; }
-  .shellSearch { width: auto; flex: 1; }
-  .topActions { margin-left: 0; }
+  .shellSearch { width: auto; flex: 1; min-width: 0; }
+  .topActions { margin-left: 0; flex-shrink: 0; }
 }
 
 .fundWrap { display: flex; justify-content: center; }

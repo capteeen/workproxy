@@ -49,7 +49,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     return (
       <Paywall
         title={lesson.title}
-        detail="Preview what this class covers below, then unlock all 20 practical classes, graded quizzes, and the 60-minute Final Exam with one payment."
+        detail={`Preview what this class covers below, then unlock all ${course.modules.length} practical classes, graded quizzes, and the ${course.finalExam.timeLimitMinutes}-minute Final Exam with one payment.`}
         lesson={lesson}
         signedIn={Boolean(userId)}
         returnPath={lessonPath(lesson.slug)}

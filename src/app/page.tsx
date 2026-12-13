@@ -372,7 +372,7 @@ export default function HomePage() {
                 </div>
                 <h3>AI Training Master Class: learn annotation, RLHF, CV tailoring, and rubric grading</h3>
                 <p>
-                  Most applicants fail platform screening because they write generic resumes or vague one-line justifications. Our structured curriculum walks through real pairwise evaluations, fact-checking, coding &amp; SQL rubrics, medical scribing, STEM math, robotics video labeling, and a timed 60-minute final exam.
+                  Most applicants fail platform screening because they write generic resumes or vague one-line justifications. Our structured curriculum walks through real pairwise evaluations, fact-checking, coding &amp; SQL rubrics, medical scribing, STEM math, robotics video labeling, and a timed 75-minute final exam.
                 </p>
                 <div className="lp-academy-price">
                   <s>₦50,000</s>
