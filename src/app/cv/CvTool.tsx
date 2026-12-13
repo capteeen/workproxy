@@ -101,6 +101,7 @@ function fromParsed(parsed: ParsedCv): Draft {
 function toRequest(draft: Draft): CvRequest {
   return {
     ...draft,
+    includeTargetPreview: false,
     mode: draft.mode === "platform" ? "platform" : "job",
     skills: draft.skills.filter((skill) => skill.include).map((skill) => skill.label),
   };
@@ -980,10 +981,6 @@ function QuestionsStep({
             <button type="button" className={!draft.rlhf ? "on" : ""} onClick={() => onChange({ ...draft, rlhf: false })}>No</button>
           </div>
           <p className="cv-lead">RLHF is mentioned only if you choose Yes.</p>
-          <label className="cv-check">
-            <input type="checkbox" checked={draft.includeTargetPreview} onChange={(event) => onChange({ ...draft, includeTargetPreview: event.target.checked })} />
-            <span>Also create the labeled target preview. It is a separate download and is not the CV you use to apply.</span>
-          </label>
         </fieldset>
       )}
 
@@ -1090,20 +1087,8 @@ function ResultStep({
       <div className="cv-actions">
         <button type="button" className="btn btn-primary" onClick={() => download(ready.files.docx, `${base}-CV.docx`, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")}>Download Word</button>
         <button type="button" className="btn btn-secondary" onClick={() => download(ready.files.pdf, `${base}-CV.pdf`, "application/pdf")}>Download PDF</button>
-        {ready.files.targetDocx && (
-          <button type="button" className="btn btn-secondary" onClick={() => download(ready.files.targetDocx!, `${base}-Target-Preview.docx`, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")}>Download target preview (Word)</button>
-        )}
-        {ready.files.targetPdf && (
-          <button type="button" className="btn btn-secondary" onClick={() => download(ready.files.targetPdf!, `${base}-Target-Preview.pdf`, "application/pdf")}>Download target preview (PDF)</button>
-        )}
       </div>
       <Paper model={ready.apply} />
-      {ready.target && (
-        <>
-          <h3>Target preview, separate from the apply CV</h3>
-          <Paper model={ready.target} />
-        </>
-      )}
       <button type="button" className="btn btn-ghost" onClick={onBack}>Back to questions</button>
     </section>
   );
