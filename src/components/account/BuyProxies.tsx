@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
-import { FileText, Globe, GraduationCap, Monitor, Phone, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileText, Globe, GraduationCap, Monitor, Phone, Plus, Server, Sparkles } from "lucide-react";
 import { countryName, firstName, flagEmoji, formatMoney } from "@/lib/geo";
 import type { PriceOfferView } from "@/lib/shop/compare-at";
 import { PriceOffer } from "@/components/shop/PriceOffer";
@@ -151,22 +151,41 @@ export default function BuyProxies({
 
   return (
     <div id="proxy-dashboard">
-      <h1 className={styles.hey}>Hey, {firstName(name, email)}</h1>
-      <h2 className={styles.need}>What do you need?</h2>
+      <div className={styles.pageHead}>
+        <div>
+          <h1 className={styles.hey}>Hey, {firstName(name, email)}</h1>
+          <p className={styles.pageSub}>What do you need today?</p>
+        </div>
+        <div className={styles.pageActions}>
+          <Link href="/proxies/mine" className={styles.ghost}><Server size={15} /> My proxies</Link>
+          <Link href="/dashboard/wallet" className={styles.orange}><Plus size={15} /> Top up wallet</Link>
+        </div>
+      </div>
+
       <div className={styles.offeringGroups}>
         {OFFERING_GROUPS.map((group) => (
-          <div key={group.label} className={styles.offeringGroup}>
-            <p className={styles.offeringGroupTitle}>{group.label}</p>
+          <section key={group.label} className={styles.offeringGroup}>
+            <div className={styles.offeringGroupTitle}>
+              <h3>{group.label}</h3>
+              <span>{group.items.length} services</span>
+            </div>
             <div className={styles.offeringCards}>
               {group.items.map((item) => {
                 const Icon = item.icon;
+                const head = (
+                  <div className={styles.serviceTop}>
+                    <span className={styles.serviceIcon}><Icon size={16} /></span>
+                    {item.current
+                      ? <span className={`${styles.tag} ${styles.tagActive}`}>Active</span>
+                      : item.fresh && <span className={styles.tag}>New</span>}
+                  </div>
+                );
                 if (!item.current) {
                   return (
                     <Link key={item.href} href={item.href} className={styles.service}>
-                      {item.fresh && <span className={styles.tag}>New</span>}
-                      <Icon size={18} />
+                      {head}
                       <b>{item.title}</b>
-                      <span>{item.subtitle}</span>
+                      <span className={styles.serviceSub}>{item.subtitle}</span>
                       {item.href === "/academy" && academyOffer && (
                         <PriceOffer offer={academyOffer} size="sm" />
                       )}
@@ -175,35 +194,41 @@ export default function BuyProxies({
                 }
                 return (
                   <button key={item.href} type="button" className={`${styles.service} ${styles.serviceOn}`} onClick={() => setServiceId(null)}>
-                    <span className={styles.tag}>Active</span>
-                    <Icon size={18} />
+                    {head}
                     <b>{item.title}</b>
-                    <span>{item.subtitle}</span>
+                    <span className={styles.serviceSub}>{item.subtitle}</span>
                   </button>
                 );
               })}
             </div>
-          </div>
+          </section>
         ))}
       </div>
 
       {catalogue?.notice && <p className={styles.note} style={{ marginTop: 16 }}>{catalogue.notice}</p>}
 
       {!service && (
-        <div className={styles.serviceGrid} style={{ marginTop: 22 }} id="proxy-types">
-          {(catalogue?.services ?? []).map((item) => (
-            <button key={item.id} type="button" className={styles.service} onClick={() => { setServiceId(item.id); setDraft({ quantity: 1, traffic: 1, planId: item.plans[0]?.id }); setQuery(""); }}>
-              <b>{item.label}</b>
-              <span>{item.subtitle}</span>
-            </button>
-          ))}
-          {!catalogue && <p>Loading proxy types…</p>}
-        </div>
+        <section className={`${styles.panel} ${styles.sectionCard}`} id="proxy-types">
+          <div className={styles.panelHead}>
+            <h2>Choose a proxy type</h2>
+            {catalogue && <span className={styles.count}>{catalogue.services.length} types</span>}
+          </div>
+          <div className={styles.serviceGrid}>
+            {(catalogue?.services ?? []).map((item) => (
+              <button key={item.id} type="button" className={styles.service} onClick={() => { setServiceId(item.id); setDraft({ quantity: 1, traffic: 1, planId: item.plans[0]?.id }); setQuery(""); }}>
+                <b>{item.label}</b>
+                <span className={styles.serviceSub}>{item.subtitle}</span>
+                <span className={styles.serviceArrow}>Configure <ArrowRight size={13} /></span>
+              </button>
+            ))}
+            {!catalogue && Array.from({ length: 4 }, (_, index) => <div key={index} className={styles.skeleton} aria-hidden />)}
+          </div>
+        </section>
       )}
 
       {service && options && (
-        <section id="proxy-country">
-          <button type="button" className={styles.back} onClick={() => setServiceId(null)}>← Proxies</button>
+        <section id="proxy-country" className={`${styles.panel} ${styles.sectionCard}`}>
+          <button type="button" className={styles.back} onClick={() => setServiceId(null)}><ArrowLeft size={14} /> All proxy types</button>
           <h2 className={styles.typeTitle}>{service.label}</h2>
           <p style={{ color: "#78716c" }}>{service.subtitle}</p>
           <p style={{ maxWidth: 560, marginTop: 8 }}>{service.blurb}</p>
