@@ -29,6 +29,7 @@ export type ResolvedCvBackend =
       baseUrl: string;
       apiKey: string;
       model: string;
+      allowCatalogFallback?: boolean;
     }
   | {
       kind: "anthropic";
@@ -39,13 +40,20 @@ export type ResolvedCvBackend =
     };
 
 export const CV_MODELS = {
-  nvidiaPrimary: "meta/llama-3.3-70b-instruct",
-  nvidiaFallback: "qwen/qwen2.5-72b-instruct",
-  groq: "llama-3.3-70b-versatile",
-  gemini: "gemini-2.5-flash",
-  openrouterPrimary: "meta-llama/llama-3.3-70b-instruct:free",
-  openrouterFallback: "qwen/qwen3-32b:free",
-  openai: "gpt-4o-mini",
+  nvidia: [
+    "mistralai/mistral-large-4-1t-a52b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "z-ai/glm-5.3-flash",
+    "minimaxai/minimax-m3.1-flash",
+    "google/gemma-3-12b-it",
+  ],
+  groq: ["llama-3.3-70b-versatile"],
+  gemini: ["gemini-2.5-flash"],
+  openrouter: [
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3.5-lightning:free",
+  ],
+  openai: ["gpt-4o-mini"],
   anthropic: "claude-haiku-4-5",
 };
 
@@ -68,75 +76,78 @@ export function resolveCvBackends(): ResolvedCvBackend[] {
   const nvidiaKey = readServerKey("NVIDIA_NIM_API_KEY") ?? readServerKey("NVIDIA_API_KEY");
   if (nvidiaKey) {
     const baseUrl = overrideBase ?? "https://integrate.api.nvidia.com/v1";
-    list.push({
-      kind: "openai-compatible",
-      label: "nvidia-nim",
-      baseUrl,
-      apiKey: nvidiaKey,
-      model: overrideModel ?? CV_MODELS.nvidiaPrimary,
-    });
-    if (!overrideModel) {
+    const models = overrideModel ? [overrideModel] : CV_MODELS.nvidia;
+    models.forEach((model, idx) => {
       list.push({
         kind: "openai-compatible",
-        label: "nvidia-nim-fallback",
+        label: idx === 0 ? "nvidia-nim" : `nvidia-nim-${idx + 1}`,
         baseUrl,
         apiKey: nvidiaKey,
-        model: CV_MODELS.nvidiaFallback,
+        model,
+        allowCatalogFallback: idx === models.length - 1,
       });
-    }
+    });
   }
 
   const groqKey = readServerKey("GROQ_API_KEY");
   if (groqKey) {
-    list.push({
-      kind: "openai-compatible",
-      label: "groq",
-      baseUrl: overrideBase ?? "https://api.groq.com/openai/v1",
-      apiKey: groqKey,
-      model: overrideModel ?? CV_MODELS.groq,
+    const baseUrl = overrideBase ?? "https://api.groq.com/openai/v1";
+    const models = overrideModel ? [overrideModel] : CV_MODELS.groq;
+    models.forEach((model) => {
+      list.push({
+        kind: "openai-compatible",
+        label: "groq",
+        baseUrl,
+        apiKey: groqKey,
+        model,
+        allowCatalogFallback: true,
+      });
     });
   }
 
   const geminiKey = readServerKey("GEMINI_API_KEY");
   if (geminiKey) {
-    list.push({
-      kind: "openai-compatible",
-      label: "gemini",
-      baseUrl: overrideBase ?? "https://generativelanguage.googleapis.com/v1beta/openai",
-      apiKey: geminiKey,
-      model: overrideModel ?? CV_MODELS.gemini,
+    const baseUrl = overrideBase ?? "https://generativelanguage.googleapis.com/v1beta/openai";
+    const models = overrideModel ? [overrideModel] : CV_MODELS.gemini;
+    models.forEach((model) => {
+      list.push({
+        kind: "openai-compatible",
+        label: "gemini",
+        baseUrl,
+        apiKey: geminiKey,
+        model,
+      });
     });
   }
 
   const openrouterKey = readServerKey("OPENROUTER_API_KEY");
   if (openrouterKey) {
     const baseUrl = overrideBase ?? "https://openrouter.ai/api/v1";
-    list.push({
-      kind: "openai-compatible",
-      label: "openrouter",
-      baseUrl,
-      apiKey: openrouterKey,
-      model: overrideModel ?? CV_MODELS.openrouterPrimary,
-    });
-    if (!overrideModel) {
+    const models = overrideModel ? [overrideModel] : CV_MODELS.openrouter;
+    models.forEach((model, idx) => {
       list.push({
         kind: "openai-compatible",
-        label: "openrouter-fallback",
+        label: idx === 0 ? "openrouter" : `openrouter-${idx + 1}`,
         baseUrl,
         apiKey: openrouterKey,
-        model: CV_MODELS.openrouterFallback,
+        model,
+        allowCatalogFallback: idx === models.length - 1,
       });
-    }
+    });
   }
 
   const openaiKey = readServerKey("OPENAI_API_KEY");
   if (openaiKey) {
-    list.push({
-      kind: "openai-compatible",
-      label: "openai",
-      baseUrl: overrideBase ?? readEnv("OPENAI_BASE_URL") ?? "https://api.openai.com/v1",
-      apiKey: openaiKey,
-      model: overrideModel ?? CV_MODELS.openai,
+    const baseUrl = overrideBase ?? readEnv("OPENAI_BASE_URL") ?? "https://api.openai.com/v1";
+    const models = overrideModel ? [overrideModel] : CV_MODELS.openai;
+    models.forEach((model) => {
+      list.push({
+        kind: "openai-compatible",
+        label: "openai",
+        baseUrl,
+        apiKey: openaiKey,
+        model,
+      });
     });
   }
 

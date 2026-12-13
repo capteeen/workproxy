@@ -33,10 +33,15 @@ const JSON_SCHEMA_INSTRUCTION = [
   "}",
 ].join("\n");
 
+const NON_CHAT_MODEL_RE =
+  /embed|guard|safety|retriever|clip|detector|translate|pii|calibration|whisper|tts|rerank|moderation/i;
+
 export class GenerationError extends Error {
-  constructor(message: string) {
+  status?: number;
+  constructor(message: string, status?: number) {
     super(message);
     this.name = "GenerationError";
+    this.status = status;
   }
 }
 
@@ -94,6 +99,37 @@ export function extractModelJson(rawText: string): ModelCopy {
   return copySchema.parse(normalized);
 }
 
+async function discoverLiveChatModels(baseUrl: string, apiKey: string, alreadyTried: Set<string>): Promise<string[]> {
+  const url = `${baseUrl.replace(/\/+$/, "")}/models`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8_000);
+  try {
+    const res = await fetch(url, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+      signal: controller.signal,
+    });
+    if (!res.ok) return [];
+    const body = (await res.json()) as { data?: Array<{ id?: string }> };
+    const all = (body.data ?? [])
+      .map((item) => item.id ?? "")
+      .filter((id) => id.length > 0 && !alreadyTried.has(id) && !NON_CHAT_MODEL_RE.test(id));
+    if (baseUrl.includes("openrouter.ai")) {
+      return all.filter((id) => id.endsWith(":free")).slice(0, 2);
+    }
+    // Prefer fast flash / lightning / instruct / large chat models first
+    const scored = all.sort((a, b) => {
+      const rank = (id: string) =>
+        /flash|lightning|mistral-large|gemma|instruct|kimi|nemotron/i.test(id) ? 0 : 1;
+      return rank(a) - rank(b);
+    });
+    return scored.slice(0, 2);
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function runOpenAiCompatible(
   backend: Extract<ResolvedCvBackend, { kind: "openai-compatible" }>,
   prompt: string,
@@ -109,7 +145,7 @@ async function runOpenAiCompatible(
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 45_000);
+  const timeout = setTimeout(() => controller.abort(), 28_000);
   try {
     const response = await fetch(endpoint, {
       method: "POST",
@@ -118,7 +154,7 @@ async function runOpenAiCompatible(
       body: JSON.stringify({
         model: backend.model,
         temperature: 0.2,
-        max_tokens: 3200,
+        max_tokens: 4096,
         messages: [
           { role: "system", content: `${SYSTEM_PROMPT}\n\n${JSON_SCHEMA_INSTRUCTION}` },
           { role: "user", content: prompt },
@@ -128,15 +164,16 @@ async function runOpenAiCompatible(
 
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
-      throw new GenerationError(`${backend.label} HTTP ${response.status}: ${detail.slice(0, 160)}`);
+      throw new GenerationError(`${backend.label} (${backend.model}) HTTP ${response.status}: ${detail.slice(0, 140)}`, response.status);
     }
 
     const payload = (await response.json()) as {
-      choices?: Array<{ message?: { content?: string | null } }>;
+      choices?: Array<{ message?: { content?: string | null; reasoning_content?: string | null } }>;
     };
-    const content = payload.choices?.[0]?.message?.content;
+    const msg = payload.choices?.[0]?.message;
+    const content = msg?.content || msg?.reasoning_content;
     if (!content || typeof content !== "string") {
-      throw new GenerationError(`${backend.label} returned an empty completion.`);
+      throw new GenerationError(`${backend.label} (${backend.model}) returned an empty completion.`);
     }
     return extractModelJson(content);
   } finally {
@@ -173,15 +210,42 @@ export async function generateCopy(input: CvRequest): Promise<{ copy: ModelCopy;
 
   const prompt = buildPrompt(input);
   const errors: string[] = [];
+  const triedModels = new Set<string>();
+  let sawGoneOrNotFound = false;
 
   for (const backend of backends) {
+    triedModels.add(backend.model);
     try {
       const copy = backend.kind === "anthropic"
         ? await runAnthropic(backend, prompt)
         : await runOpenAiCompatible(backend, prompt);
       return { copy, model: `${backend.label}:${backend.model}` };
     } catch (error) {
+      if (error instanceof GenerationError && (error.status === 404 || error.status === 410)) {
+        sawGoneOrNotFound = true;
+      }
       errors.push(safeMessage(error));
+
+      // If all preset models for this provider hit 404/410 (e.g., future catalog rotation), auto-discover live chat models from /models
+      if (
+        backend.kind === "openai-compatible" &&
+        backend.allowCatalogFallback &&
+        sawGoneOrNotFound
+      ) {
+        const discovered = await discoverLiveChatModels(backend.baseUrl, backend.apiKey, triedModels);
+        for (const liveModel of discovered) {
+          triedModels.add(liveModel);
+          try {
+            const copy = await runOpenAiCompatible(
+              { ...backend, label: `${backend.label}-auto`, model: liveModel, allowCatalogFallback: false },
+              prompt,
+            );
+            return { copy, model: `${backend.label}:${liveModel}` };
+          } catch (innerError) {
+            errors.push(safeMessage(innerError));
+          }
+        }
+      }
     }
   }
 
