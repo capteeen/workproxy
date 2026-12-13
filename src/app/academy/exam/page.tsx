@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { FinalExam } from "@/components/academy/FinalExam";
 import { Markdown } from "@/components/academy/Markdown";
 import { Paywall } from "@/components/academy/Paywall";
 import styles from "@/components/academy/academy.module.css";
 import { openExam } from "@/lib/academy/access";
-import { COURSE_NAME, TRAINER_EXAM, TRAINER_HOME, course, loginPath, presentQuestion } from "@/lib/academy/course";
+import { COURSE_NAME, TRAINER_EXAM, TRAINER_HOME, course, presentQuestion } from "@/lib/academy/course";
 import { loadViewer } from "@/lib/academy/progress";
 
 export const dynamic = "force-dynamic";
@@ -20,12 +19,13 @@ export const metadata: Metadata = {
 export default async function ExamPage() {
   const { userId, progress } = await loadViewer();
   const gate = await openExam(userId);
-  if (gate === "login") redirect(loginPath(TRAINER_EXAM));
-  if (gate === "pay") {
+  if (gate === "login" || gate === "pay") {
     return (
       <Paywall
-        title="Final exam"
-        detail="The final exam is part of the AI Training Master Class. Buy the class to sit it. Module 1 stays free to preview."
+        title="60-Minute Graded Final Exam"
+        detail="Test yourself under real platform assessment conditions: 30 timed multiple-choice questions and 2 practical rubric evaluations (pass mark 30/40). Unlock the full AI Training Master Class to sit the exam."
+        signedIn={Boolean(userId)}
+        returnPath={TRAINER_EXAM}
       />
     );
   }

@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, CheckCircle, Clock } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, CheckCircle, Clock, Lock, Sparkles } from "lucide-react";
 import { Markdown } from "@/components/academy/Markdown";
 import { ModuleQuiz } from "@/components/academy/ModuleQuiz";
 import { Paywall } from "@/components/academy/Paywall";
+import { PreviewUpsell } from "@/components/academy/PreviewUpsell";
 import styles from "@/components/academy/academy.module.css";
 import { openLesson } from "@/lib/academy/access";
 import { academyImageSrc } from "@/lib/academy/render";
 import {
   COURSE_NAME,
+  MASTERCLASS_PRODUCT_ID,
   TRAINER_EXAM,
   TRAINER_HOME,
   course,
   getModule,
   isPreviewLesson,
   lessonPath,
-  loginPath,
   moduleNeighbors,
   presentQuestion,
   unplacedImages,
 } from "@/lib/academy/course";
 import { loadViewer } from "@/lib/academy/progress";
+import { hasAccess } from "@/lib/shop/access";
+import { loadCatalogOffer } from "@/lib/shop/catalog-price";
 
 export const dynamic = "force-dynamic";
 
@@ -42,15 +45,22 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   const { userId, progress } = await loadViewer();
   const gate = await openLesson(userId, lesson.slug);
-  if (gate === "login") redirect(loginPath(lessonPath(lesson.slug)));
-  if (gate === "pay") {
+  if (gate === "login" || gate === "pay") {
     return (
       <Paywall
         title={lesson.title}
-        detail="This class is part of the AI Training Master Class. Module 1 is the free preview. Buy the class to open this lesson, its quiz, and the exam."
+        detail="Preview what this class covers below, then unlock all 20 practical classes, graded quizzes, and the 60-minute Final Exam with one payment."
+        lesson={lesson}
+        signedIn={Boolean(userId)}
+        returnPath={lessonPath(lesson.slug)}
       />
     );
   }
+
+  const isPreview = isPreviewLesson(lesson.slug);
+  const owned = userId ? await hasAccess(userId, MASTERCLASS_PRODUCT_ID).catch(() => false) : false;
+  const offer = isPreview && !owned ? await loadCatalogOffer(MASTERCLASS_PRODUCT_ID) : null;
+
   const { prev, next } = moduleNeighbors(lesson.slug);
   const quizScore = progress?.quizzes[lesson.slug];
   const finished = progress?.completed.includes(lesson.slug) ?? false;
@@ -61,10 +71,23 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       <div className={styles.wrap}>
         <div className={styles.narrow}>
           <Link href={TRAINER_HOME} className={styles.back}><ArrowLeft size={15} /> All classes</Link>
+
+          {isPreview && !owned && (
+            <div className={styles.previewBanner}>
+              <div>
+                <strong><Sparkles size={14} /> Free Preview · Class 01 of {course.modules.length}</strong>
+                <span>Enjoy the complete first class, worked A-vs-B evaluation, and interactive quiz free — no card required.</span>
+              </div>
+              <a href="#unlock-masterclass" className={styles.previewBannerCta}>
+                Unlock all 20 classes <ArrowRight size={13} />
+              </a>
+            </div>
+          )}
+
           <div className={styles.lessonHead}>
             <div className={styles.kicker}>
               <span className="badge badge-blue">{lesson.part}</span>
-              {isPreviewLesson(lesson.slug) && <span className="badge badge-green">Free preview</span>}
+              {isPreview && <span className="badge badge-green">Free preview</span>}
               {finished && <span className="badge badge-green">Complete</span>}
             </div>
             <h1 className={styles.h1}>
@@ -160,6 +183,12 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             />
           </section>
 
+          {isPreview && !owned && (
+            <div id="unlock-masterclass" className={styles.block}>
+              <PreviewUpsell offer={offer} nextLesson={next} signedIn={Boolean(userId)} />
+            </div>
+          )}
+
           <nav className={styles.pager} aria-label="Class navigation">
             {prev ? (
               <Link href={lessonPath(prev.slug)}>
@@ -174,7 +203,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             )}
             {next ? (
               <Link href={lessonPath(next.slug)}>
-                <small>Next</small>
+                <small>{!owned && !isPreviewLesson(next.slug) ? <><Lock size={11} /> Next (Preview &amp; Unlock)</> : "Next"}</small>
                 <span>{next.title}</span>
               </Link>
             ) : (
