@@ -12,15 +12,25 @@ import { formatMoney } from "@/lib/geo";
 import type { WalletTxnView } from "@/lib/proxies/types";
 import styles from "./account.module.css";
 
-const NAV = [
-  { href: "/proxies", label: "Buy Proxies", icon: Globe, match: (path: string) => path === "/proxies" || path.startsWith("/proxies/orders") },
-  { href: "/proxies/mine", label: "My proxies", icon: Server, match: (path: string) => path.startsWith("/proxies/mine") },
-  { href: "/numbers", label: "Virtual numbers", icon: Phone, match: (path: string) => path === "/numbers" },
-  { href: "/numbers/mine", label: "My numbers", icon: Hash, match: (path: string) => path.startsWith("/numbers/mine") },
-  { href: "/rdp", label: "RDP servers", icon: Monitor, match: (path: string) => path.startsWith("/rdp") },
-  { href: "/services", label: "Onboarding", icon: Gift, match: (path: string) => path.startsWith("/services") },
-  { href: "/academy", label: "AI Training Master Class", icon: GraduationCap, match: (path: string) => path.startsWith("/academy") },
-  { href: "/cv", label: "Tailor your CV", icon: FileText, match: (path: string) => path === "/cv" || path.startsWith("/cv/") },
+const NAV_GROUPS = [
+  {
+    title: "PROXIES & NUMBERS",
+    items: [
+      { href: "/proxies", label: "Buy Proxies", icon: Globe, match: (path: string) => path === "/proxies" || path.startsWith("/proxies/orders") },
+      { href: "/proxies/mine", label: "My proxies", icon: Server, match: (path: string) => path.startsWith("/proxies/mine") },
+      { href: "/numbers", label: "Virtual numbers", icon: Phone, match: (path: string) => path === "/numbers" },
+      { href: "/numbers/mine", label: "My numbers", icon: Hash, match: (path: string) => path.startsWith("/numbers/mine") },
+      { href: "/rdp", label: "RDP servers", icon: Monitor, match: (path: string) => path.startsWith("/rdp") },
+    ],
+  },
+  {
+    title: "CV & ONBOARDING",
+    items: [
+      { href: "/cv", label: "Tailor your CV", icon: FileText, match: (path: string) => path === "/cv" || path.startsWith("/cv/") },
+      { href: "/services", label: "Onboarding", icon: Gift, match: (path: string) => path.startsWith("/services") },
+      { href: "/academy", label: "AI Training Master Class", icon: GraduationCap, match: (path: string) => path.startsWith("/academy") },
+    ],
+  },
 ];
 
 function money(amount: string, currency: string) {
@@ -66,18 +76,20 @@ export default function AccountShell({
         <img src="/logo.jpg" alt="" />
         <strong>Work <span>Proxy</span></strong>
       </Link>
-      <div className={styles.group}>
-        <p>SERVICES</p>
-        {NAV.map((item) => {
-          const Icon = item.icon;
-          const active = item.match(path);
-          return (
-            <Link key={item.href} href={item.href} className={`${styles.link} ${active ? styles.active : ""}`} onClick={() => setOpen(false)}>
-              <Icon size={18} /> {item.label}
-            </Link>
-          );
-        })}
-      </div>
+      {NAV_GROUPS.map((group) => (
+        <div key={group.title} className={styles.group}>
+          <p>{group.title}</p>
+          {group.items.map((item) => {
+            const Icon = item.icon;
+            const active = item.match(path);
+            return (
+              <Link key={item.href} href={item.href} className={`${styles.link} ${active ? styles.active : ""}`} onClick={() => setOpen(false)}>
+                <Icon size={18} /> {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
       <div className={styles.group}>
         <p>WALLET</p>
         <Link href="/dashboard/wallet" className={`${styles.link} ${fundActive ? styles.active : ""}`} onClick={() => setOpen(false)}>

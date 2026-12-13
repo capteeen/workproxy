@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Globe, GraduationCap, Monitor, Sparkles } from "lucide-react";
+import { FileText, Globe, GraduationCap, Monitor, Phone, Sparkles } from "lucide-react";
 import { countryName, firstName, flagEmoji, formatMoney } from "@/lib/geo";
 import type { PriceOfferView } from "@/lib/shop/compare-at";
 import { PriceOffer } from "@/components/shop/PriceOffer";
@@ -22,11 +22,23 @@ type Draft = {
   traffic?: number;
 };
 
-const OFFERINGS = [
-  { href: "/proxies", title: "Proxies", subtitle: "Your own IP abroad", icon: Globe, fresh: true, current: true },
-  { href: "/rdp", title: "RDP servers", subtitle: "Remote Windows desktops", icon: Monitor, fresh: true, current: false },
-  { href: "/services", title: "Onboarding", subtitle: "Assessments and setup", icon: Sparkles, fresh: false, current: false },
-  { href: "/academy", title: "AI Training Master Class", subtitle: "Module 1 is free", icon: GraduationCap, fresh: false, current: false },
+const OFFERING_GROUPS = [
+  {
+    label: "Proxies & Numbers",
+    items: [
+      { href: "/proxies", title: "Proxies", subtitle: "Your own IP abroad", icon: Globe, fresh: true, current: true },
+      { href: "/numbers", title: "Virtual numbers", subtitle: "Foreign SMS & OTPs", icon: Phone, fresh: true, current: false },
+      { href: "/rdp", title: "RDP servers", subtitle: "Remote Windows desktops", icon: Monitor, fresh: false, current: false },
+    ],
+  },
+  {
+    label: "CV Making & Onboarding",
+    items: [
+      { href: "/cv", title: "Tailor your CV", subtitle: "ATS-clean AI resumes", icon: FileText, fresh: true, current: false },
+      { href: "/services", title: "Onboarding", subtitle: "Assessments and setup", icon: Sparkles, fresh: false, current: false },
+      { href: "/academy", title: "AI Master Class", subtitle: "Class 01 is free", icon: GraduationCap, fresh: false, current: false },
+    ],
+  },
 ];
 
 export default function BuyProxies({
@@ -141,31 +153,38 @@ export default function BuyProxies({
     <div id="proxy-dashboard">
       <h1 className={styles.hey}>Hey, {firstName(name, email)}</h1>
       <h2 className={styles.need}>What do you need?</h2>
-      <div className={styles.serviceGrid}>
-        {OFFERINGS.map((item) => {
-          const Icon = item.icon;
-          if (!item.current) {
-            return (
-              <Link key={item.href} href={item.href} className={styles.service}>
-                {item.fresh && <span className={styles.tag}>New</span>}
-                <Icon size={18} />
-                <b>{item.title}</b>
-                <span>{item.subtitle}</span>
-                {item.href === "/academy" && academyOffer && (
-                  <PriceOffer offer={academyOffer} size="sm" />
-                )}
-              </Link>
-            );
-          }
-          return (
-            <button key={item.href} type="button" className={`${styles.service} ${styles.serviceOn}`} onClick={() => setServiceId(null)}>
-              <span className={styles.tag}>New</span>
-              <Icon size={18} />
-              <b>{item.title}</b>
-              <span>{item.subtitle}</span>
-            </button>
-          );
-        })}
+      <div className={styles.offeringGroups}>
+        {OFFERING_GROUPS.map((group) => (
+          <div key={group.label} className={styles.offeringGroup}>
+            <p className={styles.offeringGroupTitle}>{group.label}</p>
+            <div className={styles.offeringCards}>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                if (!item.current) {
+                  return (
+                    <Link key={item.href} href={item.href} className={styles.service}>
+                      {item.fresh && <span className={styles.tag}>New</span>}
+                      <Icon size={18} />
+                      <b>{item.title}</b>
+                      <span>{item.subtitle}</span>
+                      {item.href === "/academy" && academyOffer && (
+                        <PriceOffer offer={academyOffer} size="sm" />
+                      )}
+                    </Link>
+                  );
+                }
+                return (
+                  <button key={item.href} type="button" className={`${styles.service} ${styles.serviceOn}`} onClick={() => setServiceId(null)}>
+                    <span className={styles.tag}>Active</span>
+                    <Icon size={18} />
+                    <b>{item.title}</b>
+                    <span>{item.subtitle}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
       {catalogue?.notice && <p className={styles.note} style={{ marginTop: 16 }}>{catalogue.notice}</p>}

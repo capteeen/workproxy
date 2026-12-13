@@ -413,35 +413,51 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 4 Self-Serve Product Cards */}
-            <div className="lp-tools-grid">
-              <Link href="/proxies" className="lp-tool-card">
-                <div className="lp-tool-icon"><Waypoints size={20} /></div>
-                <h3>Residential, Mobile &amp; ISP Proxies</h3>
-                <p>Clean static and rotating IPs across key countries, funded straight from your Work Proxy wallet with instant credentials.</p>
-                <span className="lp-tool-cta">Open proxy shop <ArrowRight size={14} /></span>
-              </Link>
+            {/* 2 Grouped Service Panels: (1) Proxies & Numbers, (2) CV Making & Onboarding */}
+            <div className="lp-tool-groups">
+              <div className="lp-tool-group">
+                <div className="lp-tool-group-head">
+                  <span className="lp-tool-group-kicker">Group 01 · Connections &amp; Verification</span>
+                  <h3>Proxies &amp; Virtual Numbers</h3>
+                </div>
+                <div className="lp-tool-pair">
+                  <Link href="/proxies" className="lp-tool-card">
+                    <div className="lp-tool-icon"><Waypoints size={20} /></div>
+                    <h4>Residential, Mobile &amp; ISP Proxies</h4>
+                    <p>Clean static and rotating IPs across key countries, funded straight from your Work Proxy wallet with instant credentials.</p>
+                    <span className="lp-tool-cta">Open proxy shop <ArrowRight size={14} /></span>
+                  </Link>
 
-              <Link href="/numbers" className="lp-tool-card">
-                <div className="lp-tool-icon"><Phone size={20} /></div>
-                <h3>Foreign Virtual Numbers</h3>
-                <p>Rent dedicated international numbers to receive SMS and OTP verification codes directly inside your dashboard inbox.</p>
-                <span className="lp-tool-cta">Browse numbers <ArrowRight size={14} /></span>
-              </Link>
+                  <Link href="/numbers" className="lp-tool-card">
+                    <div className="lp-tool-icon"><Phone size={20} /></div>
+                    <h4>Foreign Virtual Numbers</h4>
+                    <p>Rent dedicated international numbers to receive SMS and OTP verification codes directly inside your dashboard inbox.</p>
+                    <span className="lp-tool-cta">Browse numbers <ArrowRight size={14} /></span>
+                  </Link>
+                </div>
+              </div>
 
-              <Link href="/cv" className="lp-tool-card">
-                <div className="lp-tool-icon"><FileText size={20} /></div>
-                <h3>AI Evaluator CV Maker</h3>
-                <p>Reframe real banking, teaching, healthcare, legal, or technical work into an ATS-clean AI evaluator CV without invented claims.</p>
-                <span className="lp-tool-cta">Tailor your CV <ArrowRight size={14} /></span>
-              </Link>
+              <div className="lp-tool-group">
+                <div className="lp-tool-group-head">
+                  <span className="lp-tool-group-kicker">Group 02 · Applications &amp; Assessments</span>
+                  <h3>CV Making &amp; Onboarding</h3>
+                </div>
+                <div className="lp-tool-pair">
+                  <Link href="/cv" className="lp-tool-card">
+                    <div className="lp-tool-icon"><FileText size={20} /></div>
+                    <h4>AI Evaluator CV Maker</h4>
+                    <p>Reframe real banking, teaching, healthcare, legal, or technical work into an ATS-clean AI evaluator CV without invented claims.</p>
+                    <span className="lp-tool-cta">Tailor your CV <ArrowRight size={14} /></span>
+                  </Link>
 
-              <Link href="/services" className="lp-tool-card">
-                <div className="lp-tool-icon"><ShieldCheck size={20} /></div>
-                <h3>Done-For-You Onboarding</h3>
-                <p>Need hands-on help? Book qualification assessment writing (from ₦60,000), full account registration, or 1-on-1 coaching.</p>
-                <span className="lp-tool-cta">View services <ArrowRight size={14} /></span>
-              </Link>
+                  <Link href="/services" className="lp-tool-card">
+                    <div className="lp-tool-icon"><ShieldCheck size={20} /></div>
+                    <h4>Done-For-You Onboarding</h4>
+                    <p>Need hands-on help? Book qualification assessment writing (from ₦60,000), full account registration, or 1-on-1 coaching.</p>
+                    <span className="lp-tool-cta">View services <ArrowRight size={14} /></span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1207,27 +1223,61 @@ export default function HomePage() {
           font-weight: 500;
         }
 
-        /* ── 4 Self-Serve Tool Cards ── */
-        .lp-tools-grid {
+        /* ── 2 Grouped Self-Serve Panels ── */
+        .lp-tool-groups {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
         }
         @media (max-width: 1024px) {
-          .lp-tools-grid {
-            grid-template-columns: repeat(2, 1fr);
+          .lp-tool-groups {
+            grid-template-columns: 1fr;
           }
         }
+        .lp-tool-group {
+          background: #f4f1ec;
+          border: 1px solid #e4ded5;
+          border-radius: 22px;
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .lp-tool-group-head {
+          padding: 2px 4px;
+        }
+        .lp-tool-group-kicker {
+          display: block;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--text-muted);
+          margin-bottom: 3px;
+        }
+        .lp-tool-group-head h3 {
+          font-family: var(--font-display);
+          font-size: 19px;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          color: #171513;
+        }
+        .lp-tool-pair {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          flex: 1;
+        }
         @media (max-width: 560px) {
-          .lp-tools-grid {
+          .lp-tool-pair {
             grid-template-columns: 1fr;
           }
         }
         .lp-tool-card {
           background: #ffffff;
           border: 1px solid #e4ded5;
-          border-radius: 18px;
-          padding: 22px;
+          border-radius: 16px;
+          padding: 20px;
           display: flex;
           flex-direction: column;
           transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
@@ -1247,13 +1297,15 @@ export default function HomePage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 16px;
+          margin-bottom: 14px;
         }
-        .lp-tool-card h3 {
-          font-size: 17px;
+        .lp-tool-card h4 {
+          font-family: var(--font-display);
+          font-size: 16.5px;
           font-weight: 800;
           margin-bottom: 8px;
           letter-spacing: -0.015em;
+          color: #171513;
         }
         .lp-tool-card p {
           font-size: 13.5px;
