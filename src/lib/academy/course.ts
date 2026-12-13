@@ -1,8 +1,11 @@
 import raw from "../../../content/academy/course.json";
-import { renderMarkdown } from "./render";
+import imageSizes from "../../../content/academy/image-sizes.json";
+import { academyImageSrc, renderMarkdown } from "./render";
+import { DEFAULT_MIN_IOU } from "./score";
 import type { ClientQuestion, Course, CourseModule, QuizQuestion } from "./types";
 
 export const course = raw as Course;
+const sizes = imageSizes as Record<string, { w: number; h: number }>;
 
 export const TRAINER_HOME = "/academy";
 export const TRAINER_EXAM = "/academy/exam";
@@ -24,6 +27,17 @@ export function getModule(slug: string): CourseModule | undefined {
 /** Module 1 is the free preview. Every later class needs a paid purchase. */
 export function isPreviewLesson(slug: string): boolean {
   return getModule(slug)?.number === 1;
+}
+
+/** Returns remaining uncompleted modules in curriculum order. */
+export function incompleteClasses(completedSlugs: Iterable<string>): CourseModule[] {
+  const done = new Set(completedSlugs);
+  return course.modules.filter((item) => !done.has(item.slug));
+}
+
+/** Every module must be completed before the Final Exam unlocks. */
+export function allClassesCompleted(completedSlugs: Iterable<string>): boolean {
+  return incompleteClasses(completedSlugs).length === 0;
 }
 
 export function loginPath(nextPath: string): string {
@@ -59,12 +73,29 @@ export function unplacedImages(module: CourseModule) {
 }
 
 export function presentQuestion(question: QuizQuestion): ClientQuestion {
+  let annotation: ClientQuestion["annotation"] = null;
+  if (question.type === "annotation" && question.annotation) {
+    const file = question.annotation.image.replace(/^\.\//, "").replace(/^images\//, "");
+    const dim = sizes[file] ?? { w: 1600, h: 900 };
+    annotation = {
+      mode: question.annotation.mode,
+      imageSrc: academyImageSrc(file),
+      imageWidth: dim.w,
+      imageHeight: dim.h,
+      imageAlt: question.annotation.imageAlt,
+      targetLabel: question.annotation.targetLabel,
+      points: question.annotation.points,
+      minIou: question.annotation.mode === "bbox" ? (question.annotation.minIou ?? DEFAULT_MIN_IOU) : null,
+    };
+  }
   return {
     id: question.id,
     type: question.type,
+    section: question.section ?? null,
     promptHtml: renderMarkdown(question.prompt),
     optionsHtml: question.options.map((option) => renderMarkdown(option)),
     contextHtml: question.context ? renderMarkdown(question.context) : null,
+    annotation,
   };
 }
 

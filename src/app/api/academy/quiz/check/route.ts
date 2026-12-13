@@ -38,6 +38,18 @@ export async function POST(req: Request) {
       });
     }
 
+    if (result.type === "annotation") {
+      return NextResponse.json({
+        type: "annotation",
+        correct: result.correct,
+        pointsEarned: result.pointsEarned,
+        pointsPossible: result.pointsPossible,
+        iou: result.iou,
+        goldBox: result.goldBox,
+        explanationHtml: renderMarkdown(result.explanation),
+      });
+    }
+
     return NextResponse.json({
       type: "written",
       modelAnswerHtml: renderMarkdown(result.modelAnswer),

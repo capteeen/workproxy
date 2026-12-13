@@ -208,8 +208,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               </Link>
             ) : (
               <Link href={TRAINER_EXAM}>
-                <small>Next</small>
-                <span>Final exam</span>
+                <small>Next · Requires all {course.modules.length} classes complete</small>
+                <span>Final certification exam</span>
               </Link>
             )}
           </nav>

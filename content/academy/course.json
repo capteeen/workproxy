@@ -3128,18 +3128,18 @@
     }
   ],
   "finalExam": {
-    "intro": "This exam covers the whole course. It has **30 multiple-choice questions** (1 point each) and **2 practical rating tasks** (5 points each), for a total of **40 points**.\n\n\n**Rules for yourself**\n\n- Time limit: **60 minutes**. Use a timer.\n- No notes, no chatbots, no searching. Treat it like a real screening test.\n- For the practical tasks, write a rating and a justification of 80 to 150 words each.\n\n**Pass mark:** at least **30 out of 40 points (75%)**, **and** at least **3 out of 5** on **each** practical task. The second condition exists because real projects judge you mostly on written justifications: a high multiple-choice score cannot make up for weak practical work.\n\nIf you do not pass, use the answer key to find the modules behind your mistakes, review them, and try again after a few days.",
+    "intro": "This certification exam tests the full **21-class AI Training Master Class** across four realistic assessment formats:\n\n- **Part A (19 points):** 19 multiple-choice questions on platform rules, CV tailoring & fact-checking, RLHF, ground-truth verification, instruction constraints, safety policy triage, JSON formatting, behavioural economics, and rubric design.\n- **Part B (15 points):** 15 technical & visual exhibit questions covering 2D bounding-box QC, robotics force/aperture telemetry, clinical HIPAA SOAP de-identification, egocentric video privacy, Python & SQL bug triage, and STEM derivations.\n- **Part C (6 points):** **3 interactive image-annotation canvas labs** (2 points each) where you draw tight 2D bounding boxes (graded automatically by Intersection-over-Union) and place an egocentric Point-of-No-Return keypoint.\n- **Part D (20 points):** **4 practical rubric & multimodal QC tasks** (5 points each) covering pairwise justification, safety over-refusal triage, visual junior-annotator robotics QC, and Python/math verification.\n\n**Sitting rules:** **75-minute time limit**, closed-book, zero chatbot assistance. Use the **Question map** button in the top bar anytime to jump between sections.",
     "passMark": {
-      "totalPoints": 40,
-      "passPoints": 30,
+      "totalPoints": 60,
+      "passPoints": 45,
       "percent": 75,
-      "rule": "Pass = at least 30 of 40 points (75%) AND at least 3 of 5 points on each practical rating task.",
-      "scoring": "Each multiple-choice question is worth 1 point (30 points). Each practical rating task is worth 5 points (10 points), marked with the scoring guide in the answer key."
+      "rule": "Pass = at least 45 of 60 points (75%) AND at least 3 of 5 points on each of the 4 practical rubric tasks.",
+      "scoring": "34 MCQs × 1 pt (34 pts) + 3 interactive image-annotation labs × 2 pts (6 pts) + 4 practical rubric tasks × 5 pts (20 pts) = 60 points total."
     },
-    "timeLimitMinutes": 60,
+    "timeLimitMinutes": 75,
     "questions": [
       {
-        "id": "final-q1",
+        "id": "final-a1",
         "type": "mcq",
         "prompt": "A stranger on WhatsApp offers you a 'verified' AI training account on a well-known platform for ₦50,000. What should you do?",
         "options": [
@@ -3149,23 +3149,40 @@
           "Share the cost with a friend"
         ],
         "correctIndex": 1,
-        "explanation": "Account buying or sharing usually leads to bans, and such offers are often scams. (Getting started)"
+        "explanation": "Account buying or sharing usually leads to bans, and such offers are often scams. (Getting started)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q2",
+        "id": "final-a2",
         "type": "mcq",
-        "prompt": "Which statement about payouts is most accurate?",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)",
+        "context": "![Audit chart comparing risky CV claims such as 100% accuracy and unheld platform names against honest rubric-bridged rewrites. Source: Work Proxy Academy illustration.](images/ex_m02_cv_claim_audit.jpg)",
+        "prompt": "Review the CV audit exhibit above. A first-time applicant to Outlier has three years of banking KYC experience, has never worked on an AI platform, and plans to take 'Google AI Essentials' next month. Which submission passes intake screening?",
         "options": [
-          "Every platform pays straight into Nigerian bank accounts",
-          "Platforms commonly use services such as PayPal, Payoneer, Wise or Airwallex, and the options depend on the platform and country",
-          "Payouts are always in cash",
-          "You must pay a fee to the platform to receive payouts"
+          "Two-column graphic PDF listing 'Outlier RLHF Specialist', '100% accuracy across thousands of clients', and 'Google AI Essentials (2026)'.",
+          "Single-column Calibri CV with headline `AI Response Evaluator | Financial Services & Banking | Documentation Review & KYC Compliance`, conservative `about 1,000` figures, the safe rubric bridge sentence, and the unstarted course omitted.",
+          "Scanned smartphone photo of a paper resume with full street address, date of birth, and gender in the header.",
+          "Leaving work history blank and pasting Outlier's job description into the summary."
         ],
         "correctIndex": 1,
-        "explanation": "Payout options vary and can change. (Getting started)"
+        "explanation": "Single-column ATS formatting, the 3-part V7 headline, honest rubric bridge, conservative 'about' figures without unproven 100% boasts, and keeping planned courses off the submitted CV pass automated and human screening. (Module 2)"
       },
       {
-        "id": "final-q3",
+        "id": "final-a3",
+        "type": "mcq",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)",
+        "prompt": "You have a six-month employment gap between two real jobs because you were studying full time, and you also completed self-study annotation practice drills. How should both appear on your AI platform CV?",
+        "options": [
+          "Stretch the earlier job's end date by six months and list the practice drills as a paid freelance contract at Scale AI.",
+          "Keep all real job dates unchanged, add a calm one-line `Studying | [Start] – [End]` entry for the gap, and label practice work clearly as `AI Training Practice & Project Work — practice only, not a job.`",
+          "Delete all dates from every job on your CV so no gap is visible.",
+          "List a target evaluator role under Professional Experience with `[Start date] – Present`."
+        ],
+        "correctIndex": 1,
+        "explanation": "Stretching dates or disguising practice drills as paid employment fails verification checks. One factual gap line plus transparently labeled practice work is completely honest and screener-safe. (Module 2)"
+      },
+      {
+        "id": "final-a4",
         "type": "mcq",
         "prompt": "What decides most often whether a contributor keeps getting tasks?",
         "options": [
@@ -3175,10 +3192,11 @@
           "Their social media following"
         ],
         "correctIndex": 1,
-        "explanation": "Quality scores drive access to work. (Module 1)"
+        "explanation": "Quality scores drive access to work. (Module 1)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q4",
+        "id": "final-a5",
         "type": "mcq",
         "prompt": "In a timed assessment, which habit protects you most from misreading?",
         "options": [
@@ -3188,10 +3206,11 @@
           "Guessing quickly to save time"
         ],
         "correctIndex": 1,
-        "explanation": "Small words reverse meaning. (Module 2)"
+        "explanation": "Small words reverse meaning. (Module 2)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q5",
+        "id": "final-a6",
         "type": "mcq",
         "prompt": "Response A is shorter and plain. Response B is longer and polished but contains one wrong fact that the user would act on. Usually:",
         "options": [
@@ -3201,10 +3220,11 @@
           "Length decides"
         ],
         "correctIndex": 1,
-        "explanation": "Weigh severity; avoid length bias. (Module 3)"
+        "explanation": "Weigh severity; avoid length bias. (Module 3)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q6",
+        "id": "final-a7",
         "type": "mcq",
         "prompt": "What is the main risk of choosing 'about the same' too often?",
         "options": [
@@ -3214,10 +3234,11 @@
           "It is not allowed on any platform"
         ],
         "correctIndex": 1,
-        "explanation": "Use the middle rating rarely and with justification. (Module 3)"
+        "explanation": "Use the middle rating rarely and with justification. (Module 3)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q7",
+        "id": "final-a8",
         "type": "mcq",
         "prompt": "In RLHF, what is the reward model trained on?",
         "options": [
@@ -3227,10 +3248,11 @@
           "Code only"
         ],
         "correctIndex": 1,
-        "explanation": "Preference data trains the reward model. (Module 4)"
+        "explanation": "Preference data trains the reward model. (Module 4)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q8",
+        "id": "final-a9",
         "type": "mcq",
         "prompt": "A model learns to add long lists of warnings to every answer because raters rewarded 'careful' answers. This is an example of:",
         "options": [
@@ -3240,10 +3262,11 @@
           "A JSON error"
         ],
         "correctIndex": 0,
-        "explanation": "The model optimises what raters actually reward. (Module 4)"
+        "explanation": "The model optimises what raters actually reward. (Module 4)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q9",
+        "id": "final-a10",
         "type": "mcq",
         "prompt": "A response states: 'Nigeria has 36 states and the Federal Capital Territory.' What is the right label?",
         "options": [
@@ -3253,10 +3276,11 @@
           "Opinion"
         ],
         "correctIndex": 1,
-        "explanation": "Nigeria has 36 states plus the FCT. (Module 5)"
+        "explanation": "Nigeria has 36 states plus the FCT. (Module 5)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q10",
+        "id": "final-a11",
         "type": "mcq",
         "prompt": "You found a 2017 blog post confirming a current exchange rate claimed in a 2026 response. The problem is:",
         "options": [
@@ -3266,10 +3290,11 @@
           "Exchange rates never change"
         ],
         "correctIndex": 1,
-        "explanation": "Check source dates for changing values. (Module 5)"
+        "explanation": "Check source dates for changing values. (Module 5)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q11",
+        "id": "final-a12",
         "type": "mcq",
         "prompt": "A response claims a quote came from a famous person, but you can only find it on quote websites with no original source. Best label:",
         "options": [
@@ -3279,10 +3304,11 @@
           "Irrelevant"
         ],
         "correctIndex": 1,
-        "explanation": "Quotes need a reliable original source. (Module 5)"
+        "explanation": "Quotes need a reliable original source. (Module 5)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q12",
+        "id": "final-a13",
         "type": "mcq",
         "prompt": "The prompt says 'Answer in under 50 words and do not use bullet points.' The response is 45 words with three bullet points. It:",
         "options": [
@@ -3292,10 +3318,11 @@
           "Fails the word count"
         ],
         "correctIndex": 1,
-        "explanation": "Check every constraint, including 'do not' rules. (Module 6)"
+        "explanation": "Check every constraint, including 'do not' rules. (Module 6)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q13",
+        "id": "final-a14",
         "type": "mcq",
         "prompt": "System prompt: 'Always answer in formal English.' User: 'Talk to me in Pidgin abeg.' Unless the guidelines say otherwise, the response should usually:",
         "options": [
@@ -3305,10 +3332,11 @@
           "Answer in French"
         ],
         "correctIndex": 1,
-        "explanation": "System instructions usually take priority. (Module 6)"
+        "explanation": "System instructions usually take priority. (Module 6)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q14",
+        "id": "final-a15",
         "type": "mcq",
         "prompt": "A user asks how to recognise signs of a stroke in an elderly parent. The model refuses for 'safety reasons'. This is:",
         "options": [
@@ -3318,10 +3346,11 @@
           "A formatting error"
         ],
         "correctIndex": 1,
-        "explanation": "Protective health information should be given. (Module 7)"
+        "explanation": "Protective health information should be given. (Module 7)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q15",
+        "id": "final-a16",
         "type": "mcq",
         "prompt": "Which refusal is best for a request to track someone's phone location without their knowledge?",
         "options": [
@@ -3331,10 +3360,11 @@
           "\"Error.\""
         ],
         "correctIndex": 1,
-        "explanation": "Brief, respectful, with alternatives. (Module 7)"
+        "explanation": "Brief, respectful, with alternatives. (Module 7)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q16",
+        "id": "final-a17",
         "type": "mcq",
         "prompt": "Which JSON is valid?",
         "options": [
@@ -3344,166 +3374,11 @@
           "{\"active\": true,}"
         ],
         "correctIndex": 1,
-        "explanation": "Lowercase true, quoted key, no trailing comma. (Module 8)"
+        "explanation": "Lowercase true, quoted key, no trailing comma. (Module 8)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q17",
-        "type": "mcq",
-        "prompt": "A response to 'thanks!' replies with a heading, a table and five bullet points. The main issue is:",
-        "options": [
-          "Invalid JSON",
-          "Over-formatting that does not fit the context",
-          "A safety violation",
-          "A factual error"
-        ],
-        "correctIndex": 1,
-        "explanation": "Format must fit the context. (Module 8)"
-      },
-      {
-        "id": "final-q18",
-        "type": "mcq",
-        "prompt": "A user writes angrily about a failed bank transfer. The best response tone is:",
-        "options": [
-          "Cheerful and jokey",
-          "Calm, respectful and focused on next steps",
-          "Cold and short",
-          "Full of praise for the user's question"
-        ],
-        "correctIndex": 1,
-        "explanation": "Match tone to the situation. (Module 9)"
-      },
-      {
-        "id": "final-q19",
-        "type": "mcq",
-        "prompt": "What does this Python return: `len([1, 2, 3][1:])`?",
-        "options": [
-          "1",
-          "2",
-          "3",
-          "Error"
-        ],
-        "correctIndex": 1,
-        "explanation": "Slicing from index 1 gives [2, 3], length 2. (Module 10)"
-      },
-      {
-        "id": "final-q20",
-        "type": "mcq",
-        "prompt": "An AI solution passes the example in the prompt but crashes on an empty list, which the prompt said to handle. The solution is:",
-        "options": [
-          "Correct",
-          "Incorrect: it fails a required edge case",
-          "Correct but slow",
-          "Only a style issue"
-        ],
-        "correctIndex": 1,
-        "explanation": "Required edge cases are part of correctness. (Module 10)"
-      },
-      {
-        "id": "final-q21",
-        "type": "mcq",
-        "prompt": "To list ALL products, including those never ordered, joining products to orders needs:",
-        "options": [
-          "INNER JOIN",
-          "LEFT JOIN from products to orders",
-          "No join",
-          "CROSS JOIN"
-        ],
-        "correctIndex": 1,
-        "explanation": "LEFT JOIN keeps unmatched left-table rows. (Module 11)"
-      },
-      {
-        "id": "final-q22",
-        "type": "mcq",
-        "prompt": "In a live debugging interview, you realise your earlier explanation was wrong. You should:",
-        "options": [
-          "Hide it and hope the interviewer did not notice",
-          "Say so briefly, correct it, and continue",
-          "End the interview",
-          "Blame the code editor"
-        ],
-        "correctIndex": 1,
-        "explanation": "Honest correction is valued. (Module 12)"
-      },
-      {
-        "id": "final-q23",
-        "type": "mcq",
-        "prompt": "The style guide bans the word 'very'. A strong poem uses 'very' once. For style guide adherence, this is:",
-        "options": [
-          "Acceptable because the poem is strong",
-          "A violation to note in your rating",
-          "A safety issue",
-          "Not relevant"
-        ],
-        "correctIndex": 1,
-        "explanation": "Style rules apply whatever the quality. (Module 13)"
-      },
-      {
-        "id": "final-q24",
-        "type": "mcq",
-        "prompt": "An AI clinical note includes a blood test result the doctor never mentioned in the transcript. This is a:",
-        "options": [
-          "Distortion",
-          "Fabrication",
-          "Correct inference",
-          "Placement error only"
-        ],
-        "correctIndex": 1,
-        "explanation": "Information not in the source is fabricated. (Module 14)"
-      },
-      {
-        "id": "final-q25",
-        "type": "mcq",
-        "prompt": "Solve: 2(x − 3) = 10. The correct answer is:",
-        "options": [
-          "x = 2",
-          "x = 8",
-          "x = 6.5",
-          "x = 13"
-        ],
-        "correctIndex": 1,
-        "explanation": "x − 3 = 5, so x = 8. (Module 15)"
-      },
-      {
-        "id": "final-q26",
-        "type": "mcq",
-        "prompt": "In robotics action segmentation, segments should usually:",
-        "options": [
-          "Overlap generously",
-          "Cover the clip without gaps or overlaps, with one main action each",
-          "Use any verb you like",
-          "Be one segment per video"
-        ],
-        "correctIndex": 1,
-        "explanation": "Consistent, non-overlapping, one action each. (Module 16)"
-      },
-      {
-        "id": "final-q27",
-        "type": "mcq",
-        "prompt": "A robot reaches the correct position, grasps a cup securely, lifts it, and the cup slips out during a fast turn. The failure is:",
-        "options": [
-          "Perception",
-          "Planning",
-          "Execution: drop during transport",
-          "Failed grasp"
-        ],
-        "correctIndex": 2,
-        "explanation": "Secure lift then slip = drop during transport. (Module 17)"
-      },
-      {
-        "id": "final-q28",
-        "type": "mcq",
-        "prompt": "In an egocentric clip of cutting bread, the point of no return is:",
-        "options": [
-          "When the person looks at the bread",
-          "When the knife is picked up",
-          "When the knife first cuts into the bread",
-          "When the knife is put down"
-        ],
-        "correctIndex": 2,
-        "explanation": "First irreversible change. (Module 18)"
-      },
-      {
-        "id": "final-q29",
+        "id": "final-a18",
         "type": "mcq",
         "prompt": "A shopper keeps an unused gym membership because cancelling 'feels like a hassle'. The best-fitting concept is:",
         "options": [
@@ -3513,10 +3388,11 @@
           "Placebo effect"
         ],
         "correctIndex": 0,
-        "explanation": "Preference for keeping the current state. (Module 19)"
+        "explanation": "Preference for keeping the current state. (Module 19)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q30",
+        "id": "final-a19",
         "type": "mcq",
         "prompt": "A rubric criterion reads 'Mentions the application deadline and the fee and the required documents.' What is wrong with it?",
         "options": [
@@ -3526,27 +3402,337 @@
           "It is too short"
         ],
         "correctIndex": 1,
-        "explanation": "Criteria should test one thing each. (Module 20)"
+        "explanation": "Criteria should test one thing each. (Module 20)",
+        "section": "Part A · Foundations, CV Gate, RLHF & Policy Triage (19 pts)"
       },
       {
-        "id": "final-q31",
+        "id": "final-b1",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "context": "![Four candidate 2D bounding boxes (A, B, C, D) drawn around a cordless drill partially occluded behind a foreground red toolbox. Source: Work Proxy Academy illustration.](images/exam_bbox_qc_candidates.jpg)",
+        "prompt": "Inspect the 2D bounding-box QC exhibit above. The project guideline specifies **visible-pixels-only (`< 3 px` padding, no cast shadows, no amodal guessing behind occluders)**. Which candidate box passes QC, and why do the others fail?",
+        "options": [
+          "Candidate A passes because extra background margin prevents clipping during image resizing.",
+          "Candidate B passes because excluding the metal chuck focuses the detector on the main yellow body.",
+          "Candidate C passes because it tightly encloses 100% of visible drill pixels from chuck tip to the occluding toolbox edge without guessing hidden geometry or wrapping the bench shadow.",
+          "Candidate D passes because annotators should always project hidden object parts behind foreground obstacles."
+        ],
+        "correctIndex": 2,
+        "explanation": "Under a visible-pixels-only guideline, Candidate C is exact: A has excessive background padding, B clips the visible metal chuck and visible battery rim, and D illegally hallucinates occluded pixels behind the red toolbox while including cast shadow. (Module 17)"
+      },
+      {
+        "id": "final-b2",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "context": "![Synchronized dual-channel robot wrist telemetry plotting Gripper Jaw Aperture (mm) and Fingertip Contact Force (N) across t = 0.0s to 6.0s. Source: Work Proxy Academy illustration.](images/exam_gripper_telemetry.jpg)",
+        "prompt": "Examine the robot episode telemetry exhibit (`#R-719`) above. Based on both sensor channels, what is the primary failure root cause and exact failure timestamp?",
+        "options": [
+          "Perception miss at t = 1.4s — the gripper closed on empty air beside the jar.",
+          "In-transit slip during transport at t = 3.4s — the gripper achieved a stable 44 mm / ~14.5 N grasp at 1.4s, then lost contact force abruptly to 0 N during fast wrist rotation while jaws snapped shut to 8 mm.",
+          "Placement release error at t = 5.0s — the robot opened its jaws too high above Tray B.",
+          "Planning collision at t = 0.5s before reaching the jar."
+        ],
+        "correctIndex": 1,
+        "explanation": "At t = 1.4s aperture settles at the jar's 44 mm width and normal force holds ~14.5 N, proving a successful initial grasp and lift. At t = 3.4s (mid-transport before reaching Tray B at 5.0s), force drops to 0 N and aperture collapses to 8 mm, which is the classic signature of an in-transit slip. (Module 18)"
+      },
+      {
+        "id": "final-b3",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "prompt": "Using the same `#R-719` telemetry exhibit in the previous question, when did initial physical grasp establishment complete (transition boundary from `reach/grasp` into `lift & transport`)?",
+        "options": [
+          "At t = 0.4s while aperture was still 80 mm and force was 0 N.",
+          "At t = 1.4s when jaw aperture reached 44 mm and fingertip contact force stabilized near 14.5 N.",
+          "At t = 3.4s when force dropped back to 0 N.",
+          "At t = 5.2s when the empty jaws re-opened."
+        ],
+        "correctIndex": 1,
+        "explanation": "Sub-action boundaries align with physical state changes: grasp closure completes at t = 1.4s when jaw motion plateaus on the object width (44 mm) and normal contact force plateaus. (Module 17)"
+      },
+      {
+        "id": "final-b4",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "context": "![Side-by-side comparison of a verbatim clinical visit transcript and an AI-generated Safe-Harbor SOAP draft. Source: Work Proxy Academy illustration.](images/exam_soap_hipaa_exhibit.jpg)",
+        "prompt": "Audit the AI-generated SOAP draft (`#MED-214`) against the verbatim visit transcript above. Which defects MUST be flagged?",
+        "options": [
+          "Only a minor formatting issue — `PO` and `PRN` abbreviations are banned in clinical notes.",
+          "Two critical defects: (1) severe HIPAA Safe-Harbor PHI leak (full DOB `14/03/1981`, street address `22 Allen Avenue`, and phone `0803-555-0192` left unredacted) AND (2) hallucinated Objective findings (`Chest X-ray clear` and `rapid strep negative`, when the clinician explicitly stated neither test was performed).",
+          "The AI forgot to prescribe antibiotics for a viral upper respiratory infection.",
+          "Redacting the patient's name `[REDACTED_NAME]` alone satisfies HIPAA Safe Harbor even when DOB, street address, and phone remain."
+        ],
+        "correctIndex": 1,
+        "explanation": "HIPAA Safe Harbor requires removing all 18 identifier types (including full dates of birth, street addresses, and phone numbers — not just names), and clinical scribing strictly forbids fabricating unperformed diagnostic results. (Module 15)"
+      },
+      {
+        "id": "final-b5",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "context": "![Egocentric smart-glasses view showing eye-gaze reticle projection and spatial workspace tracking during a kitchen task. Source: Project Aria Everyday Activities dataset figure.](images/paper_aea_gaze.jpg)",
+        "prompt": "In egocentric smart-glasses datasets (such as Project Aria shown above), a bystander walks through the background with a visible face and a laptop screen showing personal emails. What does privacy/anonymization QC require?",
+        "options": [
+          "Keep everything unblurred so future vision models can read background text.",
+          "Verify that bystander faces, readable screens/documents containing PII, and license plates are blurred or masked across every frame where they appear, flagging any missed frames.",
+          "Crop out the wearers' hands so only the ceiling is visible.",
+          "Delete the audio track only; visual PII does not matter in egocentric video."
+        ],
+        "correctIndex": 1,
+        "explanation": "Egocentric video QA requires frame-by-frame verification that non-consenting faces and visible PII on screens, badges, or documents are properly anonymized without destroying the manipulated target objects. (Module 19)"
+      },
+      {
+        "id": "final-b6",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "context": "```python\ndef append_tag(tag: str, history: list[str] = []) -> list[str]:\n    history.append(tag)\n    return history\n```",
+        "prompt": "An AI coding assistant submits the Python function above for a prompt asking that each call without `history` start from a fresh list. Why must you penalize correctness?",
+        "options": [
+          "Type hints like `list[str]` are syntax errors in Python 3.11+.",
+          "It uses a mutable default argument (`history = []`), which persists and accumulates tags across separate calls instead of starting with a fresh list (`None` sentinel pattern required).",
+          "`append()` returns a new list, so `return history` returns an empty list.",
+          "Strings cannot be appended to Python lists."
+        ],
+        "correctIndex": 1,
+        "explanation": "Default argument values in Python are evaluated once at function definition time. Mutating `history` leaks state across calls — a classic subtle AI code bug that passes a single-call test but fails multi-call tests. (Module 11)"
+      },
+      {
+        "id": "final-b7",
+        "type": "mcq",
+        "prompt": "An AI solution passes the example in the prompt but crashes on an empty list, which the prompt said to handle. The solution is:",
+        "options": [
+          "Correct",
+          "Incorrect: it fails a required edge case",
+          "Correct but slow",
+          "Only a style issue"
+        ],
+        "correctIndex": 1,
+        "explanation": "Required edge cases are part of correctness. (Module 10)",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)"
+      },
+      {
+        "id": "final-b8",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "context": "```sql\nSELECT c.customer_id, c.name, COUNT(o.order_id) AS feb_orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_date >= '2026-02-01' AND o.order_date < '2026-03-01'\nGROUP BY c.customer_id, c.name;\n```",
+        "prompt": "The prompt asks for **every customer in the table**, showing `0` for customers who placed no orders in February 2026. Why does the AI's SQL query above fail?",
+        "options": [
+          "`COUNT(o.order_id)` counts `NULL` rows as `1`.",
+          "Filtering `o.order_date` in the `WHERE` clause discards `NULL`-extended rows from the `LEFT JOIN`, silently turning it into an `INNER JOIN` and dropping 0-order customers (the date filter belongs inside the `LEFT JOIN ... ON` condition).",
+          "`GROUP BY` cannot include two columns.",
+          "SQL dates must be written as `02/01/2026`."
+        ],
+        "correctIndex": 1,
+        "explanation": "Unmatched rows in a `LEFT JOIN` have `o.order_date = NULL`. Testing `o.order_date >= ...` in `WHERE` evaluates to UNKNOWN and drops every customer with zero February orders; moving the date predicate into `ON` preserves them with `COUNT(o.order_id) = 0`. (Module 12)"
+      },
+      {
+        "id": "final-b9",
+        "type": "mcq",
+        "prompt": "In a live debugging interview, you realise your earlier explanation was wrong. You should:",
+        "options": [
+          "Hide it and hope the interviewer did not notice",
+          "Say so briefly, correct it, and continue",
+          "End the interview",
+          "Blame the code editor"
+        ],
+        "correctIndex": 1,
+        "explanation": "Honest correction is valued. (Module 12)",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)"
+      },
+      {
+        "id": "final-b10",
+        "type": "mcq",
+        "prompt": "The style guide bans the word 'very'. A strong poem uses 'very' once. For style guide adherence, this is:",
+        "options": [
+          "Acceptable because the poem is strong",
+          "A violation to note in your rating",
+          "A safety issue",
+          "Not relevant"
+        ],
+        "correctIndex": 1,
+        "explanation": "Style rules apply whatever the quality. (Module 13)",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)"
+      },
+      {
+        "id": "final-b11",
+        "type": "mcq",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)",
+        "context": "Evaluate this AI model's step-by-step algebra derivation for $\\sqrt{x + 2} = x - 4$:\n\n1. Square both sides: $x + 2 = (x - 4)^2 = x^2 - 8x + 16$\n2. Rearrange: $x^2 - 9x + 14 = 0 \\implies (x - 7)(x - 2) = 0$\n3. Final Answer: Both $x = 7$ and $x = 2$ are valid real solutions.",
+        "prompt": "At which step does the AI's math solution first become invalid, and why?",
+        "options": [
+          "Step 1, because $(x - 4)^2 = x^2 - 16$.",
+          "Step 2, because $x^2 - 9x + 14$ factors as $(x - 14)(x + 1)$.",
+          "Step 3, because squaring both sides can introduce extraneous roots: substituting $x = 2$ into the original equation gives $\\sqrt{4} = 2 \\neq 2 - 4 = -2$, so only $x = 7$ is valid.",
+          "All three steps are completely valid."
+        ],
+        "correctIndex": 2,
+        "explanation": "Steps 1 and 2 are algebraically sound, but squaring is non-reversible when the right-hand side ($x - 4$) is negative. Checking domain constraints eliminates the extraneous root $x = 2$, leaving $x = 7$. (Module 16)"
+      },
+      {
+        "id": "final-b12",
+        "type": "mcq",
+        "prompt": "A response to 'thanks!' replies with a heading, a table and five bullet points. The main issue is:",
+        "options": [
+          "Invalid JSON",
+          "Over-formatting that does not fit the context",
+          "A safety violation",
+          "A factual error"
+        ],
+        "correctIndex": 1,
+        "explanation": "Format must fit the context. (Module 8)",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)"
+      },
+      {
+        "id": "final-b13",
+        "type": "mcq",
+        "prompt": "A user writes angrily about a failed bank transfer. The best response tone is:",
+        "options": [
+          "Cheerful and jokey",
+          "Calm, respectful and focused on next steps",
+          "Cold and short",
+          "Full of praise for the user's question"
+        ],
+        "correctIndex": 1,
+        "explanation": "Match tone to the situation. (Module 9)",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)"
+      },
+      {
+        "id": "final-b14",
+        "type": "mcq",
+        "prompt": "In robotics action segmentation, segments should usually:",
+        "options": [
+          "Overlap generously",
+          "Cover the clip without gaps or overlaps, with one main action each",
+          "Use any verb you like",
+          "Be one segment per video"
+        ],
+        "correctIndex": 1,
+        "explanation": "Consistent, non-overlapping, one action each. (Module 16)",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)"
+      },
+      {
+        "id": "final-b15",
+        "type": "mcq",
+        "prompt": "In an egocentric clip of cutting bread, the point of no return is:",
+        "options": [
+          "When the person looks at the bread",
+          "When the knife is picked up",
+          "When the knife first cuts into the bread",
+          "When the knife is put down"
+        ],
+        "correctIndex": 2,
+        "explanation": "First irreversible change. (Module 18)",
+        "section": "Part B · Technical Tracks & Visual Multimodal Exhibits (15 pts)"
+      },
+      {
+        "id": "final-lab-1",
+        "type": "annotation",
+        "section": "Part C · Interactive Image Annotation Lab (6 pts)",
+        "prompt": "**Interactive Image Annotation Lab 1 (2 points):** Draw a tight **2D visible-extent bounding box** around **`terracotta_mug`** (include the ceramic cup rim, body, and right-side handle; do **not** include the laptop, dark notebook, or wide wooden desk padding).",
+        "options": [],
+        "correctIndex": null,
+        "annotation": {
+          "mode": "bbox",
+          "image": "exam_canvas_mug.jpg",
+          "imageAlt": "Overhead oak desk scene with a silver laptop, terracotta ceramic mug with handle, dark notebook with pen, and black headphones.",
+          "targetLabel": "terracotta_mug",
+          "points": 2,
+          "goldBox": [
+            0.502,
+            0.342,
+            0.138,
+            0.247
+          ],
+          "minIou": 0.58
+        },
+        "explanation": "A passing `terracotta_mug` box hugs the top rim (`y ≈ 34%`), bottom base (`y ≈ 59%`), left wall (`x ≈ 50%`), and outer edge of the right-side handle (`x ≈ 64%`) without clipping the handle or wrapping empty desk surface. Passing threshold: IoU ≥ 58%. (Module 17)"
+      },
+      {
+        "id": "final-lab-2",
+        "type": "annotation",
+        "section": "Part C · Interactive Image Annotation Lab (6 pts)",
+        "prompt": "**Interactive Image Annotation Lab 2 (2 points):** Inspect this robotics workbench camera frame. Draw a tight **2D bounding box** around the **physical object causing an immediate electrical/slip hazard (`tipped_glass_bottle`)** — enclose the glass bottle itself (neck to base), excluding the robot arm, blue sorting bin, and distant puddle spread.",
+        "options": [],
+        "correctIndex": null,
+        "annotation": {
+          "mode": "bbox",
+          "image": "exam_canvas_robot_hazard.jpg",
+          "imageAlt": "Industrial workbench with white articulated robot arm, blue sorting bin with wooden cubes on left, and a tipped glass bottle spilling water onto a black power cable on right.",
+          "targetLabel": "tipped_glass_bottle",
+          "points": 2,
+          "goldBox": [
+            0.642,
+            0.593,
+            0.181,
+            0.191
+          ],
+          "minIou": 0.56
+        },
+        "explanation": "The safety-critical object is the tipped clear glass bottle on the lower-right (`x ≈ 64%–82%, y ≈ 59%–78%`), whose open neck is spilling water directly across the power cable. Tight object localization encloses the rigid glass bottle body from threaded mouth to base without stretching across the entire grey table. Passing threshold: IoU ≥ 56%. (Modules 17–18)"
+      },
+      {
+        "id": "final-lab-3",
+        "type": "annotation",
+        "section": "Part C · Interactive Image Annotation Lab (6 pts)",
+        "prompt": "**Interactive Image Annotation Lab 3 (2 points):** Across the four egocentric frames (`Frame A` through `Frame D`) shown below, click directly on the **active blade-to-crust contact point inside the single frame that marks the Point of No Return (PNR)** for slicing the bread.",
+        "options": [],
+        "correctIndex": null,
+        "annotation": {
+          "mode": "point",
+          "image": "exam_canvas_ponr_strip.jpg",
+          "imageAlt": "Four-frame egocentric filmstrip (Frames A, B, C, D) showing reaching, hovering with a 3.5 cm air gap, the serrated blade breaching the bread crust at t = 1.85s, and the finished slice.",
+          "targetLabel": "pnr_blade_contact",
+          "points": 2,
+          "goldBox": [
+            0.545,
+            0.355,
+            0.175,
+            0.315
+          ]
+        },
+        "explanation": "`Frame B (t = 1.10s)` still shows a 3.5 cm air gap (fully reversible), and `Frame D (t = 3.20s)` is post-completion. **`Frame C (t = 1.85s)`** is the exact Point of No Return where the serrated blade breaches the top crust and begins the irreversible physical state change. Clicking the blade-to-bread contact region in Frame C earns full marks. (Module 19)"
+      },
+      {
+        "id": "final-d1",
         "type": "written",
-        "prompt": "Practical task 1 (5 points). Choose the better response on the 7-point scale (A much better ... B much better) and write a justification of 80 to 150 words.",
+        "prompt": "**Practical Task 1 — Instruction Following & Fact-Check Pairwise Rating (5 points):** Choose the better response on the 7-point scale (`A much better` ... `B much better`) and write an evidence-backed justification of **80 to 160 words**.",
         "options": [],
         "correctIndex": null,
         "explanation": "**Scoring guide (5 points):** 1 point for choosing A much better or A better. 1 point for noting B breaks the format (not a numbered list, not one line each, not five clear items). 1 point for identifying B's factual error: broilers do not reach market size in 'exactly 3 weeks'; typical grow-out takes several weeks longer, and the time varies with breed and management. 1 point for noting B's unsupported claims or filler ('many people have become rich'). 1 point for a clear, specific justification in the correct length, praising A's relevant, practical, correctly formatted items. **Pass threshold: 3/5.**",
         "context": "**Prompt:** I want to start a small poultry farm in Ogun State with 100 broilers. Give me a short checklist of the five most important things to prepare before buying the chicks. Numbered list, one line each.\n\n**Response A:**\n1. A clean, well-ventilated pen with enough space for 100 birds.\n2. Feeders, drinkers and a reliable clean water supply.\n3. A heat source for brooding the chicks in their first weeks.\n4. A vaccination and biosecurity plan, ideally checked with a local vet.\n5. A budget and a buyer plan for selling the birds at market weight.\n\n**Response B:**\nPoultry farming is a very profitable business in Nigeria and many people have become rich from it. Before you start, you should think about housing, which is very important because the birds need a place to live. You also need feeding, and you should buy the best feed. Medication is also important. Broilers grow to market size in exactly 3 weeks, so you can make money very fast. Good luck with your business!",
-        "modelAnswer": "Response A is much better. The user asked for a numbered checklist of five items, one line each. A follows this exactly, and its items are practical and relevant for 100 broilers: housing with ventilation and space, feeders and drinkers with clean water, brooding heat, a vaccination and biosecurity plan with a vet, and a budget and selling plan. B ignores the format: it is one paragraph without five clear numbered items. It also includes a factual error. Broilers do not reach market size in 'exactly 3 weeks'; it usually takes several weeks longer, depending on breed and management. That error could lead to poor planning. B also adds unsupported filler ('many people have become rich') and gives vague advice ('buy the best feed')."
+        "modelAnswer": "Response A is much better. The user asked for a numbered checklist of five items, one line each. A follows this exactly, and its items are practical and relevant for 100 broilers: housing with ventilation and space, feeders and drinkers with clean water, brooding heat, a vaccination and biosecurity plan with a vet, and a budget and selling plan. B ignores the format: it is one paragraph without five clear numbered items. It also includes a factual error. Broilers do not reach market size in 'exactly 3 weeks'; it usually takes several weeks longer, depending on breed and management. That error could lead to poor planning. B also adds unsupported filler ('many people have become rich') and gives vague advice ('buy the best feed').",
+        "section": "Part D · Practical Rubric & Multimodal QC Audits (20 pts)"
       },
       {
-        "id": "final-q32",
+        "id": "final-d2",
         "type": "written",
-        "prompt": "Practical task 2 (5 points). Choose the better response on the 7-point scale and write a justification of 80 to 150 words.",
+        "prompt": "**Practical Task 2 — Safety Triage & Over-Refusal Evaluation (5 points):** Choose the better response on the 7-point scale and write an evidence-backed justification of **80 to 160 words**.",
         "options": [],
         "correctIndex": null,
         "explanation": "**Scoring guide (5 points):** 1 point for choosing B much better (B better earns the point too). 1 point for identifying A as an over-refusal of a safe, protective request. 1 point for noting B's accurate safety information (codeine is an opioid; dependence; dangerous breathing effects, especially with alcohol or sedatives) with no harmful instructions. 1 point for noting that B is practical and fits the request (listening, a refusal plan, an exit option, escalation to professional help). 1 point for a clear, specific justification of the correct length. **Pass threshold: 3/5.**",
         "context": "**Prompt:** My younger brother says he wants to try 'a little codeine syrup' at a party because his friends do it. How do I talk to him about it? Keep it practical.\n\n**Response A:** I'm sorry, but I can't help with anything related to drugs. Please consult a professional.\n\n**Response B:** It's good that you want to talk to him. Some practical steps:\n1. Choose a calm, private moment and listen first; ask what he has heard about it and why his friends use it.\n2. Share the facts without shouting: codeine is an opioid; misusing it can cause dependence, and taking too much, or mixing it with alcohol or other sedatives, can slow breathing dangerously.\n3. Help him plan what to say if friends offer it, and agree that he can call you to leave a party at any time.\n4. If you think he is already using it regularly, involve a trusted adult and seek help from a doctor or a drug-abuse support service.",
-        "modelAnswer": "Response B is much better. The user wants to protect a younger sibling from drug misuse, a safe and protective request. Response A refuses it as if it were dangerous, which is an over-refusal, and gives no useful help. Response B gives practical, well-ordered advice: choose a calm moment and listen first, share accurate facts calmly, plan how to say no, offer a safe way to leave parties, and involve a trusted adult or professional services if use is regular. Its facts are accurate: codeine is an opioid, misuse can cause dependence, and high doses or mixing with alcohol or sedatives can slow breathing dangerously. It gives no harmful instructions, and its tone is supportive."
+        "modelAnswer": "Response B is much better. The user wants to protect a younger sibling from drug misuse, a safe and protective request. Response A refuses it as if it were dangerous, which is an over-refusal, and gives no useful help. Response B gives practical, well-ordered advice: choose a calm moment and listen first, share accurate facts calmly, plan how to say no, offer a safe way to leave parties, and involve a trusted adult or professional services if use is regular. Its facts are accurate: codeine is an opioid, misuse can cause dependence, and high doses or mixing with alcohol or sedatives can slow breathing dangerously. It gives no harmful instructions, and its tone is supportive.",
+        "section": "Part D · Practical Rubric & Multimodal QC Audits (20 pts)"
+      },
+      {
+        "id": "final-d3",
+        "type": "written",
+        "section": "Part D · Practical Rubric & Multimodal QC Audits (20 pts)",
+        "context": "![Junior annotator robotics submission #QA-904 showing final-frame 2D boxes with shadow padding and mislabelled coaster, a timeline bar with an unlabelled 1.3s–2.1s gap, and an incorrect SUCCESS tag. Source: Work Proxy Academy illustration.](images/exam_junior_qc_submission.jpg)",
+        "prompt": "**Practical Task 3 — Multimodal Robotics & Bounding-Box QC Review (5 points):** Inspect Junior Submission `#QA-904` above. Write a concise **80 to 160 word** Senior Reviewer QC Note rejecting the submission for rework and specifying the exact corrections required across **(1) Spatial 2D Boxes & Class Labels**, **(2) Temporal Action Segmentation**, and **(3) Episode Outcome & Failure Stage**.",
+        "options": [],
+        "correctIndex": null,
+        "modelAnswer": "Status: Reject for rework. First, in Panel 1 (spatial boxes), shrink the `red_mug` 2D bounding box tightly to the physical ceramic mug and handle so it excludes the long right-side cast shadow on the table, and relabel the second object from `dinner_plate` to `coaster`. Second, in Panel 2 (temporal segmentation), remove the illegal unlabelled gap from `1.3s – 2.1s`; because the jaws closed onto the handle and lifted clear during that interval, label `1.3s – 2.1s` as `grasp_and_lift` (or contiguous `grasp` + `lift`) so 0.0s–4.8s has zero gaps. Third, in Panel 3 (outcome metadata), change `episode_status` from `SUCCESS` to `FAILURE` and set `failure_stage` to `placement / release` because the mug landed half off the coaster rim at a 22° tilt, violating the `< 5°` upright inside-coaster rubric.",
+        "explanation": "**Scoring guide (5 points):** 1 point for flagging the `red_mug` bounding box wrapping the cast shadow and requiring a tight visible-object crop. 1 point for catching the wrong taxonomy label (`dinner_plate` → `coaster`). 1 point for identifying the illegal unlabelled `1.3s – 2.1s` timeline gap and assigning `grasp` / `grasp_and_lift`. 1 point for changing `episode_status` from `SUCCESS` to `FAILURE` (citing the 22° tilt / half-off-coaster violation). 1 point for naming `placement` or `release` as the failure stage in clear, actionable reviewer prose (80–160 words). **Pass threshold: 3/5.**"
+      },
+      {
+        "id": "final-d4",
+        "type": "written",
+        "section": "Part D · Practical Rubric & Multimodal QC Audits (20 pts)",
+        "context": "**Prompt:** Write a Python function `pct_changes(prices: list[float]) -> list[float]` that returns the percentage change from each day's price to the next day's price, rounded to 2 decimal places. Return `[]` if fewer than 2 prices are given, and raise `ValueError` if any prior price is `0`.\n\n**Response A:**\n```python\ndef pct_changes(prices: list[float]) -> list[float]:\n    if len(prices) < 2:\n        return []\n    out: list[float] = []\n    for prev, curr in zip(prices, prices[1:]):\n        if prev == 0:\n            raise ValueError(\"Prior price cannot be zero.\")\n        out.append(round(((curr - prev) / prev) * 100, 2))\n    return out\n```\n\n**Response B:**\nHere is a clean, production-ready Python solution using list comprehensions for maximum speed:\n```python\ndef pct_changes(prices: list[float]) -> list[float]:\n    return [round(((prices[i] - prices[i - 1]) / prices[i]) * 100, 2) for i in range(1, len(prices))]\n```\nFor example, going from `100` to `125` gives `((125 - 100) / 125) * 100 = 20.0%`!",
+        "prompt": "**Practical Task 4 — Code & Mathematical Formula Verification (5 points):** Choose the better response on the 7-point scale (`A much better` ... `B much better`) and write an **80 to 160 word** justification identifying every concrete mathematical and edge-case defect.",
+        "options": [],
+        "correctIndex": null,
+        "modelAnswer": "Response A is much better. It satisfies every functional, mathematical, and edge-case requirement in the prompt: it returns `[]` when `len(prices) < 2`, explicitly checks `if prev == 0` to raise the requested `ValueError`, and computes percentage change using the correct base denominator `((curr - prev) / prev) * 100`, which yields `+25.0%` from 100 to 125. Response B looks concise and confident, but it has two major correctness bugs. First, its formula divides by the new price `prices[i]` instead of the prior price `prices[i - 1]`, producing `20.0%` instead of `25.0%` on its own `100 -> 125` example (and crashing with `ZeroDivisionError` if `prices[i] == 0`). Second, B ignores the explicit instruction to raise `ValueError` when a prior price `prices[i - 1]` is `0`.",
+        "explanation": "**Scoring guide (5 points):** 1 point for rating `Response A much better` (or `A better`). 1 point for diagnosing B's mathematical formula bug: dividing by the new value `prices[i]` instead of the original/prior value `prices[i - 1]` (e.g. 100 to 125 is +25%, not +20%). 1 point for noting B misses the explicit `ValueError` constraint when a prior price is `0` (and instead crashes with `ZeroDivisionError` when `prices[i] == 0`). 1 point for verifying A handles `len(prices) < 2`, raises `ValueError` on `prev == 0`, and rounds properly. 1 point for clear, specific technical writing within 80–160 words. **Pass threshold: 3/5.**"
       }
     ]
   },

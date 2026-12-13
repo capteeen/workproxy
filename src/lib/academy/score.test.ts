@@ -3,9 +3,33 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import imageSizes from "../../../content/academy/image-sizes.json";
-import { COURSE_NAME, MASTERCLASS_PRODUCT_ID, course, getModule, isPreviewLesson, modulesByPart, unplacedImages } from "./course";
+import {
+  COURSE_NAME,
+  MASTERCLASS_PRODUCT_ID,
+  allClassesCompleted,
+  course,
+  getModule,
+  incompleteClasses,
+  isPreviewLesson,
+  modulesByPart,
+  presentQuestion,
+  unplacedImages,
+} from "./course";
 import { academyImageSrc, renderMarkdown, splitImageText } from "./render";
-import { examOutcome, examWithinTime, gradeQuiz, parseWrittenScore, scoreMcq, WRITTEN_POINT_MINIMUM, WRITTEN_POINT_MAX } from "./score";
+import {
+  WRITTEN_POINT_MAX,
+  WRITTEN_POINT_MINIMUM,
+  computeBoxIoU,
+  examOutcome,
+  examWithinTime,
+  gradeQuiz,
+  parseAnswerMap,
+  parseWrittenScore,
+  pointInsideBox,
+  scoreMcq,
+} from "./score";
+import { extractModelJson } from "../cv/generate";
+import { resolveCvBackends } from "../cv/models";
 
 describe("academy scoring", () => {
   it("marks a multiple-choice answer only when the index matches", () => {
@@ -13,6 +37,31 @@ describe("academy scoring", () => {
     assert.equal(scoreMcq(1, 0), false);
     assert.equal(scoreMcq(1, 1.5), false);
     assert.equal(scoreMcq(null, 0), false);
+  });
+
+  it("computes 2D bounding-box IoU and spatial keypoint hits accurately", () => {
+    assert.equal(computeBoxIoU([0.2, 0.2, 0.4, 0.4], [0.2, 0.2, 0.4, 0.4]), 1);
+    assert.equal(computeBoxIoU([0.0, 0.0, 0.2, 0.2], [0.5, 0.5, 0.2, 0.2]), 0);
+    const partial = computeBoxIoU([0.5, 0.34, 0.14, 0.25], [0.502, 0.342, 0.138, 0.247]);
+    assert.ok(partial > 0.9, `Expected high IoU, got ${partial}`);
+
+    assert.equal(pointInsideBox([0.63, 0.5], [0.545, 0.355, 0.175, 0.315]), true);
+    assert.equal(pointInsideBox([0.2, 0.5], [0.545, 0.355, 0.175, 0.315]), false);
+
+    const parsed = parseAnswerMap({
+      "final-a1": 1,
+      "final-lab-1": { kind: "bbox", box: [0.502, 0.342, 0.138, 0.247] },
+      "final-lab-3": { kind: "point", point: [0.63, 0.5] },
+      "final-d1": "Response A is much better because it follows every constraint.",
+    });
+    assert.ok(parsed);
+    const graded = gradeQuiz(course.finalExam.questions, {
+      "final-lab-1": { kind: "bbox", box: [0.502, 0.342, 0.138, 0.247] },
+      "final-lab-2": { kind: "bbox", box: [0.642, 0.593, 0.181, 0.191] },
+      "final-lab-3": { kind: "point", point: [0.63, 0.5] },
+    });
+    assert.equal(graded.annotationPoints, 6);
+    assert.equal(graded.annotationPossible, 6);
   });
 
   it("scores quiz multiple choice and keeps written questions out of the total", () => {
@@ -34,19 +83,19 @@ describe("academy scoring", () => {
   });
 
   it("passes only with the point total and the minimum on every practical task", () => {
-    const pass = examOutcome({ mcqCorrect: 30, writtenScores: [3, 3], passPoints: 30 });
-    assert.equal(pass.totalPoints, 36);
+    const pass = examOutcome({ mcqCorrect: 33, writtenScores: [3, 3, 3, 3], passPoints: 45 });
+    assert.equal(pass.totalPoints, 45);
     assert.equal(pass.passed, true);
 
-    const shortTask = examOutcome({ mcqCorrect: 30, writtenScores: [5, 2], passPoints: 30 });
-    assert.equal(shortTask.totalPoints, 37);
+    const shortTask = examOutcome({ mcqCorrect: 36, writtenScores: [5, 5, 5, 2], passPoints: 45 });
+    assert.equal(shortTask.totalPoints, 53);
     assert.equal(shortTask.passed, false);
 
-    const lowTotal = examOutcome({ mcqCorrect: 19, writtenScores: [5, 5], passPoints: 30 });
-    assert.equal(lowTotal.totalPoints, 29);
+    const lowTotal = examOutcome({ mcqCorrect: 28, writtenScores: [4, 4, 4, 4], passPoints: 45 });
+    assert.equal(lowTotal.totalPoints, 44);
     assert.equal(lowTotal.passed, false);
 
-    const pending = examOutcome({ mcqCorrect: 30, writtenScores: [5, null], passPoints: 30 });
+    const pending = examOutcome({ mcqCorrect: 35, writtenScores: [5, 4, 4, null], passPoints: 45 });
     assert.equal(pending.passed, null);
     assert.equal(pending.totalPoints, null);
   });
@@ -62,21 +111,38 @@ describe("academy scoring", () => {
 
   it("treats a missing start time as inside the limit and a late start as outside it", () => {
     const now = Date.parse("2026-12-10T12:00:00.000Z");
-    assert.equal(examWithinTime(null, 60, now), true);
-    assert.equal(examWithinTime("2026-12-10T11:30:00.000Z", 60, now), true);
-    assert.equal(examWithinTime("2026-12-10T10:00:00.000Z", 60, now), false);
+    assert.equal(examWithinTime(null, 75, now), true);
+    assert.equal(examWithinTime("2026-12-10T11:00:00.000Z", 75, now), true);
+    assert.equal(examWithinTime("2026-12-10T10:00:00.000Z", 75, now), false);
+  });
+
+  it("locks exam progression until all 21 classes are completed", () => {
+    assert.equal(allClassesCompleted([]), false);
+    assert.equal(incompleteClasses([]).length, 21);
+    const partial = course.modules.slice(0, 20).map((m) => m.slug);
+    assert.equal(allClassesCompleted(partial), false);
+    assert.equal(incompleteClasses(partial).length, 1);
+    const allSlugs = course.modules.map((m) => m.slug);
+    assert.equal(allClassesCompleted(allSlugs), true);
+    assert.equal(incompleteClasses(allSlugs).length, 0);
   });
 });
 
 describe("academy course content", () => {
-  it("ships 21 classes in five parts and a 60-minute exam", () => {
+  it("ships 21 classes in five parts and a 75-minute 60-point multimodal exam", () => {
     assert.equal(course.modules.length, 21);
     assert.equal(modulesByPart().length, 5);
-    assert.equal(course.finalExam.timeLimitMinutes, 60);
-    assert.equal(course.finalExam.passMark.passPoints, 30);
-    assert.equal(course.finalExam.passMark.totalPoints, 40);
-    assert.equal(course.finalExam.questions.filter((question) => question.type === "mcq").length, 30);
-    assert.equal(course.finalExam.questions.filter((question) => question.type === "written").length, 2);
+    assert.equal(course.finalExam.timeLimitMinutes, 75);
+    assert.equal(course.finalExam.passMark.passPoints, 45);
+    assert.equal(course.finalExam.passMark.totalPoints, 60);
+    assert.equal(course.finalExam.questions.filter((question) => question.type === "mcq").length, 34);
+    assert.equal(course.finalExam.questions.filter((question) => question.type === "annotation").length, 3);
+    assert.equal(course.finalExam.questions.filter((question) => question.type === "written").length, 4);
+    for (const q of course.finalExam.questions.filter((item) => item.type === "annotation")) {
+      const clientQ = presentQuestion(q);
+      assert.ok(clientQ.annotation);
+      assert.equal("goldBox" in clientQ.annotation, false, "goldBox must never leak to client before submission");
+    }
     assert.equal(getModule("exam"), undefined);
     const cvLesson = getModule("how-to-tailor-your-cv-for-ai-training-jobs");
     assert.ok(cvLesson);
@@ -119,12 +185,13 @@ describe("academy course content", () => {
     assert.equal(renderMarkdown(course.finalExam.intro).includes("fig_exam_workflow"), false);
   });
 
-  it("ensures every referenced image in lessons, examples, practice, and quizzes exists on disk with dimensions", () => {
+  it("ensures every referenced image in lessons, examples, practice, quizzes, and finalExam exists on disk with dimensions", () => {
     const sizes = imageSizes as Record<string, { w: number; h: number }>;
     const imgDir = path.join(process.cwd(), "public/academy/images");
     const markdownBlobs: string[] = [
       ...course.intro.map((s) => s.markdown),
       ...course.appendix.map((s) => s.markdown),
+      course.finalExam.intro,
     ];
     for (const mod of course.modules) {
       assert.equal(unplacedImages(mod).length, 0, `Unplaced image in ${mod.slug}`);
@@ -136,6 +203,14 @@ describe("academy course content", () => {
         markdownBlobs.push(q.prompt, q.context ?? "");
       }
     }
+    for (const q of course.finalExam.questions) {
+      markdownBlobs.push(q.prompt, q.context ?? "");
+      if (q.annotation) {
+        const file = q.annotation.image.replace(/^images\//, "");
+        assert.ok(fs.existsSync(path.join(imgDir, file)), `Missing annotation image: ${file}`);
+        assert.ok(sizes[file]?.w > 0 && sizes[file]?.h > 0, `Missing annotation image dimensions: ${file}`);
+      }
+    }
     for (const blob of markdownBlobs) {
       for (const match of blob.matchAll(/!\[([^\]]*)\]\(images\/([^)]+)\)/g)) {
         const [, alt, file] = match;
@@ -145,6 +220,27 @@ describe("academy course content", () => {
         assert.ok(parts.caption.length > 0, `Missing caption for: ${file}`);
         assert.ok(parts.credit, `Missing credit for: ${file}`);
       }
+    }
+  });
+});
+
+describe("CV free provider resolution and thinking-tag JSON extraction", () => {
+  it("parses JSON wrapped in <think> tags and code fences from NVIDIA NIM / OpenRouter models", () => {
+    const raw = `<think>Let me align the banking bullets to KYC checklists...</think>\n\`\`\`json\n{"headline":"AI Response Evaluator | Finance | KYC","summary":"Reviewed files.","highlights":["Checked KYC."],"fieldExpertise":"Banking","jobs":[{"id":"job-1","bullets":["Audited files."]}],"practiceBullets":[],"suggestedRoleTitle":"Finance AI Evaluator","suggestedRoleBullets":["Score answers."]}\n\`\`\``;
+    const parsed = extractModelJson(raw);
+    assert.equal(parsed.headline, "AI Response Evaluator | Finance | KYC");
+    assert.equal(parsed.jobs[0]?.id, "job-1");
+  });
+
+  it("resolves NVIDIA_NIM_API_KEY and OPENROUTER_API_KEY directly without needing a separate proxy", () => {
+    const prevNvidia = process.env.NVIDIA_NIM_API_KEY;
+    try {
+      process.env.NVIDIA_NIM_API_KEY = "nvapi-test-token";
+      const backends = resolveCvBackends();
+      assert.ok(backends.some((b) => b.label === "nvidia-nim" && b.baseUrl === "https://integrate.api.nvidia.com/v1"));
+    } finally {
+      if (prevNvidia === undefined) delete process.env.NVIDIA_NIM_API_KEY;
+      else process.env.NVIDIA_NIM_API_KEY = prevNvidia;
     }
   });
 });

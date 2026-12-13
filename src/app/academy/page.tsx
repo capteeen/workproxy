@@ -85,6 +85,7 @@ export default async function AcademyPage() {
   const previewModule = course.modules[0];
   const completed = new Set(progress?.completed ?? []);
   const doneCount = course.modules.filter((item) => completed.has(item.slug)).length;
+  const examUnlocked = owned && doneCount === course.modules.length;
 
   return (
     <div className={styles.page}>
@@ -106,7 +107,9 @@ export default async function AcademyPage() {
               {owned ? (
                 <>
                   <Button href="#classes">Continue classes</Button>
-                  <Button href={TRAINER_EXAM} variant="dark">Take Final Exam</Button>
+                  <Button href={TRAINER_EXAM} variant={examUnlocked ? "dark" : "ghost"}>
+                    {examUnlocked ? "Take Final Exam" : `Final Exam (${doneCount}/${course.modules.length} done)`}
+                  </Button>
                 </>
               ) : (
                 <>
@@ -137,8 +140,8 @@ export default async function AcademyPage() {
                 <span>Instant MCQ scoring + model written answers</span>
               </div>
               <div>
-                <strong>60-Min Final Exam</strong>
-                <span>30 MCQs + 2 graded practical rubric tasks</span>
+                <strong>{course.finalExam.timeLimitMinutes}-Min Final Exam</strong>
+                <span>Visual exhibits, image annotation labs &amp; 4 rubric tasks</span>
               </div>
             </div>
 
@@ -263,7 +266,7 @@ export default async function AcademyPage() {
                         <li><CheckCircle2 size={15} /> CV Tailoring, Screening, RLHF &amp; Fact-Checking</li>
                         <li><CheckCircle2 size={15} /> Python, SQL, Medical HIPAA &amp; STEM LaTeX</li>
                         <li><CheckCircle2 size={15} /> Embodied AI, Robotics &amp; Egocentric Video</li>
-                        <li><CheckCircle2 size={15} /> 60-minute Final Exam + saved score history</li>
+                        <li><CheckCircle2 size={15} /> {course.finalExam.timeLimitMinutes}-min multimodal Final Exam + image annotation labs</li>
                       </ul>
                     </div>
                   </div>
@@ -334,12 +337,22 @@ export default async function AcademyPage() {
 
         <section className={styles.section}>
           <Card>
-            <span className="badge badge-violet"><GraduationCap size={13} /> Certification Benchmark</span>
-            <h2 className={styles.h2}>60-Minute Graded Final Exam</h2>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+              <span className="badge badge-violet"><GraduationCap size={13} /> Certification Benchmark</span>
+              {owned && !examUnlocked && (
+                <span className="badge badge-amber"><Lock size={12} /> Unlocks after all {course.modules.length} classes ({doneCount}/{course.modules.length} done)</span>
+              )}
+              {examUnlocked && (
+                <span className="badge badge-green">Unlocked · Ready to Sit</span>
+              )}
+            </div>
+            <h2 className={styles.h2}>{course.finalExam.timeLimitMinutes}-Minute Multimodal Final Exam</h2>
             <p className={styles.sub}>
-              {course.finalExam.timeLimitMinutes} minutes · Pass mark {course.finalExam.passMark.passPoints} of {course.finalExam.passMark.totalPoints} ({course.finalExam.passMark.percent}%). {course.finalExam.passMark.rule}
+              {course.finalExam.timeLimitMinutes} minutes · Pass mark {course.finalExam.passMark.passPoints} of {course.finalExam.passMark.totalPoints} ({course.finalExam.passMark.percent}%). Includes visual inspection exhibits, interactive 2D bounding-box &amp; keyframe image annotation labs, and 4 practical rubric evaluations. Unlocks automatically once all {course.modules.length} classes are complete.
             </p>
-            <Button href={TRAINER_EXAM}>{owned ? "Start the Final Exam" : "Preview the Final Exam"}</Button>
+            <Button href={TRAINER_EXAM}>
+              {examUnlocked ? "Start the Final Exam" : owned ? `View Exam Progress (${doneCount}/${course.modules.length} classes)` : "Preview the Final Exam"}
+            </Button>
           </Card>
         </section>
 

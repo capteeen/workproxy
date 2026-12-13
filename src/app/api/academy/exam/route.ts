@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     const graded = gradeQuiz(exam.questions, answers);
     const scores = writtenIds.map((id) => (Object.prototype.hasOwnProperty.call(writtenScores, id) ? writtenScores[id] : null));
     const outcome = examOutcome({
-      mcqCorrect: graded.correct,
+      mcqCorrect: graded.objectivePoints,
       writtenScores: scores,
       passPoints: exam.passMark.passPoints,
     });
@@ -63,8 +63,8 @@ export async function POST(req: Request) {
     if (user && ready) {
       await saveExamAttempt({
         userId: user.id,
-        mcqCorrect: graded.correct,
-        mcqTotal: graded.total,
+        mcqCorrect: graded.objectivePoints,
+        mcqTotal: graded.objectivePossible,
         writtenPoints: outcome.writtenPoints,
         totalPoints: outcome.totalPoints,
         passed: outcome.passed,
@@ -80,11 +80,28 @@ export async function POST(req: Request) {
       saved,
       mcqCorrect: graded.correct,
       mcqTotal: graded.total,
+      annotationPoints: graded.annotationPoints,
+      annotationPossible: graded.annotationPossible,
+      objectivePoints: graded.objectivePoints,
+      objectivePossible: graded.objectivePossible,
       mcq: graded.results.flatMap((result) => result.type === "mcq" ? [{
         id: result.id,
         selected: result.selected,
         correct: result.correct,
         correctIndex: result.correctIndex,
+        explanationHtml: renderMarkdown(result.explanation),
+      }] : []),
+      annotations: graded.results.flatMap((result) => result.type === "annotation" ? [{
+        id: result.id,
+        mode: result.mode,
+        correct: result.correct,
+        pointsEarned: result.pointsEarned,
+        pointsPossible: result.pointsPossible,
+        iou: result.iou,
+        minIou: result.minIou,
+        studentBox: result.studentBox,
+        studentPoint: result.studentPoint,
+        goldBox: result.goldBox,
         explanationHtml: renderMarkdown(result.explanation),
       }] : []),
       written: graded.results.flatMap((result) => result.type === "written" ? [{

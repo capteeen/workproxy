@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { CheckCircle2, Clock, Crosshair, FileCheck2, LayoutGrid } from "lucide-react";
+import { AnnotationWorkbench } from "./AnnotationWorkbench";
 import { HtmlBlock } from "./Html";
 import styles from "./academy.module.css";
-import type { ClientQuestion, ExamGrade } from "@/lib/academy/types";
+import type { AnnotationAnswer, ClientQuestion, ExamGrade } from "@/lib/academy/types";
 
-const STORAGE_KEY = "wp-ai-trainer-exam";
+const STORAGE_KEY = "wp-ai-trainer-exam-v2";
 
-type Draft = { startedAt: string; answers: Record<string, number | string> };
+type AnswerEntry = number | string | AnnotationAnswer;
+type Draft = { startedAt: string; answers: Record<string, AnswerEntry> };
 
 function formatTime(totalSeconds: number) {
   const seconds = Math.max(0, totalSeconds);
@@ -17,22 +20,43 @@ function formatTime(totalSeconds: number) {
   return `${minutes}:${rest.toString().padStart(2, "0")}`;
 }
 
+function countWords(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+
+function isAnswered(question: ClientQuestion, entry: AnswerEntry | undefined): boolean {
+  if (entry == null) return false;
+  if (question.type === "mcq") return typeof entry === "number";
+  if (question.type === "written") return typeof entry === "string" && entry.trim().length > 0;
+  if (question.type === "annotation") {
+    return typeof entry === "object" && ("box" in entry || "point" in entry);
+  }
+  return false;
+}
+
 export function FinalExam({
   questions,
   timeLimitMinutes,
+  totalPoints,
+  passPoints,
   signedIn,
   returnPath,
 }: {
   questions: ClientQuestion[];
   timeLimitMinutes: number;
+  totalPoints: number;
+  passPoints: number;
   signedIn: boolean;
   returnPath: string;
 }) {
   const limitSeconds = timeLimitMinutes * 60;
-  const [answers, setAnswers] = useState<Record<string, number | string>>({});
+  const [answers, setAnswers] = useState<Record<string, AnswerEntry>>({});
   const [startedAt, setStartedAt] = useState<string | null>(null);
   const [left, setLeft] = useState(limitSeconds);
   const [phase, setPhase] = useState<"ready" | "exam" | "review" | "result">("ready");
+  const [showNav, setShowNav] = useState(false);
   const [grade, setGrade] = useState<ExamGrade | null>(null);
   const [writtenScores, setWrittenScores] = useState<Record<string, number>>({});
   const [error, setError] = useState("");
@@ -45,6 +69,18 @@ export function FinalExam({
   const warnedRef = useRef(false);
   answersRef.current = answers;
   phaseRef.current = phase;
+
+  const counts = useMemo(() => {
+    const mcq = questions.filter((q) => q.type === "mcq").length;
+    const annotation = questions.filter((q) => q.type === "annotation").length;
+    const written = questions.filter((q) => q.type === "written").length;
+    return { mcq, annotation, written };
+  }, [questions]);
+
+  const answeredCount = useMemo(
+    () => questions.filter((q) => isAnswered(q, answers[q.id])).length,
+    [questions, answers],
+  );
 
   useEffect(() => {
     try {
@@ -92,11 +128,18 @@ export function FinalExam({
 
   async function submit(forced: boolean) {
     if (phaseRef.current !== "exam" || submittingRef.current) return;
-    const mcqIds = questions.filter((question) => question.type === "mcq").map((question) => question.id);
-    const missing = mcqIds.filter((id) => typeof answersRef.current[id] !== "number");
-    if (!forced && missing.length > 0 && !warnedRef.current) {
+    const missingObjective = questions.filter(
+      (q) => (q.type === "mcq" || q.type === "annotation") && !isAnswered(q, answersRef.current[q.id]),
+    );
+    const missingWritten = questions.filter(
+      (q) => q.type === "written" && !isAnswered(q, answersRef.current[q.id]),
+    );
+    if (!forced && (missingObjective.length > 0 || missingWritten.length > 0) && !warnedRef.current) {
       warnedRef.current = true;
-      setError(`${missing.length} multiple-choice ${missing.length === 1 ? "question is" : "questions are"} still blank. Submit again to mark the blanks wrong.`);
+      const parts: string[] = [];
+      if (missingObjective.length > 0) parts.push(`${missingObjective.length} objective/canvas item(s)`);
+      if (missingWritten.length > 0) parts.push(`${missingWritten.length} practical written task(s)`);
+      setError(`You still have ${parts.join(" and ")} unanswered. Click "Submit exam" again to submit anyway, or use the Question Navigator to finish them.`);
       return;
     }
     submittingRef.current = true;
@@ -117,6 +160,7 @@ export function FinalExam({
       setGrade(payload);
       setPhase("review");
       phaseRef.current = "review";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (reason) {
       submittingRef.current = false;
       setError(reason instanceof Error ? reason.message : "The exam could not be scored.");
@@ -131,7 +175,7 @@ export function FinalExam({
     if (!grade) return;
     const writtenIds = grade.written.map((item) => item.id);
     if (writtenIds.some((id) => writtenScores[id] == null)) {
-      setError("Give each practical task a score from 0 to 5.");
+      setError(`Score all ${writtenIds.length} practical tasks from 0 to 5 using the rubric guides above.`);
       return;
     }
     setBusy(true);
@@ -155,6 +199,7 @@ export function FinalExam({
       setGrade(payload);
       setPhase("result");
       sessionStorage.removeItem(STORAGE_KEY);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The result could not be recorded.");
     } finally {
@@ -167,14 +212,46 @@ export function FinalExam({
     window.location.reload();
   }
 
-  const timerClass = left <= 60 ? styles.late : left <= 5 * 60 ? styles.warn : "";
+  function setAnswer(id: string, next: AnswerEntry | null) {
+    warnedRef.current = false;
+    setAnswers((current) => {
+      const copy = { ...current };
+      if (next == null) delete copy[id];
+      else copy[id] = next;
+      return copy;
+    });
+  }
+
+  const timerClass = left <= 60 ? styles.late : left <= 10 * 60 ? styles.warn : "";
   const questionById = new Map(questions.map((question) => [question.id, question]));
 
   if (phase === "ready") {
     return (
-      <div className={styles.card}>
-        <p className={styles.sub}>The {timeLimitMinutes}-minute clock starts when you are ready. Leave the page and come back, and the same clock continues.</p>
-        <button type="button" className="btn btn-primary" onClick={begin}>Start the exam</button>
+      <div className={styles.examReadyBox}>
+        <div className={styles.examBlueprintGrid}>
+          <div className={styles.examBlueprintItem}>
+            <strong>Part A &amp; B · {counts.mcq} Visual &amp; Scenario MCQs</strong>
+            <span>1 pt each ({counts.mcq} pts) — RLHF, CV audit, code/SQL, medical HIPAA, STEM math &amp; telemetry exhibits</span>
+          </div>
+          <div className={styles.examBlueprintItem}>
+            <strong>Part C · {counts.annotation} Interactive Image Annotation Labs</strong>
+            <span>2 pts each ({counts.annotation * 2} pts) — Draw tight 2D bounding boxes (IoU graded) &amp; place PNR keypoints</span>
+          </div>
+          <div className={styles.examBlueprintItem}>
+            <strong>Part D · {counts.written} Practical Rubric &amp; QC Audits</strong>
+            <span>5 pts each ({counts.written * 5} pts) — Pairwise justification, safety triage, visual robotics QC &amp; code/math review</span>
+          </div>
+        </div>
+
+        <div className={styles.examReadyFooter}>
+          <p className={styles.sub} style={{ margin: 0 }}>
+            <strong><Clock size={15} style={{ verticalAlign: "-2px" }} /> {timeLimitMinutes}-minute timed sitting</strong> · Pass mark:{" "}
+            <strong>{passPoints}/{totalPoints} (75%)</strong> plus at least <strong>3/5</strong> on every practical task. Your draft auto-saves in this tab if you refresh.
+          </p>
+          <button type="button" className="btn btn-primary btn-lg" onClick={begin}>
+            Start {timeLimitMinutes}-Minute Certification Exam
+          </button>
+        </div>
       </div>
     );
   }
@@ -182,112 +259,290 @@ export function FinalExam({
   return (
     <div>
       {phase === "exam" && (
-        <div className={styles.examBar}>
-          <div>
-            <div className={styles.qLabel}>Time left</div>
-            <div className={`${styles.timer} ${timerClass}`} role="timer" aria-live="off">{formatTime(left)}</div>
+        <div className={styles.examCockpit}>
+          <div className={styles.examCockpitMain}>
+            <div>
+              <div className={styles.qLabel}>Time remaining</div>
+              <div className={`${styles.timer} ${timerClass}`} role="timer" aria-live="off">{formatTime(left)}</div>
+            </div>
+
+            <div className={styles.examProgressCol}>
+              <div className={styles.examProgressTop}>
+                <span>Progress</span>
+                <strong>{answeredCount} / {questions.length} answered</strong>
+              </div>
+              <div className={styles.bar} aria-hidden="true">
+                <span style={{ width: `${Math.round((answeredCount / Math.max(1, questions.length)) * 100)}%` }} />
+              </div>
+            </div>
+
+            <div className={styles.examCockpitBtns}>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => setShowNav((s) => !s)}
+              >
+                <LayoutGrid size={14} /> {showNav ? "Hide map" : "Question map"}
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={busy}
+                onClick={() => submit(false)}
+              >
+                {busy ? "Scoring…" : "Submit exam"}
+              </button>
+            </div>
           </div>
-          <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => submit(false)}>
-            {busy ? "Scoring" : "Submit exam"}
+
+          {showNav && (
+            <div className={styles.examNavDrawer}>
+              <div className={styles.examNavPills}>
+                {questions.map((q, idx) => {
+                  const done = isAnswered(q, answers[q.id]);
+                  const badge = q.type === "annotation" ? "⌖" : q.type === "written" ? "✎" : "";
+                  return (
+                    <a
+                      key={q.id}
+                      href={`#exam-item-${q.id}`}
+                      onClick={() => setShowNav(false)}
+                      className={`${styles.examNavPill} ${done ? styles.examNavPillDone : ""} ${q.type !== "mcq" ? styles.examNavPillSpecial : ""}`}
+                      title={`Question ${idx + 1} (${q.type.toUpperCase()})`}
+                    >
+                      {idx + 1}{badge}
+                    </a>
+                  );
+                })}
+              </div>
+              <div className={styles.examNavLegend}>
+                <span><b>⌖</b> Interactive image canvas (2 pts)</span>
+                <span><b>✎</b> Practical written rubric (5 pts)</span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {error && <p className={styles.error} style={{ marginBottom: 14 }}>{error}</p>}
+
+      {phase === "exam" && questions.map((question, index) => {
+        const prevSection = index > 0 ? questions[index - 1]?.section : null;
+        const showSectionHeader = question.section && question.section !== prevSection;
+        const entry = answers[question.id];
+        const writtenText = typeof entry === "string" ? entry : "";
+        const words = question.type === "written" ? countWords(writtenText) : 0;
+
+        return (
+          <div key={question.id} id={`exam-item-${question.id}`} className={styles.examAnchor}>
+            {showSectionHeader && (
+              <div className={styles.examSectionBanner}>
+                <span>{question.section}</span>
+              </div>
+            )}
+
+            <article className={`${styles.question} ${question.type === "annotation" ? styles.questionCanvas : ""}`} style={{ marginBottom: 14 }}>
+              <div className={styles.questionTopBar}>
+                <div className={styles.qLabel}>
+                  Question {index + 1} of {questions.length}
+                  {question.type === "annotation" && " · Interactive Image Annotation Lab"}
+                  {question.type === "written" && " · Practical Rubric Evaluation (5 pts)"}
+                </div>
+                {isAnswered(question, entry) && (
+                  <span className={styles.answeredChip}><CheckCircle2 size={13} /> Recorded</span>
+                )}
+              </div>
+
+              {question.contextHtml && <HtmlBlock className={styles.md} html={question.contextHtml} />}
+              <HtmlBlock className={`${styles.md} ${styles.prompt}`} html={question.promptHtml} />
+
+              {question.type === "mcq" && (
+                <div className={styles.choices} role="radiogroup" aria-label={`Question ${index + 1}`}>
+                  {question.optionsHtml.map((option, optionIndex) => (
+                    <label key={optionIndex} className={styles.choice}>
+                      <input
+                        type="radio"
+                        name={question.id}
+                        checked={entry === optionIndex}
+                        onChange={() => setAnswer(question.id, optionIndex)}
+                      />
+                      <HtmlBlock className={`${styles.md} ${styles.inline}`} html={option} />
+                    </label>
+                  ))}
+                </div>
+              )}
+
+              {question.type === "annotation" && question.annotation && (
+                <AnnotationWorkbench
+                  spec={question.annotation}
+                  value={typeof entry === "object" ? entry : null}
+                  onChange={(next) => setAnswer(question.id, next)}
+                />
+              )}
+
+              {question.type === "written" && (
+                <>
+                  <div className={styles.wordBarRow}>
+                    <label className="form-label" htmlFor={question.id}>Your rating &amp; evidence-backed justification</label>
+                    <span className={`${styles.wordCounter} ${words >= 80 && words <= 180 ? styles.wordCounterGood : ""}`}>
+                      {words} words (target: 80–160 words)
+                    </span>
+                  </div>
+                  <textarea
+                    id={question.id}
+                    className={styles.textarea}
+                    placeholder="State your rating clearly on the first line, then cite specific factual, constraint, spatial, or rubric evidence..."
+                    value={writtenText}
+                    onChange={(event) => setAnswer(question.id, event.target.value)}
+                  />
+                </>
+              )}
+            </article>
+          </div>
+        );
+      })}
+
+      {phase === "exam" && (
+        <div className={styles.examBottomSubmit}>
+          <span>Answered {answeredCount} of {questions.length} items</span>
+          <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={() => submit(false)}>
+            {busy ? "Scoring exam…" : "Submit Final Exam"}
           </button>
         </div>
       )}
 
-      {phase === "exam" && questions.map((question, index) => (
-        <article key={question.id} className={styles.question} style={{ marginBottom: 12 }}>
-          <div className={styles.qLabel}>Question {index + 1} of {questions.length}</div>
-          {question.contextHtml && <HtmlBlock className={styles.md} html={question.contextHtml} />}
-          <HtmlBlock className={`${styles.md} ${styles.prompt}`} html={question.promptHtml} />
-          {question.type === "mcq" ? (
-            <div className={styles.choices} role="radiogroup" aria-label={`Question ${index + 1}`}>
-              {question.optionsHtml.map((option, optionIndex) => (
-                <label key={optionIndex} className={styles.choice}>
-                  <input
-                    type="radio"
-                    name={question.id}
-                    checked={answers[question.id] === optionIndex}
-                    onChange={() => setAnswers((current) => ({ ...current, [question.id]: optionIndex }))}
-                  />
-                  <HtmlBlock className={`${styles.md} ${styles.inline}`} html={option} />
-                </label>
-              ))}
-            </div>
-          ) : (
-            <>
-              <label className="form-label" htmlFor={question.id}>Your justification</label>
-              <textarea
-                id={question.id}
-                className={styles.textarea}
-                value={typeof answers[question.id] === "string" ? String(answers[question.id]) : ""}
-                onChange={(event) => setAnswers((current) => ({ ...current, [question.id]: event.target.value }))}
-              />
-            </>
-          )}
-        </article>
-      ))}
-
       {phase !== "exam" && grade && (
         <div className={styles.section}>
-          <div className={styles.card}>
-            <div className={styles.qLabel}>Multiple choice</div>
-            <strong>{grade.mcqCorrect} / {grade.mcqTotal}</strong>
-            <p className={styles.sub}>Each question is 1 point. Practical tasks are worth 5 points each, and you mark them against the scoring guide.</p>
-            {!grade.withinTime && <p className={styles.error}>This sitting went past the {timeLimitMinutes}-minute limit.</p>}
-          </div>
-
-          {grade.written.map((item, index) => {
-            const question = questionById.get(item.id);
-            return (
-              <article key={item.id} className={styles.question} style={{ marginTop: 12 }}>
-                <div className={styles.qLabel}>Practical task {index + 1}</div>
-                {question?.contextHtml && <HtmlBlock className={styles.md} html={question.contextHtml} />}
-                {question && <HtmlBlock className={styles.md} html={question.promptHtml} />}
-                <p><strong>Your answer.</strong> {typeof answers[item.id] === "string" && answers[item.id] ? String(answers[item.id]) : "No answer written."}</p>
-                <div className={styles.model}>
-                  <strong>Model answer</strong>
-                  <HtmlBlock className={styles.md} html={item.modelAnswerHtml} />
-                  <strong>Scoring guide</strong>
-                  <HtmlBlock className={styles.md} html={item.explanationHtml} />
-                </div>
-                {phase === "review" && (
-                  <div>
-                    <div className={styles.qLabel}>Your score, 0 to {grade.perTaskMax}</div>
-                    <div className={styles.scores} role="group" aria-label={`Score for practical task ${index + 1}`}>
-                      {Array.from({ length: grade.perTaskMax + 1 }, (_, score) => (
-                        <button
-                          key={score}
-                          type="button"
-                          aria-pressed={writtenScores[item.id] === score}
-                          onClick={() => setWrittenScores((current) => ({ ...current, [item.id]: score }))}
-                        >
-                          {score}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </article>
-            );
-          })}
-
           {phase === "result" && grade.passed != null && (
-            <div className={grade.passed ? styles.pass : styles.fail} style={{ marginTop: 14 }}>
-              <h2 className={styles.h2}>{grade.passed ? "You passed." : "Not a pass yet."}</h2>
-              <p><strong>{grade.totalPoints} / {grade.totalPossible}</strong> points. Pass mark: {grade.passPoints}, and at least {grade.perTaskMinimum} of {grade.perTaskMax} on each practical task.</p>
+            <div className={grade.passed ? styles.pass : styles.fail} style={{ marginBottom: 18 }}>
+              <h2 className={styles.h2}>
+                {grade.passed ? "Certification Passed — AI Contributor Ready" : "Not a Pass Yet — Review Missed Sections Below"}
+              </h2>
+              <p>
+                <strong>{grade.totalPoints} / {grade.totalPossible}</strong> total points (Objective:{" "}
+                <strong>{grade.objectivePoints}/{grade.objectivePossible}</strong> · Practical rubrics:{" "}
+                <strong>{grade.writtenPoints}/{grade.written.length * grade.perTaskMax}</strong>).
+              </p>
               <p>{grade.rule}</p>
-              <p>{grade.saved ? "This attempt is saved on your account." : "Sign in before the next attempt if you want it saved."}</p>
+              <p>{grade.saved ? "This attempt is permanently saved on your Work Proxy account." : "Sign in before your next sitting to save your result."}</p>
               {!grade.saved && <p><Link href={`/auth/login?next=${encodeURIComponent(returnPath)}`}>Sign in</Link></p>}
             </div>
           )}
 
-          <details className={styles.mistakes} style={{ marginTop: 14 }}>
-            <summary>Review multiple-choice answers</summary>
-            {grade.mcq.map((item) => {
+          {/* Objective Summary Cards */}
+          <div className={styles.examScoreGrid}>
+            <div className={styles.card}>
+              <div className={styles.qLabel}>Part A &amp; B · Scenario &amp; Exhibit MCQs</div>
+              <strong style={{ fontSize: 28, fontFamily: "var(--font-display)" }}>{grade.mcqCorrect} / {grade.mcqTotal}</strong>
+              <p className={styles.sub} style={{ margin: "6px 0 0" }}>1 point per multiple-choice question.</p>
+            </div>
+
+            <div className={styles.card}>
+              <div className={styles.qLabel}><Crosshair size={13} style={{ verticalAlign: "-2px" }} /> Part C · Image Annotation Labs</div>
+              <strong style={{ fontSize: 28, fontFamily: "var(--font-display)" }}>{grade.annotationPoints} / {grade.annotationPossible}</strong>
+              <p className={styles.sub} style={{ margin: "6px 0 0" }}>Auto-graded by 2D Bounding-Box IoU &amp; PNR keyframe region.</p>
+            </div>
+
+            <div className={styles.card}>
+              <div className={styles.qLabel}><FileCheck2 size={13} style={{ verticalAlign: "-2px" }} /> Part D · Practical Rubric Tasks</div>
+              <strong style={{ fontSize: 28, fontFamily: "var(--font-display)" }}>
+                {grade.writtenPoints != null ? `${grade.writtenPoints} / ${grade.written.length * grade.perTaskMax}` : "Self-score below"}
+              </strong>
+              <p className={styles.sub} style={{ margin: "6px 0 0" }}>Minimum {grade.perTaskMinimum}/{grade.perTaskMax} required on every task.</p>
+            </div>
+          </div>
+
+          {!grade.withinTime && (
+            <p className={styles.error} style={{ marginTop: 12 }}>
+              Note: This sitting exceeded the {timeLimitMinutes}-minute time limit.
+            </p>
+          )}
+
+          {/* Visual Review of Interactive Image Annotation Labs */}
+          {grade.annotations.length > 0 && (
+            <div style={{ marginTop: 20 }}>
+              <h2 className={styles.h2}>Interactive Image Annotation Lab Review</h2>
+              <p className={styles.sub}>Compare your drawn boxes and keypoints (blue) against the gold reference zones (green).</p>
+              {grade.annotations.map((item, idx) => {
+                const question = questionById.get(item.id);
+                return (
+                  <article key={item.id} className={styles.question} style={{ marginTop: 12 }}>
+                    <div className={styles.qLabel}>Annotation Lab {idx + 1}</div>
+                    {question && <HtmlBlock className={styles.md} html={question.promptHtml} />}
+                    {question?.annotation && (
+                      <AnnotationWorkbench
+                        spec={question.annotation}
+                        value={null}
+                        review={item}
+                      />
+                    )}
+                    <div className={styles.model}>
+                      <strong>Grader explanation</strong>
+                      <HtmlBlock className={styles.md} html={item.explanationHtml} />
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Practical Rubric Self-Grading */}
+          <div style={{ marginTop: 24 }}>
+            <h2 className={styles.h2}>Practical Rubric Tasks ({grade.written.length} tasks · {grade.perTaskMax} pts each)</h2>
+            <p className={styles.sub}>
+              Grade each written response honestly from 0 to {grade.perTaskMax} using the 1-point-per-criterion scoring guide, just like a senior platform reviewer.
+            </p>
+
+            {grade.written.map((item, index) => {
+              const question = questionById.get(item.id);
+              const rawAns = answers[item.id];
+              const studentText = typeof rawAns === "string" && rawAns.trim() ? rawAns : "";
+              return (
+                <article key={item.id} className={styles.question} style={{ marginTop: 14 }}>
+                  <div className={styles.qLabel}>Practical task {index + 1} of {grade.written.length}</div>
+                  {question?.contextHtml && <HtmlBlock className={styles.md} html={question.contextHtml} />}
+                  {question && <HtmlBlock className={styles.md} html={question.promptHtml} />}
+                  <div className={styles.studentSubmissionBox}>
+                    <strong>Your submitted answer ({countWords(studentText)} words)</strong>
+                    <p>{studentText || "No answer written (score 0)."}</p>
+                  </div>
+                  <div className={styles.model}>
+                    <strong>Model answer</strong>
+                    <HtmlBlock className={styles.md} html={item.modelAnswerHtml} />
+                    <strong>5-point rubric scoring guide</strong>
+                    <HtmlBlock className={styles.md} html={item.explanationHtml} />
+                  </div>
+                  {phase === "review" && (
+                    <div style={{ marginTop: 12 }}>
+                      <div className={styles.qLabel}>Assign your rubric score (0 to {grade.perTaskMax})</div>
+                      <div className={styles.scores} role="group" aria-label={`Score for practical task ${index + 1}`}>
+                        {Array.from({ length: grade.perTaskMax + 1 }, (_, score) => (
+                          <button
+                            key={score}
+                            type="button"
+                            aria-pressed={writtenScores[item.id] === score}
+                            onClick={() => setWrittenScores((current) => ({ ...current, [item.id]: score }))}
+                          >
+                            {score}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          <details className={styles.mistakes} style={{ marginTop: 18 }}>
+            <summary>Review all {grade.mcq.length} multiple-choice answers &amp; explanations</summary>
+            {grade.mcq.map((item, idx) => {
               const question = questionById.get(item.id);
               return (
                 <div key={item.id} className={styles.feedback}>
+                  <div className={styles.qLabel}>MCQ {idx + 1}</div>
+                  {question?.contextHtml && <HtmlBlock className={styles.md} html={question.contextHtml} />}
                   {question && <HtmlBlock className={styles.md} html={question.promptHtml} />}
-                  <strong className={item.correct ? styles.good : styles.bad}>{item.correct ? "Correct" : "Not quite"}</strong>
+                  <strong className={item.correct ? styles.good : styles.bad}>{item.correct ? "Correct (+1 pt)" : "Incorrect (0 pts)"}</strong>
                   <HtmlBlock className={styles.md} html={item.explanationHtml} />
                 </div>
               );
@@ -296,16 +551,15 @@ export function FinalExam({
         </div>
       )}
 
-      {error && <p className={styles.error}>{error}</p>}
       {phase === "review" && (
-        <div className={styles.row}>
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={record}>
-            {busy ? "Saving" : signedIn ? "Save result" : "See pass or fail"}
+        <div className={styles.row} style={{ marginTop: 18 }}>
+          <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={record}>
+            {busy ? "Recording result…" : signedIn ? "Calculate & Save Final Score" : "Calculate Final Score"}
           </button>
         </div>
       )}
       {phase === "result" && (
-        <div className={styles.row}>
+        <div className={styles.row} style={{ marginTop: 18 }}>
           <button type="button" className="btn btn-outline" onClick={retake}>Retake exam</button>
           <Link href="/academy" className="btn btn-ghost">Back to classes</Link>
         </div>

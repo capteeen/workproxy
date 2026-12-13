@@ -23,15 +23,38 @@ export type Practice = {
   answer: string;
 };
 
+/** Normalized [x, y, w, h] in [0, 1] relative to image width and height. */
+export type NormalizedBox = [number, number, number, number];
+/** Normalized [x, y] in [0, 1] relative to image width and height. */
+export type NormalizedPoint = [number, number];
+
+export type AnnotationSpec = {
+  mode: "bbox" | "point";
+  image: string;
+  imageAlt: string;
+  targetLabel: string;
+  points: number;
+  /** Ground-truth box (for bbox IoU) or acceptable hit region (for point click). */
+  goldBox: NormalizedBox;
+  /** Required IoU in (0, 1] when mode === "bbox". Defaults to 0.58. */
+  minIou?: number;
+};
+
+export type AnnotationAnswer =
+  | { kind: "bbox"; box: NormalizedBox }
+  | { kind: "point"; point: NormalizedPoint };
+
 export type QuizQuestion = {
   id: string;
-  type: "mcq" | "written";
+  type: "mcq" | "annotation" | "written";
+  section?: string;
   prompt: string;
   options: string[];
   correctIndex: number | null;
   explanation: string;
   context?: string;
   modelAnswer?: string;
+  annotation?: AnnotationSpec;
 };
 
 export type CourseModule = {
@@ -75,13 +98,27 @@ export type Course = {
   appendix: CourseSection[];
 };
 
+/** Safe client-facing annotation task config (never exposes goldBox before grading). */
+export type ClientAnnotationSpec = {
+  mode: "bbox" | "point";
+  imageSrc: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+  targetLabel: string;
+  points: number;
+  minIou: number | null;
+};
+
 /** Question shown before the learner answers. Answers stay on the server. */
 export type ClientQuestion = {
   id: string;
-  type: "mcq" | "written";
+  type: "mcq" | "annotation" | "written";
+  section: string | null;
   promptHtml: string;
   optionsHtml: string[];
   contextHtml: string | null;
+  annotation: ClientAnnotationSpec | null;
 };
 
 export type McqGrade = {
@@ -89,6 +126,20 @@ export type McqGrade = {
   selected: number | null;
   correct: boolean;
   correctIndex: number;
+  explanationHtml: string;
+};
+
+export type AnnotationGrade = {
+  id: string;
+  mode: "bbox" | "point";
+  correct: boolean;
+  pointsEarned: number;
+  pointsPossible: number;
+  iou: number | null;
+  minIou: number | null;
+  studentBox: NormalizedBox | null;
+  studentPoint: NormalizedPoint | null;
+  goldBox: NormalizedBox;
   explanationHtml: string;
 };
 
@@ -102,7 +153,12 @@ export type ExamGrade = {
   saved: boolean;
   mcqCorrect: number;
   mcqTotal: number;
+  annotationPoints: number;
+  annotationPossible: number;
+  objectivePoints: number;
+  objectivePossible: number;
   mcq: McqGrade[];
+  annotations: AnnotationGrade[];
   written: WrittenGrade[];
   writtenPoints: number | null;
   totalPoints: number | null;

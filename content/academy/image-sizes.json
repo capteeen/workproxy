@@ -338,5 +338,33 @@
   "ex_m02_cv_claim_audit.jpg": {
     "w": 1600,
     "h": 900
+  },
+  "exam_bbox_qc_candidates.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "exam_canvas_mug.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "exam_canvas_ponr_strip.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "exam_canvas_robot_hazard.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "exam_gripper_telemetry.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "exam_junior_qc_submission.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "exam_soap_hipaa_exhibit.jpg": {
+    "w": 1600,
+    "h": 900
   }
 }
