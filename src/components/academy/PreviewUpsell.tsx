@@ -3,25 +3,25 @@ import { ArrowRight, Award, CheckCircle2, Lock, Sparkles } from "lucide-react";
 import BuyProduct from "@/components/shop/BuyProduct";
 import { PriceOffer } from "@/components/shop/PriceOffer";
 import type { CourseModule } from "@/lib/academy/types";
-import { MASTERCLASS_PRODUCT_ID, TRAINER_HOME, lessonPath, loginPath } from "@/lib/academy/course";
+import { MASTERCLASS_PRODUCT_ID, TRAINER_HOME, course, lessonPath, loginPath } from "@/lib/academy/course";
 import type { PriceOfferView } from "@/lib/shop/compare-at";
 import styles from "./academy.module.css";
 
 const SNEAK_PEEKS = [
   {
-    badge: "Class 02 · Assessments",
-    title: "Pass Timed Platform Screenings",
-    copy: "Avoid the hidden traps, negative-wording checks, and vague justifications that get 80% of applicants rejected.",
-    img: "/academy/images/mock_m02_screening.jpg",
+    badge: "Class 02 · CV & Application Gate",
+    title: "Tailor Your CV for Any AI Job",
+    copy: "Reframe your real job history into an ATS-clean AI Evaluator CV without invented claims or keyword-stuffing traps.",
+    img: "/academy/images/mock_m02_cv_tailoring.jpg",
   },
   {
-    badge: "Classes 10–15 · Specialist Pay",
+    badge: "Classes 11–16 · Specialist Pay",
     title: "Coding, SQL, Medical & STEM Tracks",
     copy: "Move out of crowded generalist queues into higher-paying Python debugging, SQL joins, HIPAA SOAP, and LaTeX math.",
     img: "/academy/images/mock_m12_interview.jpg",
   },
   {
-    badge: "Classes 16–18 · Multimodal AI",
+    badge: "Classes 17–19 · Multimodal AI",
     title: "Robotics & Smart-Glasses Video",
     copy: "Annotate real robot episodes, gripper force telemetry, failure root causes, and first-person point-of-no-return clips.",
     img: "/academy/images/mock_m18_ego.jpg",
@@ -38,18 +38,19 @@ export function PreviewUpsell({
   signedIn: boolean;
 }) {
   const destination = nextLesson ? lessonPath(nextLesson.slug) : TRAINER_HOME;
+  const remaining = course.modules.length - 1;
 
   return (
     <section className={styles.upsellBox} aria-label="Unlock the full AI Training Master Class">
       <div className={styles.upsellTop}>
         <span className={styles.upsellPill}>
-          <Sparkles size={14} /> Free Preview Complete · 19 Classes + Final Exam Remaining
+          <Sparkles size={14} /> Free Preview Complete · {remaining} Classes + Final Exam Remaining
         </span>
         <h2 className={styles.upsellTitle}>
-          Ready to pass real AI platform screenings and unlock higher-paying tracks?
+          Ready to tailor your CV, pass platform screenings, and unlock higher-paying tracks?
         </h2>
         <p className={styles.upsellLede}>
-          You just finished Class 01. Unlock the remaining 19 hands-on classes, worked A-vs-B evaluations, interactive
+          You just finished Class 01. Unlock the remaining {remaining} hands-on classes, worked A-vs-B evaluations, interactive
           graded quizzes, and the 60-minute Final Exam with a single one-time payment.
         </p>
       </div>
@@ -71,11 +72,11 @@ export function PreviewUpsell({
         <ul className={styles.benefitList}>
           <li>
             <CheckCircle2 size={17} />
-            <span><b>Up next — Class 02 ({nextLesson?.title ?? "Passing the Screening Process"}):</b> write graded screening justifications that pass human review.</span>
+            <span><b>Up next — Class 02 ({nextLesson?.title ?? "How to Tailor Your CV"}):</b> build an ATS-proof AI Evaluator CV using Work Proxy&apos;s V7 rubric-bridge method.</span>
           </li>
           <li>
             <CheckCircle2 size={17} />
-            <span><b>All 5 progressive tracks (Classes 01–20):</b> RLHF, Ground-Truth Fact-Checking, Safety Triage, JSON, Python/SQL, Medical, STEM, and Robotics.</span>
+            <span><b>All 5 progressive tracks (Classes 01–{course.modules.length}):</b> CV Tailoring, Screening, RLHF, Fact-Checking, Safety, JSON, Python/SQL, Medical, STEM, and Robotics.</span>
           </li>
           <li>
             <CheckCircle2 size={17} />
@@ -93,7 +94,7 @@ export function PreviewUpsell({
           </div>
           <PriceOffer offer={offer} />
           <p className={styles.checkoutHint}>
-            Unlocks {nextLesson ? `Class 02 (${nextLesson.title})` : "all 20 classes"} and every quiz immediately after checkout.
+            Unlocks {nextLesson ? `Class 02 (${nextLesson.title})` : `all ${course.modules.length} classes`} and every quiz immediately after checkout.
           </p>
           <BuyProduct productId={MASTERCLASS_PRODUCT_ID} returnPath={destination} />
           {!signedIn && (

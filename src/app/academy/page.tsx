@@ -48,28 +48,28 @@ export const metadata: Metadata = {
 
 const TRACK_SHOWCASE = [
   {
-    tag: "Class 02 · Screening Assessments",
-    title: "Stop Getting Auto-Rejected on Timed Platform Tests",
-    desc: "Spot subtle negative-wording traps and write concise, evidence-backed justifications human reviewers pass.",
-    img: "/academy/images/mock_m02_screening.jpg",
+    tag: "Class 02 · CV & Application Gate",
+    title: "Tailor Your CV the Right Way for Any AI Job",
+    desc: "Format an ATS-safe single-column evaluator CV, reframe real past work around rubrics, and audit risky claims.",
+    img: "/academy/images/mock_m02_cv_tailoring.jpg",
+    href: "/academy/how-to-tailor-your-cv-for-ai-training-jobs",
+  },
+  {
+    tag: "Classes 03–10 · Screening & Core RLHF",
+    title: "Pass Screening & Judge Pairwise Responses",
+    desc: "Beat timed platform assessments, verify claims against primary sources, handle safety triage, and audit JSON.",
+    img: "/academy/images/mock_m05_factcheck.jpg",
     href: "/academy/passing-the-screening-process",
   },
   {
-    tag: "Classes 03–09 · Core RLHF & Fact-Checking",
-    title: "Judge Pairwise Responses Like a Senior Reviewer",
-    desc: "Verify claims against primary sources, score multi-constraint prompts, handle safety over-refusals, and audit JSON.",
-    img: "/academy/images/mock_m05_factcheck.jpg",
-    href: "/academy/ground-truth-research-method",
-  },
-  {
-    tag: "Classes 10–15 · High-Pay Specialist Tracks",
+    tag: "Classes 11–16 · High-Pay Specialist Tracks",
     title: "Qualify for Coding, SQL, Medical & STEM Projects",
     desc: "Step out of crowded generalist queues into higher-rate Python evaluation, SQL joins, HIPAA SOAP notes, and LaTeX math.",
     img: "/academy/images/mock_m12_interview.jpg",
     href: "/academy/live-code-review-and-debugging-interviews",
   },
   {
-    tag: "Classes 16–18 · Embodied AI & Video",
+    tag: "Classes 17–19 · Embodied AI & Video",
     title: "Annotate Robotics & Smart-Glasses Video Datasets",
     desc: "Segment robot episodes using gripper force telemetry, diagnose failure root causes, and mark points of no return.",
     img: "/academy/images/mock_m18_ego.jpg",
@@ -98,7 +98,7 @@ export default async function AcademyPage() {
                 <>
                   <PriceOffer offer={offer} size="sm" />
                   <span className="badge badge-green">Class 01 Free Preview</span>
-                  <span className="badge badge-blue">20 Classes + Final Exam</span>
+                  <span className="badge badge-blue">{course.modules.length} Classes + Final Exam</span>
                 </>
               }
             />
@@ -114,7 +114,7 @@ export default async function AcademyPage() {
                     Start Free Class 01
                   </Button>
                   <Button href="#buy" variant="dark">
-                    Unlock All 20 Classes
+                    Unlock All {course.modules.length} Classes
                   </Button>
                   <Button href="#classes" variant="ghost">
                     See full curriculum
@@ -125,8 +125,8 @@ export default async function AcademyPage() {
 
             <div className={styles.proofStrip}>
               <div>
-                <strong>20 Practical Classes</strong>
-                <span>5 career tracks from beginner to specialist</span>
+                <strong>{course.modules.length} Practical Classes</strong>
+                <span>5 career tracks from CV &amp; screening to specialist</span>
               </div>
               <div>
                 <strong>Real Tool Simulations</strong>
@@ -161,7 +161,7 @@ export default async function AcademyPage() {
             {!userId && (
               <p className={styles.heroFootnote}>
                 No account required to read Class 01 and try its quiz.{" "}
-                <Link href="/auth/login?next=/academy">Sign in</Link> anytime to save quiz scores or unlock all 20 classes.
+                <Link href="/auth/login?next=/academy">Sign in</Link> anytime to save quiz scores or unlock all {course.modules.length} classes.
               </p>
             )}
           </div>
@@ -239,7 +239,7 @@ export default async function AcademyPage() {
                   <Sparkles size={14} /> {owned ? "Enrolled · Full Access Active" : "Limited-Time Launch Discount · 40% Off"}
                 </span>
                 <h2 className={styles.h2}>
-                  {owned ? "You own the complete AI Training Master Class" : "Unlock all 20 classes, quizzes & the Final Exam"}
+                  {owned ? "You own the complete AI Training Master Class" : `Unlock all ${course.modules.length} classes, quizzes & the Final Exam`}
                 </h2>
                 <p className={styles.sub}>
                   {owned
@@ -259,8 +259,8 @@ export default async function AcademyPage() {
                     <div className={`${styles.compareBox} ${styles.compareBoxFeatured}`}>
                       <strong>Full Master Class</strong>
                       <ul>
-                        <li><CheckCircle2 size={15} /> All 20 classes across 5 career tracks</li>
-                        <li><CheckCircle2 size={15} /> Screening, RLHF, Fact-Checking &amp; Safety</li>
+                        <li><CheckCircle2 size={15} /> All {course.modules.length} classes across 5 career tracks</li>
+                        <li><CheckCircle2 size={15} /> CV Tailoring, Screening, RLHF &amp; Fact-Checking</li>
                         <li><CheckCircle2 size={15} /> Python, SQL, Medical HIPAA &amp; STEM LaTeX</li>
                         <li><CheckCircle2 size={15} /> Embodied AI, Robotics &amp; Egocentric Video</li>
                         <li><CheckCircle2 size={15} /> 60-minute Final Exam + saved score history</li>
@@ -287,7 +287,7 @@ export default async function AcademyPage() {
         </section>
 
         <section id="classes" className={styles.section}>
-          <h2 className={styles.h2}>Full 20-class curriculum</h2>
+          <h2 className={styles.h2}>Full {course.modules.length}-class curriculum</h2>
           <p className={styles.sub}>
             Grouped into five practical parts. Class 01 is open to everyone; click any locked class to preview its syllabus and tool walkthrough.
           </p>

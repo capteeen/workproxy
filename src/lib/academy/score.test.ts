@@ -69,8 +69,8 @@ describe("academy scoring", () => {
 });
 
 describe("academy course content", () => {
-  it("ships 20 classes in five parts and a 60-minute exam", () => {
-    assert.equal(course.modules.length, 20);
+  it("ships 21 classes in five parts and a 60-minute exam", () => {
+    assert.equal(course.modules.length, 21);
     assert.equal(modulesByPart().length, 5);
     assert.equal(course.finalExam.timeLimitMinutes, 60);
     assert.equal(course.finalExam.passMark.passPoints, 30);
@@ -78,8 +78,11 @@ describe("academy course content", () => {
     assert.equal(course.finalExam.questions.filter((question) => question.type === "mcq").length, 30);
     assert.equal(course.finalExam.questions.filter((question) => question.type === "written").length, 2);
     assert.equal(getModule("exam"), undefined);
+    const cvLesson = getModule("how-to-tailor-your-cv-for-ai-training-jobs");
+    assert.ok(cvLesson);
+    assert.equal(cvLesson.number, 2);
     const slugs = new Set(course.modules.map((module) => module.slug));
-    assert.equal(slugs.size, 20);
+    assert.equal(slugs.size, 21);
     assert.equal(COURSE_NAME, "AI Training Master Class");
     assert.equal(MASTERCLASS_PRODUCT_ID, "ai-training-masterclass");
     const preview = course.modules.filter((item) => isPreviewLesson(item.slug));

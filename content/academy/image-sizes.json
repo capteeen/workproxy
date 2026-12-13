@@ -330,5 +330,13 @@
   "photo_m20_2.jpg": {
     "w": 900,
     "h": 1200
+  },
+  "mock_m02_cv_tailoring.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "ex_m02_cv_claim_audit.jpg": {
+    "w": 1600,
+    "h": 900
   }
 }

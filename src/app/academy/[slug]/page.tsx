@@ -79,7 +79,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                 <span>Enjoy the complete first class, worked A-vs-B evaluation, and interactive quiz free — no card required.</span>
               </div>
               <a href="#unlock-masterclass" className={styles.previewBannerCta}>
-                Unlock all 20 classes <ArrowRight size={13} />
+                Unlock all {course.modules.length} classes <ArrowRight size={13} />
               </a>
             </div>
           )}

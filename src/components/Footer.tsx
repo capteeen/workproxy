@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Link as LinkIcon } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -12,23 +11,19 @@ export default function Footer() {
               <span className="logo-txt" style={{ color: "var(--text-primary)" }}>Work Proxy</span>
             </div>
             <p className="footer-tagline">
-              Bridging geo-restricted platform access between global account holders and skilled Nigerian remote workers.
+              Account partnerships, clean proxy and RDP infrastructure, CV tooling, and practical AI training for global remote work.
             </p>
-            <div className="footer-meta">
-              <span className="badge badge-teal">MVP v1.0</span>
-              <span className="text-muted text-xs">April 2026</span>
-            </div>
           </div>
 
           <div className="footer-col">
             <h4>Platform</h4>
             <Link href="/proxies">Proxy shop</Link>
             <Link href="/numbers">Virtual numbers</Link>
-            <Link href="/dashboard/wallet">Fund wallet</Link>
+            <Link href="/cv">CV Maker</Link>
+            <Link href="/rdp">RDP Servers</Link>
             <Link href="/services">Onboarding Services</Link>
             <Link href="/workers/apply">Become a Worker</Link>
             <Link href="/auth/register?role=owner">List an Account</Link>
-            <Link href="/proxies">Dashboard</Link>
           </div>
 
           <div className="footer-col">
@@ -55,8 +50,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p className="text-muted text-sm">© 2026 Work Proxy. All rights reserved. Internal MVP documentation — confidential.</p>
-          <p className="text-muted text-xs" style={{ marginTop: 4 }}>Disclaimer: Work Proxy is not responsible for third-party platform ToS decisions. Users accept risk through signed agreements.</p>
+          <p className="text-muted text-sm">© 2026 Work Proxy. All rights reserved.</p>
+          <p className="text-muted text-xs" style={{ marginTop: 4 }}>Disclaimer: Work Proxy is independent of the third-party platforms listed on this site. Users accept platform terms through signed agreements.</p>
         </div>
       </div>
 

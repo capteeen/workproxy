@@ -92,10 +92,10 @@ export async function Paywall({
                   <span className={styles.upsellPill}>One-Time Unlock · Lifetime Access</span>
                   <h2 className={styles.h2}>{COURSE_NAME}</h2>
                   <p className={styles.sub}>
-                    Unlock {lesson ? `Class ${String(lesson.number).padStart(2, "0")} and all 20 practical classes` : "all 20 classes and the 60-minute Final Exam"} across generalist RLHF, fact-checking, coding, SQL, medical scribing, STEM math, and robotics annotation.
+                    Unlock {lesson ? `Class ${String(lesson.number).padStart(2, "0")} and all ${course.modules.length} practical classes` : `all ${course.modules.length} classes and the 60-minute Final Exam`} across CV tailoring, screening, RLHF, fact-checking, coding, SQL, medical scribing, STEM math, and robotics annotation.
                   </p>
                   <ul className={styles.compactChecklist}>
-                    <li><CheckCircle2 size={16} /> All 20 self-paced classes &amp; worked A-vs-B rubric breakdowns</li>
+                    <li><CheckCircle2 size={16} /> All {course.modules.length} self-paced classes &amp; worked A-vs-B rubric breakdowns</li>
                     <li><CheckCircle2 size={16} /> Interactive quizzes with instant scoring &amp; model written answers</li>
                     <li><CheckCircle2 size={16} /> Timed 60-minute Final Exam (30 MCQs + 2 practical evaluations)</li>
                   </ul>
@@ -106,7 +106,7 @@ export async function Paywall({
                   <p className={styles.checkoutHint}>
                     {lesson
                       ? `Opens "${lesson.title}" immediately after payment.`
-                      : "Opens the Final Exam and all 20 classes immediately after payment."}
+                      : `Opens the Final Exam and all ${course.modules.length} classes immediately after payment.`}
                   </p>
                   <BuyProduct productId={MASTERCLASS_PRODUCT_ID} returnPath={returnPath} />
                   {!signedIn && (
