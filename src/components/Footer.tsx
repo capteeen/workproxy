@@ -32,6 +32,8 @@ export default function Footer() {
             <Link href="/#earnings">Earnings Model</Link>
             <Link href="/#faq">FAQ</Link>
             <Link href="/academy">Academy</Link>
+            <Link href="/academy/dispatch">The Dispatch Bible (New)</Link>
+            <Link href="/academy/dispatch/exam">Dispatch Certification Exam</Link>
             <Link href="/academy/credits">Course credits</Link>
             <Link href="/how-to-register">How to Register</Link>
             <Link href="/agent-referral">Agent Referral Programme</Link>

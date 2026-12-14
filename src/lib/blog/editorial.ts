@@ -32,6 +32,8 @@ That is where an independent dispatcher steps in. Working from a laptop in Lagos
 
 You do not need a giant fleet to earn serious foreign currency. Because a single active US semi-truck commonly grosses **$5,500 to $7,500+ per week** (and starter box trucks/hotshots gross $3,500 to $4,500/week), an industry-standard **8% dispatch fee** scales quickly:
 
+![Earning in USD from Nigeria: Independent Freight Dispatch Income Roadmap](/academy/images/dispatch_nigerian_income.jpg)
+
 | Trucks on Your Desk | Typical Weekly USD Income (8%) | Monthly USD Income | Approx. Monthly Naira (@ ₦1,500/$) |
 | --- | --- | --- | --- |
 | **1 Starter Box Truck** | **$320 / week** | **$1,280 / month** | **~₦1.92M / month** |
@@ -58,8 +60,6 @@ And for Nigerians specifically, there are practical operational details YouTube 
 ## Learn the Complete System Inside The Dispatch Bible (2026 Edition)
 
 If you want to stop guessing and follow a real, beginner-to-pro operational manual built specifically for independent dispatchers (including a dedicated Nigeria-to-USA operations track), we just launched **[The Dispatch Bible](/academy/dispatch)** on Work Proxy Academy.
-
-![The Dispatch Bible 2026 Edition](/academy/images/dispatch_cover.jpg)
 
 Inside **The Dispatch Bible**, you get:
 
@@ -93,7 +93,7 @@ export const EDITORIAL_BLOG_POSTS: EditorialBlogPost[] = [
     slug: "how-nigerians-earn-usd-weekly-us-freight-dispatching",
     title: "How Nigerians Are Earning $2,000 to $10,000+/Month Remotely in US Freight Dispatching",
     tag: "Career Guide",
-    imageUrl: "/academy/images/dispatch_nigerian_income.jpg",
+    imageUrl: "/academy/images/dispatch_cover.jpg",
     content: DISPATCH_TEASER_CONTENT,
     published: true,
     createdAt: new Date("2026-12-14T12:00:00.000Z"),

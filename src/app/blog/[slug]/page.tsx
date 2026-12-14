@@ -202,7 +202,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
                 <h2 className="bp-promo-title">Ready to get the complete Freight Dispatching playbook?</h2>
                 <p className="bp-promo-sub">
-                  Stop piecing together half-baked YouTube clips. <strong>The Dispatch Bible (2026 Edition)</strong> gives you all 12 field chapters, 60 quiz questions, broker phone scripts, Nigeria-to-USA VoIP &amp; USD banking setup, and a 60-minute Certification Exam.
+                  Stop piecing together half-baked YouTube clips. <strong>The Dispatch Bible (2026 Edition)</strong>{" "}
+                  gives you all 12 field chapters, 60 quiz questions, broker phone scripts, Nigeria-to-USA VoIP &amp; USD banking setup, and a 60-minute Certification Exam.
                 </p>
                 <ul className="bp-promo-list">
                   <li><CheckCircle2 size={16} /> Chapter 01 (Nigerian USD &amp; Naira income breakdown) is 100% free to preview</li>

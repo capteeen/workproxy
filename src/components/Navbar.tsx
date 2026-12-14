@@ -21,12 +21,15 @@ export default function Navbar() {
           </Link>
 
           <div className="navbar-links">
-            <Link href="/rdp" className="nav-link">RDP Servers</Link>
-            <Link href="/services" className="nav-link">Onboarding Services</Link>
-            <Link href="/agents" className="nav-link">Become an Agent</Link>
+            <Link href="/rdp" className="nav-link">RDP</Link>
+            <Link href="/services" className="nav-link">Services</Link>
+            <Link href="/agents" className="nav-link">Agents</Link>
             <Link href="/platforms" className="nav-link">Platforms</Link>
             <Link href="/jobs" className="nav-link">Jobs</Link>
             <Link href="/academy" className="nav-link">Academy</Link>
+            <Link href="/academy/dispatch" className="nav-link nav-link-dispatch">
+              <span className="nav-new-dot" aria-hidden /> Dispatch Bible
+            </Link>
             <Link href="/blog" className="nav-link">Blog</Link>
           </div>
 
@@ -63,6 +66,9 @@ export default function Navbar() {
             <Link href="/platforms" className="mobile-link" onClick={() => setMobileOpen(false)}>Platforms</Link>
             <Link href="/jobs" className="mobile-link" onClick={() => setMobileOpen(false)}>Jobs</Link>
             <Link href="/academy" className="mobile-link" onClick={() => setMobileOpen(false)}>Academy</Link>
+            <Link href="/academy/dispatch" className="mobile-link mobile-link-dispatch" onClick={() => setMobileOpen(false)}>
+              The Dispatch Bible (New · ₦20k)
+            </Link>
             <Link href="/blog" className="mobile-link" onClick={() => setMobileOpen(false)}>Blog</Link>
 
             {status === 'authenticated' ? (
@@ -94,7 +100,7 @@ export default function Navbar() {
           display: flex;
           align-items: center;
           height: 68px;
-          gap: 24px;
+          gap: 14px;
         }
         .navbar-logo {
           display: flex;
@@ -116,17 +122,18 @@ export default function Navbar() {
           display: flex;
           align-items: center;
           gap: 2px;
-          margin-left: 12px;
+          margin-left: 6px;
           flex: 1;
+          min-width: 0;
           background: rgba(0,0,0,0.02);
           border: 1px solid var(--border);
           border-radius: var(--radius-full);
           padding: 4px;
         }
         .nav-link {
-          padding: 7px 12px;
+          padding: 6px 10px;
           border-radius: var(--radius-full);
-          font-size: 13px;
+          font-size: 12.5px;
           font-weight: 500;
           color: var(--text-muted);
           transition: all var(--transition);
@@ -136,6 +143,29 @@ export default function Navbar() {
           color: var(--text-primary);
           background: #ffffff;
           box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .nav-link-dispatch {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          color: #065f46;
+          font-weight: 700;
+          background: rgba(16, 185, 129, 0.12);
+        }
+        .nav-link-dispatch:hover {
+          color: #064e3b;
+          background: rgba(16, 185, 129, 0.2);
+        }
+        .nav-new-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #10b981;
+          flex-shrink: 0;
+        }
+        .mobile-link-dispatch {
+          color: #059669 !important;
+          font-weight: 700 !important;
         }
         .avatar-link {
           display: flex;
