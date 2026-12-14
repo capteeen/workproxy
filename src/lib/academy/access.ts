@@ -3,6 +3,7 @@ import { HttpError } from "@/lib/http";
 import { prisma } from "@/lib/prisma";
 import { hasAccess } from "@/lib/shop/access";
 import { allClassesCompleted, course, isPreviewLesson, MASTERCLASS_PRODUCT_ID } from "./course";
+import { ensureAcademyTables, isMissingAcademyTableError } from "./progress";
 
 export type Gate = "open" | "login" | "pay";
 export type ExamGate = Gate | "incomplete";
@@ -39,8 +40,22 @@ export async function openExam(userId: string | null, completedSlugs?: Iterable<
       });
       slugs = rows.map((row) => row.moduleSlug);
     } catch (error) {
-      console.error("Academy exam completion check failed", error);
-      return "incomplete";
+      if (isMissingAcademyTableError(error)) {
+        try {
+          await ensureAcademyTables();
+          const rows = await prisma.academyLessonProgress.findMany({
+            where: { userId },
+            select: { moduleSlug: true },
+          });
+          slugs = rows.map((row) => row.moduleSlug);
+        } catch (retryError) {
+          console.error("Academy exam completion check failed after table bootstrap", retryError);
+          return "incomplete";
+        }
+      } else {
+        console.error("Academy exam completion check failed", error);
+        return "incomplete";
+      }
     }
   }
   return allClassesCompleted(slugs) ? "open" : "incomplete";
