@@ -10,19 +10,39 @@ export type ExamGate = Gate | "incomplete";
 export async function openLesson(userId: string | null, slug: string): Promise<Gate> {
   if (isPreviewLesson(slug)) return "open";
   if (!userId) return "login";
-  return (await hasAccess(userId, MASTERCLASS_PRODUCT_ID)) ? "open" : "pay";
+  try {
+    return (await hasAccess(userId, MASTERCLASS_PRODUCT_ID)) ? "open" : "pay";
+  } catch (error) {
+    console.error("Academy lesson access check failed", error);
+    return "pay";
+  }
 }
 
 export async function openExam(userId: string | null, completedSlugs?: Iterable<string>): Promise<ExamGate> {
   if (!userId) return "login";
-  const paid = await hasAccess(userId, MASTERCLASS_PRODUCT_ID);
+  let paid = false;
+  try {
+    paid = await hasAccess(userId, MASTERCLASS_PRODUCT_ID);
+  } catch (error) {
+    console.error("Academy exam access check failed", error);
+    return "pay";
+  }
   if (!paid) return "pay";
-  const slugs = completedSlugs ?? (
-    await prisma.academyLessonProgress.findMany({
-      where: { userId },
-      select: { moduleSlug: true },
-    })
-  ).map((row) => row.moduleSlug);
+  let slugs: Iterable<string>;
+  if (completedSlugs !== undefined) {
+    slugs = completedSlugs;
+  } else {
+    try {
+      const rows = await prisma.academyLessonProgress.findMany({
+        where: { userId },
+        select: { moduleSlug: true },
+      });
+      slugs = rows.map((row) => row.moduleSlug);
+    } catch (error) {
+      console.error("Academy exam completion check failed", error);
+      return "incomplete";
+    }
+  }
   return allClassesCompleted(slugs) ? "open" : "incomplete";
 }
 

@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     await assertLessonApi(user?.id ?? null, lesson.slug);
 
     const answers = parseAnswerMap({ [question.id]: body.answer });
-    if (!answers) throw new HttpError(400, "Enter an answer before checking.");
+    if (!answers || !(question.id in answers)) throw new HttpError(400, "Enter an answer before checking.");
 
     const graded = gradeQuiz([question], answers);
     const result = graded.results[0];

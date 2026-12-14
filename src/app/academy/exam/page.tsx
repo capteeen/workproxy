@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 export default async function ExamPage() {
   const { userId, progress } = await loadViewer();
   const completedSlugs = progress?.completed ?? [];
-  const gate = await openExam(userId, progress ? completedSlugs : undefined);
+  const gate = await openExam(userId, completedSlugs);
 
   if (gate === "login" || gate === "pay") {
     return (
@@ -65,6 +65,11 @@ export default async function ExamPage() {
                 <h1 className={styles.h1} style={{ marginTop: 10 }}>
                   Finish the remaining {remaining.length} {remaining.length === 1 ? "class" : "classes"} to unlock your exam
                 </h1>
+                {!progress && (
+                  <p className={styles.examAlert} role="alert" style={{ marginTop: 0 }}>
+                    We couldn&apos;t load your saved class completion right now. Reload the page to retry, or open any class below to continue.
+                  </p>
+                )}
                 <p className={styles.sub}>
                   The certification exam covers every track in the curriculum, including CV tailoring, RLHF, ground-truth verification, safety triage, Python/SQL, medical HIPAA, STEM math, and interactive robotics image annotation. Complete each class quiz to mark it done.
                 </p>

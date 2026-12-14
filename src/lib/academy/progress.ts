@@ -9,18 +9,31 @@ export async function readAcademyProgress(userId: string): Promise<AcademyProgre
     prisma.academyLessonProgress.findMany({
       where: { userId },
       select: { moduleSlug: true },
+    }).catch((error) => {
+      console.error("AcademyLessonProgress query failed", error);
+      return null;
     }),
     prisma.academyQuizAttempt.findMany({
       where: { userId },
       orderBy: { createdAt: "desc" },
       select: { moduleSlug: true, correct: true, total: true },
+    }).catch((error) => {
+      console.error("AcademyQuizAttempt query failed", error);
+      return [];
     }),
     prisma.academyExamAttempt.findMany({
       where: { userId, passed: { not: null } },
       orderBy: { submittedAt: "desc" },
       select: { passed: true, totalPoints: true, mcqCorrect: true, mcqTotal: true },
+    }).catch((error) => {
+      console.error("AcademyExamAttempt query failed", error);
+      return [];
     }),
   ]);
+
+  if (lessons === null) {
+    throw new Error("AcademyLessonProgress could not be read");
+  }
 
   const quizBySlug: AcademyProgress["quizzes"] = {};
   for (const quiz of quizzes) {

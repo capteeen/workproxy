@@ -83,8 +83,14 @@ export function FinalExam({
   const submittingRef = useRef(false);
   const recordingRef = useRef(false);
   const warnedRef = useRef(false);
-  answersRef.current = answers;
-  phaseRef.current = phase;
+
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   const counts = useMemo(() => {
     const mcq = questions.filter((q) => q.type === "mcq").length;
@@ -207,7 +213,9 @@ export function FinalExam({
     }
   }
 
-  submitRef.current = (forced: boolean) => { void submit(forced); };
+  useEffect(() => {
+    submitRef.current = (forced: boolean) => { void submit(forced); };
+  });
 
   async function record() {
     if (!grade || recordingRef.current) return;
