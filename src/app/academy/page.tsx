@@ -195,7 +195,7 @@ export default async function AcademyPage() {
                 {DISPATCH_COURSE_NAME}: Independent Freight Dispatching
               </h2>
               <p className={styles.sub}>
-                {dispatchCourse.modules.length} chapters covering 49 CFR § 371.2 legal boundaries, 10 commercial trailer specs, All-In RPM freight math, FMCSA HOS clocks, broker negotiation scripts, 8 emergency playbooks, and operating a US dispatch agency from Nigeria — plus a {dispatchCourse.finalExam.timeLimitMinutes}-minute Certification Exam.
+                {dispatchCourse.modules.length} chapters — starting with a free breakdown of how Nigerians earn $2,000–$10,000+/month dispatching US trucks remotely, followed by trailer specs, All-In RPM math, FMCSA compliance, broker scripts, crisis playbooks, Nigeria-to-USA VoIP/USD banking, and a {dispatchCourse.finalExam.timeLimitMinutes}-minute Certification Exam.
               </p>
               <div className={styles.spotlightActions}>
                 <Link href={DISPATCH_HOME} className="wp-btn wp-btn-primary">

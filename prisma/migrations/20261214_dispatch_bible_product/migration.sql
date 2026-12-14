@@ -6,7 +6,7 @@ VALUES (
   'dispatch-bible',
   'course',
   'The Dispatch Bible',
-  '11-chapter independent freight dispatching manual, chapter quizzes, and 60-minute certification exam. Chapter 1 is free to preview.',
+  '12-chapter independent freight dispatching manual, chapter quizzes, and 60-minute certification exam. Chapter 1 is free to preview.',
   '20000.00',
   'NGN',
   true,

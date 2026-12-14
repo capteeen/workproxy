@@ -241,10 +241,10 @@ describe("academy course content", () => {
 });
 
 describe("The Dispatch Bible course, exam, and pricing", () => {
-  it("ships 11 chapters in 4 parts, a 60-minute 50-point certification exam, and 33% off pricing (₦30k -> ₦20k)", () => {
+  it("ships 12 chapters in 4 parts, a 60-minute 50-point certification exam, and 33% off pricing (₦30k -> ₦20k)", () => {
     assert.equal(DISPATCH_COURSE_NAME, "The Dispatch Bible");
     assert.equal(DISPATCH_PRODUCT_ID, "dispatch-bible");
-    assert.equal(dispatchCourse.modules.length, 11);
+    assert.equal(dispatchCourse.modules.length, 12);
     assert.equal(dispatchModulesByPart().length, 4);
     assert.equal(dispatchCourse.finalExam.timeLimitMinutes, 60);
     assert.equal(dispatchCourse.finalExam.passMark.totalPoints, 50);
@@ -256,12 +256,13 @@ describe("The Dispatch Bible course, exam, and pricing", () => {
     const preview = dispatchCourse.modules.filter((m) => isDispatchPreviewLesson(m.slug));
     assert.equal(preview.length, 1);
     assert.equal(preview[0]?.number, 1);
+    assert.equal(preview[0]?.slug, "earning-usd-from-nigeria-benefits-and-income-potential");
     assert.equal(getDispatchModule("exam"), undefined);
 
     const slugs = dispatchCourse.modules.map((m) => m.slug);
-    assert.equal(new Set(slugs).size, 11);
-    assert.equal(allDispatchClassesCompleted(slugs.slice(0, 10)), false);
-    assert.equal(incompleteDispatchClasses(slugs.slice(0, 10)).length, 1);
+    assert.equal(new Set(slugs).size, 12);
+    assert.equal(allDispatchClassesCompleted(slugs.slice(0, 11)), false);
+    assert.equal(incompleteDispatchClasses(slugs.slice(0, 11)).length, 1);
     assert.equal(allDispatchClassesCompleted(slugs), true);
 
     const offer = priceOfferView("20000.00", "NGN", DISPATCH_PRODUCT_ID);
@@ -315,8 +316,11 @@ describe("The Dispatch Bible course, exam, and pricing", () => {
       }
     }
     const ch1Html = renderMarkdown(dispatchCourse.modules[0].lesson);
-    assert.equal(ch1Html.includes("&amp;#x26;"), false, "Figure captions must not double-escape &#x26;");
-    assert.match(ch1Html, /Freight Ecosystem &amp; Legal Agency Boundaries/);
+    assert.equal(ch1Html.includes("&amp;#x26;"), false, "Chapter 01 caption must not double-escape &#x26;");
+    assert.match(ch1Html, /Weekly &amp; Monthly Income Roadmap/);
+    const ch2Html = renderMarkdown(dispatchCourse.modules[1].lesson);
+    assert.equal(ch2Html.includes("&amp;#x26;"), false, "Chapter 02 caption must not double-escape &#x26;");
+    assert.match(ch2Html, /Freight Ecosystem &amp; Legal Agency Boundaries/);
   });
 });
 

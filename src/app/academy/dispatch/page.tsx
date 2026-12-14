@@ -38,7 +38,7 @@ import { loadDispatchViewer } from "@/lib/dispatch/progress";
 export const dynamic = "force-dynamic";
 
 const description =
-  "The Complete Beginner-to-Pro Field Manual for Independent Freight Dispatching (2026 Edition): 11 chapters covering 49 CFR § 371.2 law, RPM freight math, FMCSA HOS, negotiation scripts, Nigeria-to-USA operations, chapter quizzes, and a 60-minute certification exam.";
+  "The Complete Beginner-to-Pro Field Manual for Independent Freight Dispatching (2026 Edition): 12 chapters starting with USD/Naira income potential for Nigerians, followed by 49 CFR § 371.2 law, RPM freight math, FMCSA HOS, negotiation scripts, Nigeria-to-USA operations, chapter quizzes, and a 60-minute certification exam.";
 
 export const metadata: Metadata = {
   title: DISPATCH_COURSE_NAME,
@@ -49,28 +49,28 @@ export const metadata: Metadata = {
 
 const TRACK_SHOWCASE = [
   {
-    tag: "Chapters 01–03 · Law, Specs & Load Boards",
-    title: "49 CFR § 371.2 Law, 10 Trailer Specs & DAT Credit Vetting",
-    desc: "Stay 100% compliant as a bona fide carrier agent, pass 30-second broker equipment calls, and verify broker credit & SAFER snapshots.",
+    tag: "Chapters 01–04 · USD Income, Law & Specs",
+    title: "Nigerian USD Income Potential, 49 CFR § 371.2 & 10 Trailer Specs",
+    desc: "See the exact $2k–$20k+/mo fleet math, stay 100% compliant as a carrier agent, pass 30-second broker equipment calls, and vet DAT credit.",
     img: "/academy/images/dispatch_equipment.jpg",
     href: "/academy/dispatch/commercial-equipment-and-trailer-specifications",
   },
   {
-    tag: "Chapters 04–06 · Freight Math, RateCons & HOS",
+    tag: "Chapters 05–07 · Freight Math, RateCons & HOS",
     title: "All-In RPM Math, 8-Point RateCon Audits & FMCSA Clocks",
     desc: "Calculate deadhead margin drag in 60 seconds, strike predatory fine-print clauses, and plan legal 50–55 mph solo transit schedules.",
     img: "/academy/images/dispatch_rpm_math.jpg",
     href: "/academy/dispatch/freight-math-rpm-and-market-lane-strategy",
   },
   {
-    tag: "Chapters 07–08 · Scripts & Crisis Playbooks",
+    tag: "Chapters 08–09 · Scripts & Crisis Playbooks",
     title: "Word-for-Word Broker Calls & 8 Emergency Playbooks",
     desc: "Anchor high with DAT RateView, overcome new-authority objections, recover TONU/detention fees, and resolve breakdowns or OS&D claims.",
     img: "/academy/images/dispatch_crisis.jpg",
     href: "/academy/dispatch/emergency-response-protocols-and-crisis-playbooks",
   },
   {
-    tag: "Chapters 09–11 · Scaling & Nigeria-to-USA Ops",
+    tag: "Chapters 10–12 · Scaling & Nigeria-to-USA Ops",
     title: "Launch a US Dispatch Agency Remotely from Nigeria",
     desc: "Deploy +1 US VoIP numbers with call recording, collect weekly 5%–10% USD fees via Grey/Raenest/Payoneer ACH, and sync WAT to US hours.",
     img: "/academy/images/dispatch_nigeria_us.jpg",
@@ -136,7 +136,7 @@ export default async function DispatchBiblePage() {
             <div className={styles.proofStrip}>
               <div>
                 <strong>{dispatchCourse.modules.length} Field Chapters</strong>
-                <span>4 parts from 49 CFR § 371.2 law to Nigeria-to-US ops</span>
+                <span>4 parts from USD earnings &amp; benefits to Nigeria-to-US ops</span>
               </div>
               <div>
                 <strong>Scripts &amp; Playbooks</strong>
@@ -144,7 +144,7 @@ export default async function DispatchBiblePage() {
               </div>
               <div>
                 <strong>Interactive Quizzes</strong>
-                <span>55 chapter quiz items + worked dispatch case studies</span>
+                <span>60 chapter quiz items + worked dispatch case studies</span>
               </div>
               <div>
                 <strong>{dispatchCourse.finalExam.timeLimitMinutes}-Min Certification</strong>
@@ -190,8 +190,8 @@ export default async function DispatchBiblePage() {
                   Try Chapter 01 Free: {previewModule.title}
                 </h2>
                 <p className={styles.sub}>
-                  Read the complete first chapter before paying a naira. Master the 5-entity US freight ecosystem,
-                  study the bona fide carrier agent rules under 49 CFR § 371.2, and test yourself on the chapter quiz.
+                  Read the complete first chapter before paying a naira. See the exact weekly &amp; monthly USD and Naira income math
+                  for 1 to 10 US trucks, the 7 advantages Nigerians have in dispatching, and test your numbers on the chapter quiz.
                 </p>
                 <ul className={styles.compactChecklist}>
                   {previewModule.goals.slice(0, 3).map((goal) => (
@@ -206,11 +206,11 @@ export default async function DispatchBiblePage() {
               </div>
               <Link href={dispatchLessonPath(previewModule.slug)} className={styles.spotlightVisual}>
                 <img
-                  src="/academy/images/dispatch_cover.jpg"
-                  alt="The Dispatch Bible 2026 Edition cover artwork"
+                  src="/academy/images/dispatch_nigerian_income.jpg"
+                  alt="Earning in USD from Nigeria: Independent Freight Dispatch Income Roadmap"
                   loading="eager"
                 />
-                <span>Click to read Chapter 01 + take the chapter quiz →</span>
+                <span>Click to read Chapter 01 + see the full USD/Naira breakdown →</span>
               </Link>
             </div>
           </section>
@@ -262,8 +262,8 @@ export default async function DispatchBiblePage() {
                     <div className={styles.compareBox}>
                       <strong>Free Preview (₦0)</strong>
                       <ul>
-                        <li><CheckCircle2 size={15} /> Chapter 01: Freight Ecosystem &amp; 49 CFR § 371.2</li>
-                        <li><CheckCircle2 size={15} /> Worked compliance case study + chapter quiz</li>
+                        <li><CheckCircle2 size={15} /> Chapter 01: Earning in USD from Nigeria — Benefits &amp; Income Breakdown</li>
+                        <li><CheckCircle2 size={15} /> Real 1–10 truck USD/Naira math, pitch case study + chapter quiz</li>
                       </ul>
                     </div>
                     <div className={`${styles.compareBox} ${styles.compareBoxFeatured}`}>

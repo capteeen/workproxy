@@ -16,19 +16,19 @@ import styles from "@/components/academy/academy.module.css";
 
 const SNEAK_PEEKS = [
   {
-    badge: "Chapter 02 · Trailer & Axle Specs",
+    badge: "Chapter 03 · Trailer & Axle Specs",
     title: "Master All 10 Commercial Equipment Types",
     copy: "Recite exact payload limits, deck heights, Grade 70 chains, 8-ft lumber tarps, and California KPRA rules on broker calls.",
     img: "/academy/images/dispatch_equipment.jpg",
   },
   {
-    badge: "Chapters 04–06 · Math, Docs & HOS",
+    badge: "Chapters 05–07 · Math, Docs & HOS",
     title: "All-In RPM Math, RateCon Audits & HOS",
     copy: "Spot deadhead margin traps in 60 seconds, strike predatory RateCon clauses, and enforce 11/14/30/70 FMCSA clock rules.",
     img: "/academy/images/dispatch_rpm_math.jpg",
   },
   {
-    badge: "Chapter 11 · Nigeria-to-USA Ops",
+    badge: "Chapter 12 · Nigeria-to-USA Ops",
     title: "Run a US Dispatch Desk from Nigeria",
     copy: "Set up +1 US VoIP numbers, collect weekly 5%–10% USD fees via Grey/Raenest/Payoneer ACH, and sync WAT to US hours.",
     img: "/academy/images/dispatch_nigeria_us.jpg",
@@ -58,11 +58,11 @@ export function DispatchPreviewUpsell({
           <Sparkles size={14} /> Free Preview Complete · {remaining} Chapters + Certification Exam Remaining
         </span>
         <h2 className={styles.upsellTitle}>
-          Ready to negotiate high-RPM US freight and launch your independent dispatch desk?
+          Ready to turn this opportunity into $2,000–$10,000+/month from Nigeria?
         </h2>
         <p className={styles.upsellLede}>
-          You just finished Chapter 01. Unlock the remaining {remaining} operational chapters, word-for-word broker negotiation scripts,
-          8 emergency playbooks, Nigeria-to-USA VoIP/banking setup, and the {examMins}-minute Certification Exam with one payment.
+          You just finished Chapter 01 and saw the exact numbers. Unlock the remaining {remaining} operational chapters — federal agency rules,
+          trailer specs, freight math, word-for-word broker negotiation scripts, 8 emergency playbooks, Nigeria-to-USA VoIP/banking setup, and the {examMins}-minute Certification Exam.
         </p>
       </div>
 
@@ -83,11 +83,11 @@ export function DispatchPreviewUpsell({
         <ul className={styles.benefitList}>
           <li>
             <CheckCircle2 size={17} />
-            <span><b>Up next — Chapter 02 ({nextLesson?.title ?? "Commercial Equipment Specs"}):</b> pass 30-second broker equipment vetting calls across dry vans, reefers, flatbeds, and step decks.</span>
+            <span><b>Up next — Chapter 02 ({nextLesson?.title ?? "Freight Ecosystem & Legal Boundaries"}):</b> learn how Shippers, Brokers, Carriers &amp; Dispatchers fit together and stay 100% legal under 49 CFR § 371.2 without a $75k bond.</span>
           </li>
           <li>
             <CheckCircle2 size={17} />
-            <span><b>All 11 Chapters (2026 Edition):</b> 49 CFR § 371.2 law, DAT/Truckstop credit vetting, RPM/deadhead math, 10-step workflow, HOS clock, scripts, crisis playbooks &amp; Nigeria-to-USA ops.</span>
+            <span><b>All {dispatchCourse.modules.length} Chapters (2026 Edition):</b> USD earnings roadmap, 49 CFR § 371.2 law, 10 trailer specs, DAT/Truckstop vetting, RPM/deadhead math, 10-step workflow, HOS clock, scripts, crisis playbooks &amp; Nigeria-to-USA ops.</span>
           </li>
           <li>
             <CheckCircle2 size={17} />
