@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
-import { ArrowLeft, Calendar, User, Clock, ArrowRight, BookOpen } from "lucide-react";
+import { getEditorialPost, mergeWithEditorialPosts } from "@/lib/blog/editorial";
+import { ArrowLeft, Calendar, Clock, ArrowRight, BookOpen, Sparkles, CheckCircle2 } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Metadata } from "next";
@@ -44,11 +45,12 @@ function parseFaq(md: string): { q: string; a: string }[] {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await prisma.blogPost.findUnique({ where: { slug } });
+  const dbPost = await prisma.blogPost.findUnique({ where: { slug } }).catch(() => null);
+  const post = dbPost ?? getEditorialPost(slug) ?? null;
   if (!post) return { title: "Article — Work Proxy" };
   const description = toPlain(post.content).slice(0, 155);
   const url = `${SITE}/blog/${slug}`;
-  const images = post.imageUrl ? [post.imageUrl] : [];
+  const images = post.imageUrl ? [post.imageUrl.startsWith("http") ? post.imageUrl : `${SITE}${post.imageUrl}`] : [];
   return {
     title: post.title,
     description,
@@ -60,7 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function cleanContent(text: string): string {
   // Strip emojis only
-  let c = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE00}-\u{FE0F}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{200D}\u{20E3}\u{E0020}-\u{E007F}\u{FE0F}]/gu, '');
+  const c = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE00}-\u{FE0F}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{200D}\u{20E3}\u{E0020}-\u{E007F}\u{FE0F}]/gu, '');
   // Process line-by-line so markdown tables and inline **bold** are never mangled.
   const cleaned = c.split('\n').map((line) => {
     if (line.includes('|')) return line;            // table row — preserve verbatim
@@ -81,20 +83,29 @@ function readTime(content: string) {
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  const [post, morePosts] = await Promise.all([
+  const [dbPost, dbMorePosts] = await Promise.all([
     prisma.blogPost.findUnique({
       where: { slug },
       include: { author: { select: { name: true, email: true, image: true } } }
-    }),
+    }).catch(() => null),
     prisma.blogPost.findMany({
       where: { published: true, NOT: { slug } },
       orderBy: { createdAt: 'desc' },
       take: 3,
       include: { author: { select: { name: true } } }
-    }),
+    }).catch(() => []),
   ]);
 
+  const editorial = getEditorialPost(slug);
+  const post = dbPost ?? editorial ?? null;
+
   if (!post || !post.published) notFound();
+
+  const morePosts = mergeWithEditorialPosts(dbMorePosts)
+    .filter((p) => p.slug !== slug)
+    .slice(0, 3);
+  const tagLabel = "tag" in post && typeof post.tag === "string" ? post.tag : "Platform Update";
+  const showDispatchPromo = editorial?.promoCourse === "dispatch-bible";
 
   const mins = readTime(post.content);
   const initials = (post.author.name ?? post.author.email ?? 'W').substring(0, 2).toUpperCase();
@@ -102,12 +113,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // Structured data: Article (+ FAQ if the post has an FAQ section)
   const url = `${SITE}/blog/${slug}`;
   const faqs = parseFaq(post.content);
-  const graph: any[] = [
+  const graph: Record<string, unknown>[] = [
     {
       "@type": "Article",
       headline: post.title,
       description: toPlain(post.content).slice(0, 155),
-      image: post.imageUrl ? [post.imageUrl] : undefined,
+      image: post.imageUrl ? [post.imageUrl.startsWith("http") ? post.imageUrl : `${SITE}${post.imageUrl}`] : undefined,
       datePublished: new Date(post.createdAt).toISOString(),
       dateModified: new Date(post.updatedAt).toISOString(),
       author: { "@type": "Organization", name: "Work Proxy", url: SITE },
@@ -149,7 +160,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <ArrowLeft size={15} /> All articles
           </Link>
           <div className="bp-hero-tags">
-            <span className="bp-tag">Platform Update</span>
+            <span className="bp-tag">{tagLabel}</span>
           </div>
           <h1 className="bp-title">{cleanContent(post.title)}</h1>
           <div className="bp-meta">
@@ -183,6 +194,31 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 {cleanContent(post.content)}
               </ReactMarkdown>
             </article>
+
+            {showDispatchPromo && (
+              <section className="bp-promo-card" aria-label="The Dispatch Bible Course Offer">
+                <div className="bp-promo-pill">
+                  <Sparkles size={13} /> Launch Discount · ₦20,000 (Save 33% off ₦30,000)
+                </div>
+                <h2 className="bp-promo-title">Ready to get the complete Freight Dispatching playbook?</h2>
+                <p className="bp-promo-sub">
+                  Stop piecing together half-baked YouTube clips. <strong>The Dispatch Bible (2026 Edition)</strong> gives you all 12 field chapters, 60 quiz questions, broker phone scripts, Nigeria-to-USA VoIP &amp; USD banking setup, and a 60-minute Certification Exam.
+                </p>
+                <ul className="bp-promo-list">
+                  <li><CheckCircle2 size={16} /> Chapter 01 (Nigerian USD &amp; Naira income breakdown) is 100% free to preview</li>
+                  <li><CheckCircle2 size={16} /> Exact trailer specs, RPM/deadhead math, RateCon audits &amp; FMCSA compliance</li>
+                  <li><CheckCircle2 size={16} /> Word-for-word broker negotiation scripts + 8 road-crisis playbooks</li>
+                </ul>
+                <div className="bp-promo-actions">
+                  <Link href="/academy/dispatch/earning-usd-from-nigeria-benefits-and-income-potential" className="bp-promo-btn-primary">
+                    Read Chapter 01 Free <ArrowRight size={16} />
+                  </Link>
+                  <Link href="/academy/dispatch#buy" className="bp-promo-btn-secondary">
+                    Unlock Full Course (₦20,000)
+                  </Link>
+                </div>
+              </section>
+            )}
 
             {/* ── AUTHOR CARD ── */}
             <div className="bp-author-card">
@@ -341,6 +377,62 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         .markdown-content th { background: var(--bg-glass-blue); color: var(--text-primary); font-weight: 700; padding: 12px 16px; text-align: left; border: 1px solid var(--border); }
         .markdown-content td { padding: 11px 16px; border: 1px solid var(--border); color: var(--text-secondary); }
         .markdown-content tr:nth-child(even) td { background: var(--bg-glass-blue); }
+
+        /* ── COURSE PROMO CARD ── */
+        .bp-promo-card {
+          background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+          color: #F8FAFC;
+          border: 1px solid rgba(59, 130, 246, 0.35);
+          border-radius: var(--radius-xl);
+          padding: 32px;
+          margin-bottom: 32px;
+          box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18);
+        }
+        .bp-promo-pill {
+          display: inline-flex; align-items: center; gap: 6px;
+          font-family: ${MONO}; font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+          text-transform: uppercase;
+          color: #6EE7B7; background: rgba(16, 185, 129, 0.14);
+          border: 1px solid rgba(16, 185, 129, 0.35);
+          padding: 5px 12px; border-radius: var(--radius-full);
+          margin-bottom: 14px;
+        }
+        .bp-promo-title {
+          font-family: var(--font-display); font-size: clamp(21px, 2.6vw, 27px);
+          font-weight: 800; line-height: 1.2; letter-spacing: -.02em;
+          color: #FFFFFF; margin: 0 0 12px;
+        }
+        .bp-promo-sub {
+          font-size: 15.5px; line-height: 1.7; color: #CBD5E1; margin: 0 0 18px;
+        }
+        .bp-promo-sub strong { color: #FFFFFF; }
+        .bp-promo-list {
+          list-style: none; padding: 0; margin: 0 0 24px;
+          display: flex; flex-direction: column; gap: 10px;
+        }
+        .bp-promo-list li {
+          display: flex; align-items: flex-start; gap: 10px;
+          font-size: 14.5px; line-height: 1.5; color: #E2E8F0;
+        }
+        .bp-promo-list svg { flex-shrink: 0; color: #34D399; margin-top: 2px; }
+        .bp-promo-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .bp-promo-btn-primary {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: #2563EB; color: #FFFFFF; font-weight: 700; font-size: 14.5px;
+          padding: 12px 22px; border-radius: var(--radius-full); text-decoration: none;
+          transition: transform .15s, background .15s;
+        }
+        .bp-promo-btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+        .bp-promo-btn-secondary {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: rgba(255,255,255,0.08); color: #FFFFFF;
+          border: 1px solid rgba(255,255,255,0.22);
+          font-weight: 700; font-size: 14.5px;
+          padding: 12px 22px; border-radius: var(--radius-full); text-decoration: none;
+          transition: background .15s, border-color .15s;
+        }
+        .bp-promo-btn-secondary:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); }
+        @media (max-width: 560px) { .bp-promo-card { padding: 24px 20px; } }
 
         /* ── AUTHOR CARD ── */
         .bp-author-card {

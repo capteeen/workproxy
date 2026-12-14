@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { prisma } from "@/lib/prisma";
+import { getEditorialPost } from "@/lib/blog/editorial";
 
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   try {
     const { slug } = await params;
 
-    const post = await prisma.blogPost.findUnique({
+    const dbPost = await prisma.blogPost.findUnique({
       where: { slug },
       include: {
         author: {
@@ -15,7 +16,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
           }
         }
       }
-    });
+    }).catch(() => null);
+
+    const post = dbPost ?? getEditorialPost(slug) ?? null;
 
     if (!post) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 });

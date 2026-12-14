@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from "@/lib/prisma";
+import { mergeWithEditorialPosts } from "@/lib/blog/editorial";
 
 export async function GET(req: Request) {
   try {
@@ -8,7 +9,7 @@ export async function GET(req: Request) {
 
     const whereClause = publishedOnly ? { published: true } : {};
 
-    const posts = await prisma.blogPost.findMany({
+    const dbPosts = await prisma.blogPost.findMany({
       where: whereClause,
       orderBy: { createdAt: 'desc' },
       include: {
@@ -19,7 +20,9 @@ export async function GET(req: Request) {
           }
         }
       }
-    });
+    }).catch(() => []);
+
+    const posts = mergeWithEditorialPosts(dbPosts);
 
     // Public blog content changes rarely — let the CDN serve it for a minute.
     return NextResponse.json(

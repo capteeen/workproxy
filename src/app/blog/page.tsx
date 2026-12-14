@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
+import { mergeWithEditorialPosts } from "@/lib/blog/editorial";
 import { ArrowRight, BookOpen, Clock, User, TrendingUp, Zap, Bell } from "lucide-react";
 
 export const dynamic = 'force-dynamic';
@@ -36,11 +37,13 @@ const COVER_GRADIENTS = [
 const POST_TAGS = ["Platform Update", "Strategy", "Announcement", "Guide", "News", "Tips"];
 
 export default async function BlogPage() {
-  const posts = await prisma.blogPost.findMany({
+  const dbPosts = await prisma.blogPost.findMany({
     where: { published: true },
     orderBy: { createdAt: 'desc' },
     include: { author: { select: { name: true, image: true } } }
-  });
+  }).catch(() => []);
+
+  const posts = mergeWithEditorialPosts(dbPosts);
 
   const featured = posts[0] ?? null;
   const rest = posts.slice(1);
@@ -108,7 +111,7 @@ export default async function BlogPage() {
                     <span className="bl-featured-badge">Featured</span>
                   </div>
                   <div className="bl-featured-body">
-                    <span className="bl-tag">{POST_TAGS[0]}</span>
+                    <span className="bl-tag">{"tag" in featured && typeof featured.tag === "string" ? featured.tag : POST_TAGS[0]}</span>
                     <h2 className="bl-featured-title">{cleanContent(featured.title)}</h2>
                     <p className="bl-featured-excerpt">{excerpt(featured.content, 200)}</p>
                     <div className="bl-featured-meta">
