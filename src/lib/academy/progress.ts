@@ -109,18 +109,18 @@ async function withAcademyTables<T>(fn: () => Promise<T>): Promise<T> {
 async function queryAcademyProgress(userId: string): Promise<AcademyProgress> {
   const [lessons, quizzes, exams] = await Promise.all([
     prisma.academyLessonProgress.findMany({
-      where: { userId },
+      where: { userId, NOT: { moduleSlug: { startsWith: "dispatch:" } } },
       select: { moduleSlug: true },
     }),
     prisma.academyQuizAttempt.findMany({
-      where: { userId },
+      where: { userId, NOT: { moduleSlug: { startsWith: "dispatch:" } } },
       orderBy: { createdAt: "desc" },
       select: { moduleSlug: true, correct: true, total: true },
     }),
     prisma.academyExamAttempt.findMany({
       where: { userId, passed: { not: null } },
       orderBy: { submittedAt: "desc" },
-      select: { passed: true, totalPoints: true, mcqCorrect: true, mcqTotal: true },
+      select: { passed: true, totalPoints: true, mcqCorrect: true, mcqTotal: true, answers: true },
     }),
   ]);
 
@@ -131,8 +131,11 @@ async function queryAcademyProgress(userId: string): Promise<AcademyProgress> {
     }
   }
 
-  const passing = exams.find((exam) => exam.passed);
-  const latest = passing ?? exams[0] ?? null;
+  const aiExams = exams.filter(
+    (row) => !(row.answers && typeof row.answers === "object" && (row.answers as { course?: unknown }).course === "dispatch-bible"),
+  );
+  const passing = aiExams.find((exam) => exam.passed);
+  const latest = passing ?? aiExams[0] ?? null;
 
   return {
     completed: lessons.map((lesson) => lesson.moduleSlug),

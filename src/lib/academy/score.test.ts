@@ -30,6 +30,18 @@ import {
 } from "./score";
 import { extractModelJson } from "../cv/generate";
 import { resolveCvBackends } from "../cv/models";
+import {
+  DISPATCH_COURSE_NAME,
+  DISPATCH_PRODUCT_ID,
+  allDispatchClassesCompleted,
+  dispatchCourse,
+  dispatchModulesByPart,
+  getDispatchModule,
+  incompleteDispatchClasses,
+  isDispatchPreviewLesson,
+  unplacedDispatchImages,
+} from "../dispatch/course";
+import { priceOfferView } from "../shop/compare-at";
 
 describe("academy scoring", () => {
   it("marks a multiple-choice answer only when the index matches", () => {
@@ -225,6 +237,86 @@ describe("academy course content", () => {
         assert.ok(parts.credit, `Missing credit for: ${file}`);
       }
     }
+  });
+});
+
+describe("The Dispatch Bible course, exam, and pricing", () => {
+  it("ships 11 chapters in 4 parts, a 60-minute 50-point certification exam, and 33% off pricing (₦30k -> ₦20k)", () => {
+    assert.equal(DISPATCH_COURSE_NAME, "The Dispatch Bible");
+    assert.equal(DISPATCH_PRODUCT_ID, "dispatch-bible");
+    assert.equal(dispatchCourse.modules.length, 11);
+    assert.equal(dispatchModulesByPart().length, 4);
+    assert.equal(dispatchCourse.finalExam.timeLimitMinutes, 60);
+    assert.equal(dispatchCourse.finalExam.passMark.totalPoints, 50);
+    assert.equal(dispatchCourse.finalExam.passMark.passPoints, 38);
+    assert.equal(dispatchCourse.finalExam.questions.filter((q) => q.type === "mcq").length, 26);
+    assert.equal(dispatchCourse.finalExam.questions.filter((q) => q.type === "annotation").length, 2);
+    assert.equal(dispatchCourse.finalExam.questions.filter((q) => q.type === "written").length, 4);
+
+    const preview = dispatchCourse.modules.filter((m) => isDispatchPreviewLesson(m.slug));
+    assert.equal(preview.length, 1);
+    assert.equal(preview[0]?.number, 1);
+    assert.equal(getDispatchModule("exam"), undefined);
+
+    const slugs = dispatchCourse.modules.map((m) => m.slug);
+    assert.equal(new Set(slugs).size, 11);
+    assert.equal(allDispatchClassesCompleted(slugs.slice(0, 10)), false);
+    assert.equal(incompleteDispatchClasses(slugs.slice(0, 10)).length, 1);
+    assert.equal(allDispatchClassesCompleted(slugs), true);
+
+    const offer = priceOfferView("20000.00", "NGN", DISPATCH_PRODUCT_ID);
+    assert.equal(offer.label, "₦20,000");
+    assert.equal(offer.compareLabel, "₦30,000");
+    assert.equal(offer.percent, 33);
+  });
+
+  it("grades Dispatch Bible interactive RateCon bbox and ELD point labs accurately without leaking goldBox", () => {
+    for (const q of dispatchCourse.finalExam.questions.filter((item) => item.type === "annotation")) {
+      const clientQ = presentQuestion(q);
+      assert.ok(clientQ.annotation);
+      assert.equal("goldBox" in clientQ.annotation, false);
+    }
+    const graded = gradeQuiz(dispatchCourse.finalExam.questions, {
+      "disp-lab-1": { kind: "bbox", box: [0.506, 0.62, 0.37, 0.228] },
+      "disp-lab-2": { kind: "point", point: [0.61, 0.55] },
+    });
+    assert.equal(graded.annotationPoints, 4);
+    assert.equal(graded.annotationPossible, 4);
+  });
+
+  it("ensures every Dispatch Bible image exists on disk with dimensions and zero unplaced figures", () => {
+    const sizes = imageSizes as Record<string, { w: number; h: number }>;
+    const imgDir = path.join(process.cwd(), "public/academy/images");
+    const blobs: string[] = [
+      ...dispatchCourse.intro.map((s) => s.markdown),
+      ...dispatchCourse.appendix.map((s) => s.markdown),
+      dispatchCourse.finalExam.intro,
+    ];
+    for (const mod of dispatchCourse.modules) {
+      assert.equal(unplacedDispatchImages(mod).length, 0, `Unplaced image in ${mod.slug}`);
+      blobs.push(mod.lesson, mod.practice.task, mod.practice.answer);
+    }
+    for (const q of dispatchCourse.finalExam.questions) {
+      blobs.push(q.prompt, q.context ?? "");
+      if (q.annotation) {
+        const file = q.annotation.image.replace(/^images\//, "");
+        assert.ok(fs.existsSync(path.join(imgDir, file)), `Missing dispatch exam image: ${file}`);
+        assert.ok(sizes[file]?.w > 0 && sizes[file]?.h > 0, `Missing dispatch exam image dimensions: ${file}`);
+      }
+    }
+    for (const blob of blobs) {
+      for (const match of blob.matchAll(/!\[([^\]]*)\]\(images\/([^)]+)\)/g)) {
+        const [, alt, file] = match;
+        assert.ok(fs.existsSync(path.join(imgDir, file)), `Missing dispatch image: ${file}`);
+        assert.ok(sizes[file]?.w > 0 && sizes[file]?.h > 0, `Missing dimensions for: ${file}`);
+        const parts = splitImageText(alt);
+        assert.ok(parts.caption.length > 0);
+        assert.ok(parts.credit);
+      }
+    }
+    const ch1Html = renderMarkdown(dispatchCourse.modules[0].lesson);
+    assert.equal(ch1Html.includes("&amp;#x26;"), false, "Figure captions must not double-escape &#x26;");
+    assert.match(ch1Html, /Freight Ecosystem &amp; Legal Agency Boundaries/);
   });
 });
 

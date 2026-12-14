@@ -33,6 +33,13 @@ import {
   modulesByPart,
 } from "@/lib/academy/course";
 import { loadViewer } from "@/lib/academy/progress";
+import {
+  DISPATCH_COURSE_NAME,
+  DISPATCH_EXAM,
+  DISPATCH_HOME,
+  DISPATCH_PRODUCT_ID,
+  dispatchCourse,
+} from "@/lib/dispatch/course";
 
 export const dynamic = "force-dynamic";
 
@@ -79,8 +86,11 @@ const TRACK_SHOWCASE = [
 
 export default async function AcademyPage() {
   const { userId, progress } = await loadViewer();
-  const owned = userId ? await hasAccess(userId, MASTERCLASS_PRODUCT_ID).catch(() => false) : false;
-  const offer = await loadCatalogOffer(MASTERCLASS_PRODUCT_ID);
+  const [owned, offer, dispatchOffer] = await Promise.all([
+    userId ? hasAccess(userId, MASTERCLASS_PRODUCT_ID).catch(() => false) : Promise.resolve(false),
+    loadCatalogOffer(MASTERCLASS_PRODUCT_ID),
+    loadCatalogOffer(DISPATCH_PRODUCT_ID),
+  ]);
   const parts = modulesByPart();
   const previewModule = course.modules[0];
   const completed = new Set(progress?.completed ?? []);
@@ -172,6 +182,42 @@ export default async function AcademyPage() {
       </header>
 
       <div className={styles.wrap}>
+        <section className={styles.section} aria-label="Also in Work Proxy Academy: The Dispatch Bible">
+          <div className={styles.spotlightCard}>
+            <div className={styles.spotlightContent}>
+              <div className={styles.kicker} style={{ marginBottom: 6 }}>
+                <span className={styles.upsellPill}>
+                  <Sparkles size={13} /> New Academy Course · 2026 Edition
+                </span>
+                <PriceOffer offer={dispatchOffer} size="sm" />
+              </div>
+              <h2 className={styles.spotlightTitle}>
+                {DISPATCH_COURSE_NAME}: Independent Freight Dispatching
+              </h2>
+              <p className={styles.sub}>
+                {dispatchCourse.modules.length} chapters covering 49 CFR § 371.2 legal boundaries, 10 commercial trailer specs, All-In RPM freight math, FMCSA HOS clocks, broker negotiation scripts, 8 emergency playbooks, and operating a US dispatch agency from Nigeria — plus a {dispatchCourse.finalExam.timeLimitMinutes}-minute Certification Exam.
+              </p>
+              <div className={styles.spotlightActions}>
+                <Link href={DISPATCH_HOME} className="wp-btn wp-btn-primary">
+                  Open {DISPATCH_COURSE_NAME} <ArrowRight size={16} />
+                </Link>
+                <Link href={DISPATCH_EXAM} className="wp-btn wp-btn-ghost">
+                  Preview Certification Exam
+                </Link>
+              </div>
+            </div>
+            <Link href={DISPATCH_HOME} className={styles.spotlightVisual}>
+              <img
+                src="/academy/images/dispatch_cover.jpg"
+                alt="The Dispatch Bible 2026 Edition cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Chapter 01 Free · Unlock all {dispatchCourse.modules.length} chapters for ₦20,000 →</span>
+            </Link>
+          </div>
+        </section>
+
         {!owned && previewModule && (
           <section className={styles.section} aria-label="Free class preview">
             <div className={styles.spotlightCard}>

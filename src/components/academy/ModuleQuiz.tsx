@@ -13,11 +13,18 @@ export function ModuleQuiz({
   moduleSlug,
   questions,
   signedIn,
+  checkEndpoint = "/api/academy/quiz/check",
+  saveEndpoint = "/api/academy/quiz",
+  returnPath,
 }: {
   moduleSlug: string;
   questions: ClientQuestion[];
   signedIn: boolean;
+  checkEndpoint?: string;
+  saveEndpoint?: string;
+  returnPath?: string;
 }) {
+  const loginReturn = returnPath ?? `/academy/${moduleSlug}`;
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [written, setWritten] = useState<Record<string, string>>({});
   const [mcq, setMcq] = useState<Record<string, McqResult>>({});
@@ -44,14 +51,14 @@ export function ModuleQuiz({
     }
     setBusy(question.id);
     try {
-      const response = await fetch("/api/academy/quiz/check", {
+      const response = await fetch(checkEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ moduleSlug, questionId: question.id, answer }),
       });
       const payload = await response.json() as { error?: string; type?: string; correct?: boolean; correctIndex?: number; explanationHtml?: string; modelAnswerHtml?: string };
       if (response.status === 401) {
-        window.location.assign(`/auth/login?next=${encodeURIComponent(`/academy/${moduleSlug}`)}`);
+        window.location.assign(`/auth/login?next=${encodeURIComponent(loginReturn)}`);
         return;
       }
       if (!response.ok) throw new Error(payload.error || "That answer could not be checked.");
@@ -88,14 +95,14 @@ export function ModuleQuiz({
       if (text.trim()) answers[id] = text.trim();
     }
     try {
-      const response = await fetch("/api/academy/quiz", {
+      const response = await fetch(saveEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ moduleSlug, answers }),
       });
       const payload = await response.json() as { error?: string; saved?: boolean; correct?: number; total?: number };
       if (response.status === 401) {
-        window.location.assign(`/auth/login?next=${encodeURIComponent(`/academy/${moduleSlug}`)}`);
+        window.location.assign(`/auth/login?next=${encodeURIComponent(loginReturn)}`);
         return;
       }
       if (!response.ok) throw new Error(payload.error || "The quiz could not be saved.");
@@ -185,7 +192,7 @@ export function ModuleQuiz({
           <p>{summary.saved ? "Score saved, and this class is marked complete." : "Sign in to save this score and mark the class complete."}</p>
         )}
         {summary && !summary.saved && (
-          <p><Link href={`/auth/login?next=${encodeURIComponent(`/academy/${moduleSlug}`)}`} style={{ color: "white", textDecoration: "underline" }}>Sign in</Link></p>
+          <p><Link href={`/auth/login?next=${encodeURIComponent(loginReturn)}`} style={{ color: "white", textDecoration: "underline" }}>Sign in</Link></p>
         )}
       </div>
       {error && <p className={styles.error}>{error}</p>}

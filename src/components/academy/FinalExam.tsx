@@ -58,6 +58,12 @@ export function FinalExam({
   passPoints,
   signedIn,
   returnPath,
+  apiEndpoint = "/api/academy/exam",
+  storageKey = STORAGE_KEY,
+  backHref = "/academy",
+  backLabel = "Back to classes",
+  passHeadline = "Certification Passed — AI Contributor Ready",
+  blueprintCopy,
 }: {
   questions: ClientQuestion[];
   timeLimitMinutes: number;
@@ -65,7 +71,21 @@ export function FinalExam({
   passPoints: number;
   signedIn: boolean;
   returnPath: string;
+  apiEndpoint?: string;
+  storageKey?: string;
+  backHref?: string;
+  backLabel?: string;
+  passHeadline?: string;
+  blueprintCopy?: {
+    mcqTitle?: string;
+    mcqDesc?: string;
+    annotationTitle?: string;
+    annotationDesc?: string;
+    writtenTitle?: string;
+    writtenDesc?: string;
+  };
 }) {
+  const passPercent = Math.round((passPoints / Math.max(1, totalPoints)) * 100);
   const limitSeconds = timeLimitMinutes * 60;
   const [answers, setAnswers] = useState<Record<string, AnswerEntry>>({});
   const [startedAt, setStartedAt] = useState<string | null>(null);
@@ -108,22 +128,22 @@ export function FinalExam({
 
   useEffect(() => {
     try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
+      const saved = sessionStorage.getItem(storageKey);
       if (!saved) return;
       const draft = JSON.parse(saved) as Draft;
       if (!draft?.startedAt || !draft?.answers || typeof draft.answers !== "object") {
-        sessionStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(storageKey);
         return;
       }
       const startedMs = Date.parse(draft.startedAt);
       const ageMs = Date.now() - startedMs;
       if (!Number.isFinite(startedMs) || ageMs < -60_000 || ageMs > 24 * 60 * 60 * 1000) {
-        sessionStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(storageKey);
         return;
       }
       const cleaned = sanitizeAnswers(draft.answers);
       if (ageMs >= limitSeconds * 1000 && Object.keys(cleaned).length === 0) {
-        sessionStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(storageKey);
         return;
       }
       setAnswers(cleaned);
@@ -133,9 +153,9 @@ export function FinalExam({
       setPhase("exam");
       phaseRef.current = "exam";
     } catch {
-      sessionStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(storageKey);
     }
-  }, [limitSeconds]);
+  }, [limitSeconds, storageKey]);
 
   useEffect(() => {
     if (phase !== "exam" || !startedAt) return;
@@ -163,11 +183,11 @@ export function FinalExam({
     if (!startedAt || phase !== "exam") return;
     const draft: Draft = { startedAt, answers };
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      sessionStorage.setItem(storageKey, JSON.stringify(draft));
     } catch {
       // Ignore storage quota errors.
     }
-  }, [answers, phase, startedAt]);
+  }, [answers, phase, startedAt, storageKey]);
 
   async function submit(forced: boolean) {
     if (phaseRef.current !== "exam" || submittingRef.current) return;
@@ -190,7 +210,7 @@ export function FinalExam({
     setError("");
     try {
       const payloadAnswers = sanitizeAnswers(answersRef.current);
-      const response = await fetch("/api/academy/exam", {
+      const response = await fetch(apiEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ answers: payloadAnswers, startedAt: startedRef.current }),
@@ -229,7 +249,7 @@ export function FinalExam({
     setError("");
     try {
       const payloadAnswers = sanitizeAnswers(answersRef.current);
-      const response = await fetch("/api/academy/exam", {
+      const response = await fetch(apiEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -247,7 +267,7 @@ export function FinalExam({
       setGrade(payload);
       setPhase("result");
       phaseRef.current = "result";
-      sessionStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(storageKey);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (reason) {
       recordingRef.current = false;
@@ -258,7 +278,7 @@ export function FinalExam({
   }
 
   function retake() {
-    sessionStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(storageKey);
     window.location.reload();
   }
 
@@ -281,23 +301,23 @@ export function FinalExam({
       <div className={styles.examReadyBox}>
         <div className={styles.examBlueprintGrid}>
           <div className={styles.examBlueprintItem}>
-            <strong>Part A &amp; B · {counts.mcq} Visual &amp; Scenario MCQs</strong>
-            <span>1 pt each ({counts.mcq} pts) — RLHF, CV audit, code/SQL, medical HIPAA, STEM math &amp; telemetry exhibits</span>
+            <strong>{blueprintCopy?.mcqTitle ?? `Part A & B · ${counts.mcq} Visual & Scenario MCQs`}</strong>
+            <span>{blueprintCopy?.mcqDesc ?? `1 pt each (${counts.mcq} pts) — RLHF, CV audit, code/SQL, medical HIPAA, STEM math & telemetry exhibits`}</span>
           </div>
           <div className={styles.examBlueprintItem}>
-            <strong>Part C · {counts.annotation} Interactive Image Annotation Labs</strong>
-            <span>2 pts each ({counts.annotationPoints} pts) — Draw tight 2D bounding boxes (IoU graded) &amp; place PNR keypoints</span>
+            <strong>{blueprintCopy?.annotationTitle ?? `Part C · ${counts.annotation} Interactive Image Annotation Labs`}</strong>
+            <span>{blueprintCopy?.annotationDesc ?? `2 pts each (${counts.annotationPoints} pts) — Draw tight 2D bounding boxes (IoU graded) & place PNR keypoints`}</span>
           </div>
           <div className={styles.examBlueprintItem}>
-            <strong>Part D · {counts.written} Practical Rubric &amp; QC Audits</strong>
-            <span>5 pts each ({counts.written * 5} pts) — Pairwise justification, safety triage, visual robotics QC &amp; code/math review</span>
+            <strong>{blueprintCopy?.writtenTitle ?? `Part D · ${counts.written} Practical Rubric & QC Audits`}</strong>
+            <span>{blueprintCopy?.writtenDesc ?? `5 pts each (${counts.written * 5} pts) — Pairwise justification, safety triage, visual robotics QC & code/math review`}</span>
           </div>
         </div>
 
         <div className={styles.examReadyFooter}>
           <p className={styles.sub} style={{ margin: 0 }}>
             <strong><Clock size={15} style={{ verticalAlign: "-2px" }} /> {timeLimitMinutes}-minute timed sitting</strong> · Pass mark:{" "}
-            <strong>{passPoints}/{totalPoints} (75%)</strong> plus at least <strong>3/5</strong> on every practical task. Your draft auto-saves in this tab if you refresh.
+            <strong>{passPoints}/{totalPoints} ({passPercent}%)</strong> plus at least <strong>3/5</strong> on every practical task. Your draft auto-saves in this tab if you refresh.
           </p>
           <button type="button" className="btn btn-primary btn-lg" onClick={begin}>
             Start {timeLimitMinutes}-Minute Certification Exam
@@ -477,7 +497,7 @@ export function FinalExam({
           {phase === "result" && grade.passed != null && (
             <div className={grade.passed ? styles.pass : styles.fail} style={{ marginBottom: 18 }}>
               <h2 className={styles.h2}>
-                {grade.passed ? "Certification Passed — AI Contributor Ready" : "Not a Pass Yet — Review Missed Sections Below"}
+                {grade.passed ? passHeadline : "Not a Pass Yet — Review Missed Sections Below"}
               </h2>
               <p>
                 <strong>{grade.totalPoints} / {grade.totalPossible}</strong> total points (Objective:{" "}
@@ -660,7 +680,7 @@ export function FinalExam({
       {phase === "result" && (
         <div className={styles.row} style={{ marginTop: 18 }}>
           <button type="button" className="btn btn-outline" onClick={retake}>Retake exam</button>
-          <Link href="/academy" className="btn btn-ghost">Back to classes</Link>
+          <Link href={backHref} className="btn btn-ghost">{backLabel}</Link>
         </div>
       )}
     </div>

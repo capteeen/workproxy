@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { signOut } from "next-auth/react";
 import {
   ArrowDownLeft, ArrowUpRight, CircleHelp, FileText, Gamepad2, Gift, Globe, GraduationCap, Hash, History,
-  LogOut, Menu, Monitor, MoreHorizontal, Phone, Plus, Search, Server, UserRound, X,
+  LogOut, Menu, Monitor, MoreHorizontal, Phone, Plus, Search, Server, Truck, UserRound, X,
 } from "lucide-react";
 import { formatMoney } from "@/lib/geo";
 import type { WalletTxnView } from "@/lib/proxies/types";
@@ -35,7 +35,8 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/cv", label: "Tailor your CV", icon: FileText, match: (path) => path === "/cv" || path.startsWith("/cv/") },
       { href: "/services", label: "Onboarding", icon: Gift, match: (path) => path.startsWith("/services") },
-      { href: "/academy", label: "AI Training Master Class", icon: GraduationCap, match: (path) => path.startsWith("/academy") },
+      { href: "/academy", label: "AI Training Master Class", icon: GraduationCap, match: (path) => path === "/academy" || (path.startsWith("/academy/") && !path.startsWith("/academy/dispatch")) },
+      { href: "/academy/dispatch", label: "The Dispatch Bible", icon: Truck, match: (path) => path.startsWith("/academy/dispatch") },
     ],
   },
   {

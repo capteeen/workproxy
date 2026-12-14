@@ -12,8 +12,30 @@ import { decideProductPayment } from "@/lib/shop/decision";
 
 const NOTE_LIMIT = 240;
 
+const DEFAULT_CATALOG_SEED: Record<string, { kind: string; title: string; summary: string; amount: string; currency: string }> = {
+  "dispatch-bible": {
+    kind: "course",
+    title: "The Dispatch Bible",
+    summary: "11-chapter independent freight dispatching manual, chapter quizzes, and 60-minute certification exam. Chapter 1 is free to preview.",
+    amount: "20000.00",
+    currency: "NGN",
+  },
+};
+
 export async function loadProduct(productId: string) {
-  const product = await prisma.catalogProduct.findUnique({ where: { id: productId } });
+  let product = await prisma.catalogProduct.findUnique({ where: { id: productId } });
+  if (!product && DEFAULT_CATALOG_SEED[productId]) {
+    const seed = DEFAULT_CATALOG_SEED[productId];
+    try {
+      product = await prisma.catalogProduct.upsert({
+        where: { id: productId },
+        create: { id: productId, ...seed, active: true },
+        update: {},
+      });
+    } catch {
+      product = await prisma.catalogProduct.findUnique({ where: { id: productId } });
+    }
+  }
   if (!product || !product.active) throw new HttpError(404, "That product is not for sale.");
   return product;
 }
