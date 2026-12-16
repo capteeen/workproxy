@@ -103,7 +103,7 @@ export const OTHER_PLATFORMS = [
   "CrowdGen", "GoTranscript", "Hashlist", "HumanSignal", "iMerit", "Lionbridge", "Luel AI",
   "Meridial AI", "Mindrift", "OneForma", "Rise Data Labs", "RWS TrainAI", "Sigma AI",
   "Silencio AI", "Snorkel AI", "Surge AI", "TELUS Digital AI", "TesterWork", "Toloka AI",
-  "Turing", "Uber AI", "Verita AI", "Welocalize", "Scale AI", "Remotasks",
+  "Turing", "Uber AI", "Verita AI", "Welocalize", "Workada", "Scale AI", "Remotasks",
 ];
 
 export const PLATFORM_ROLES = [
