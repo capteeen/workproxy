@@ -34,7 +34,7 @@ const OFFERING_GROUPS = [
   {
     label: "CV Making & Onboarding",
     items: [
-      { href: "/cv", title: "Tailor your CV", subtitle: "ATS-clean AI resumes", icon: FileText, fresh: true, current: false },
+      { href: "/cv", title: "Tailor your CV", subtitle: "₦5,000 · +3 free CV credits", icon: FileText, fresh: true, current: false },
       { href: "/services", title: "Onboarding", subtitle: "Assessments and setup", icon: Sparkles, fresh: false, current: false },
       { href: "/academy", title: "AI Master Class", subtitle: "Class 01 is free", icon: GraduationCap, fresh: false, current: false },
     ],

@@ -14,7 +14,7 @@ const FALLBACK_OFFER: Record<string, { amount: string; currency: string; kind: s
   [CV_PRODUCT_ID]: {
     kind: "cv",
     title: "CV tailoring",
-    summary: "One tailored CV, as Word and PDF, after your details are confirmed.",
+    summary: "Tailored Word & PDF CVs — pay ₦5,000 now and get 3 free bonus CV credits (4 generations total).",
     amount: CV_PRICE_AMOUNT,
     currency: CV_PRICE_CURRENCY,
     syncAmount: true,

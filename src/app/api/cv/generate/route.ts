@@ -4,8 +4,8 @@ import { assembleCv } from "@/lib/cv/assemble";
 import { GenerationError, generateCopy } from "@/lib/cv/generate";
 import { NOT_CONFIGURED_MESSAGE, generationConfigured } from "@/lib/cv/models";
 import { currentUser } from "@/lib/access";
-import { hasAccess } from "@/lib/shop/access";
-import { CV_PRODUCT_ID } from "@/lib/cv/payment";
+import { getCvCreditSummary, recordCvCreditUsage } from "@/lib/cv/credits";
+import { chosenPlatformName } from "@/lib/cv/options";
 import { renderDocx } from "@/lib/cv/render-docx";
 import { renderPdf } from "@/lib/cv/render-pdf";
 import { parseRequest, requestProblems } from "@/lib/cv/schema";
@@ -24,9 +24,15 @@ export async function POST(req: Request) {
     if (!user) {
       return NextResponse.json({ error: "Sign in to generate a CV." }, { status: 401 });
     }
-    const owned = await hasAccess(user.id, CV_PRODUCT_ID);
-    if (!owned) {
+    const credits = await getCvCreditSummary(user.id);
+    if (!credits.owned) {
       return NextResponse.json({ error: "Buy CV tailoring before a CV can be generated." }, { status: 402 });
+    }
+    if (credits.remainingCredits <= 0) {
+      return NextResponse.json(
+        { error: `You have used all ${credits.totalCredits} CV credits on this account.` },
+        { status: 402 },
+      );
     }
     const body = await req.json();
     const input = parseRequest(body);
@@ -45,12 +51,30 @@ export async function POST(req: Request) {
       target ? renderDocx(target) : Promise.resolve(null),
       target ? renderPdf(target) : Promise.resolve(null),
     ]);
+    const targetLabel = input.mode === "platform"
+      ? chosenPlatformName(input.platform, input.otherPlatform)
+      : input.jobDescription.trim().split(/\r?\n/)[0]?.slice(0, 100) ?? "Job CV";
+    let updatedCredits = credits;
+    try {
+      updatedCredits = await recordCvCreditUsage(user.id, {
+        mode: input.mode,
+        target: targetLabel,
+        model,
+      });
+    } catch {
+      updatedCredits = {
+        ...credits,
+        usedCredits: credits.usedCredits + 1,
+        remainingCredits: Math.max(0, credits.remainingCredits - 1),
+      };
+    }
     return NextResponse.json({
       configured: true,
       model,
       flags: apply.flags,
       apply,
       target,
+      credits: updatedCredits,
       files: {
         docx: docx.toString("base64"),
         pdf: Buffer.from(pdf).toString("base64"),

@@ -3,7 +3,14 @@
 import { useEffect, useMemo, useState } from "react";
 import BuyProduct from "@/components/shop/BuyProduct";
 import { COURSE_CATEGORIES, COURSES } from "@/lib/cv/courses";
-import { CV_PRODUCT_ID } from "@/lib/cv/payment";
+import {
+  CV_PRICE_AMOUNT,
+  CV_PRICE_CURRENCY,
+  CV_PRODUCT_ID,
+  CV_PROMO_BONUS_CREDITS,
+  CV_TOTAL_CREDITS_PER_PURCHASE,
+  type CvCreditSummary,
+} from "@/lib/cv/payment";
 import { formatListPrice } from "@/lib/shop/compare-at";
 import { fieldById, FIELDS } from "@/lib/cv/fields";
 import { detectGaps, mergeGaps } from "@/lib/cv/gaps";
@@ -49,6 +56,7 @@ type Ready = {
   flags: { kind: string; detail: string }[];
   apply: RenderModel;
   target: RenderModel | null;
+  credits?: CvCreditSummary;
   files: { docx: string; pdf: string; targetDocx: string | null; targetPdf: string | null };
 };
 
@@ -114,6 +122,10 @@ type PaymentInfo = {
   productId: string;
   signedIn: boolean;
   owned: boolean;
+  totalCredits?: number;
+  usedCredits?: number;
+  remainingCredits?: number;
+  bonusCredits?: number;
 };
 
 export default function CvTool() {
@@ -252,6 +264,9 @@ export default function CvTool() {
     setStep(3);
   }
 
+  const totalCredits = payment?.totalCredits ?? (payment?.owned ? CV_TOTAL_CREDITS_PER_PURCHASE : 0);
+  const remainingCredits = payment?.remainingCredits ?? (payment?.owned ? totalCredits : 0);
+
   async function generate() {
     const problem = draftProblem();
     if (problem) {
@@ -260,6 +275,10 @@ export default function CvTool() {
     }
     if (!payment?.owned) {
       setError("Buy CV tailoring before a CV can be generated.");
+      return;
+    }
+    if (remainingCredits <= 0) {
+      setError(`You have used all ${totalCredits} CV credits on this account.`);
       return;
     }
     setBusy(true);
@@ -286,7 +305,18 @@ export default function CvTool() {
         setStep(4);
         return;
       }
-      setResult(payload as Ready);
+      const ready = payload as Ready;
+      if (ready.credits) {
+        setPayment((current) => current ? {
+          ...current,
+          owned: ready.credits!.owned,
+          totalCredits: ready.credits!.totalCredits,
+          usedCredits: ready.credits!.usedCredits,
+          remainingCredits: ready.credits!.remainingCredits,
+          bonusCredits: ready.credits!.bonusCredits,
+        } : current);
+      }
+      setResult(ready);
       setStep(4);
     } catch {
       setResult({ error: "The CV could not be generated." });
@@ -307,6 +337,34 @@ export default function CvTool() {
             The wording is shaped for a job, or for AI evaluation work.
           </p>
         </header>
+
+        {payment?.owned ? (
+          <div className="cv-promo-banner unlocked" role="status">
+            <div>
+              <span className="cv-promo-tag">PROMO UNLOCKED · +{CV_PROMO_BONUS_CREDITS} FREE CREDITS</span>
+              <strong style={{ marginTop: 6 }}>
+                You have {remainingCredits} of {totalCredits} CV {remainingCredits === 1 ? "credit" : "credits"} remaining
+              </strong>
+              <p className="cv-promo-sub">
+                Each generation uses 1 credit and downloads as both Word and PDF. Tailor separate versions for different AI platforms or job roles.
+              </p>
+            </div>
+            <span className="cv-promo-pill">{remainingCredits} / {totalCredits} credits left</span>
+          </div>
+        ) : (
+          <div className="cv-promo-banner" role="note">
+            <div>
+              <span className="cv-promo-tag">LIMITED-TIME LAUNCH PROMO</span>
+              <strong style={{ marginTop: 6 }}>
+                Pay {formatListPrice(CV_PRICE_AMOUNT, CV_PRICE_CURRENCY)} now and get {CV_PROMO_BONUS_CREDITS} FREE bonus CV credits ({CV_TOTAL_CREDITS_PER_PURCHASE} CVs total)
+              </strong>
+              <p className="cv-promo-sub">
+                Pay once today and generate up to {CV_TOTAL_CREDITS_PER_PURCHASE} tailored Word &amp; PDF CVs — ideal for applying across Outlier, Workada, DataAnnotation, Mercor, or job roles.
+              </p>
+            </div>
+            <span className="cv-promo-price">{formatListPrice(CV_PRICE_AMOUNT, CV_PRICE_CURRENCY)}</span>
+          </div>
+        )}
 
         {notice && configured === false && (
           <p className="cv-note" role="status">{notice}</p>
@@ -343,6 +401,8 @@ export default function CvTool() {
           <PaymentStep
             owned={Boolean(payment?.owned)}
             signedIn={Boolean(payment?.signedIn)}
+            remainingCredits={remainingCredits}
+            totalCredits={totalCredits}
             busy={busy}
             onBack={() => setStep(2)}
             onGenerate={generate}
@@ -351,7 +411,13 @@ export default function CvTool() {
         {step === 4 && (
           <ResultStep
             result={result}
+            remainingCredits={remainingCredits}
+            totalCredits={totalCredits}
             onBack={() => setStep(3)}
+            onTailorAnother={() => {
+              setError("");
+              setStep(2);
+            }}
           />
         )}
       </div>
@@ -994,10 +1060,12 @@ function QuestionsStep({
 }
 
 function PaymentStep({
-  owned, signedIn, busy, onBack, onGenerate,
+  owned, signedIn, remainingCredits, totalCredits, busy, onBack, onGenerate,
 }: {
   owned: boolean;
   signedIn: boolean;
+  remainingCredits: number;
+  totalCredits: number;
   busy: boolean;
   onBack: () => void;
   onGenerate: () => void;
@@ -1018,22 +1086,45 @@ function PaymentStep({
     };
   }, []);
 
+  const priceLabel = offer && offer.amount && offer.currency
+    ? formatListPrice(offer.amount, offer.currency)
+    : formatListPrice(CV_PRICE_AMOUNT, CV_PRICE_CURRENCY);
+  const canGenerate = owned && remainingCredits > 0;
+
   return (
     <section className="cv-card">
       <h2>Payment</h2>
+      <div className="cv-promo-card">
+        <span className="cv-promo-tag">LIMITED-TIME PROMO</span>
+        <div className="cv-promo-row">
+          <div>
+            <strong>Pay {priceLabel} now &amp; get {CV_PROMO_BONUS_CREDITS} FREE bonus CV credits</strong>
+            <p className="cv-promo-sub">
+              Includes your tailored CV plus {CV_PROMO_BONUS_CREDITS} free extra credits ({CV_TOTAL_CREDITS_PER_PURCHASE} tailored Word &amp; PDF CVs total) for different platforms or roles.
+            </p>
+          </div>
+          <span className="cv-promo-price">{priceLabel}</span>
+        </div>
+      </div>
       <p className="cv-lead">
-        Buy CV tailoring with your wallet or a card. The card page is hosted by Bachs. Generation stays locked until this account has access.
+        Pay from your wallet or by card (hosted by Bachs). Generation unlocks right after payment is confirmed.
       </p>
-      {offer && offer.amount && offer.currency && (
-        <p className="cv-lead">{offer.title} is {formatListPrice(offer.amount, offer.currency)}.</p>
-      )}
       {!signedIn && <p className="cv-lead">Sign in to pay. Your answers stay in this browser.</p>}
-      {owned && <p className="cv-ok" role="status">This account already has access.</p>}
-      <BuyProduct productId={CV_PRODUCT_ID} returnPath="/cv" />
+      {owned && remainingCredits > 0 && (
+        <p className="cv-ok" role="status">
+          Unlocked — you have <strong>{remainingCredits} of {totalCredits} CV {remainingCredits === 1 ? "credit" : "credits"} left</strong> (includes {CV_PROMO_BONUS_CREDITS} free promo credits).
+        </p>
+      )}
+      {owned && remainingCredits === 0 && (
+        <p className="cv-note" role="status">
+          You have used all {totalCredits} CV credits on this account.
+        </p>
+      )}
+      {!owned && <BuyProduct productId={CV_PRODUCT_ID} returnPath="/cv" />}
       <div className="cv-actions">
         <button type="button" className="btn btn-ghost" onClick={onBack}>Back</button>
-        <button type="button" className="btn btn-primary" disabled={busy || !owned} onClick={onGenerate}>
-          {busy ? "Generating…" : "Generate CV"}
+        <button type="button" className="btn btn-primary" disabled={busy || !canGenerate} onClick={onGenerate}>
+          {busy ? "Generating…" : canGenerate ? "Generate CV (1 credit)" : "Generate CV"}
         </button>
       </div>
     </section>
@@ -1042,10 +1133,16 @@ function PaymentStep({
 
 function ResultStep({
   result,
+  remainingCredits,
+  totalCredits,
   onBack,
+  onTailorAnother,
 }: {
   result: Ready | { configured: false; message: string } | { error: string } | null;
+  remainingCredits: number;
+  totalCredits: number;
   onBack: () => void;
+  onTailorAnother: () => void;
 }) {
   if (!result) {
     return (
@@ -1080,6 +1177,13 @@ function ResultStep({
     <section className="cv-card">
       <h2>Your CV</h2>
       <p className="cv-lead">Wording came from {ready.model}. A code check removed anything it flagged as invented. The download matches this preview.</p>
+      {totalCredits > 0 && (
+        <p className="cv-ok" role="status">
+          {remainingCredits > 0
+            ? `You have ${remainingCredits} of ${totalCredits} CV ${remainingCredits === 1 ? "credit" : "credits"} left — tailor another CV for a different platform or job role anytime.`
+            : `You have used all ${totalCredits} CV credits on this account.`}
+        </p>
+      )}
       {ready.flags.length === 0 ? (
         <p className="cv-ok">No invented employers, titles, dates, degrees, certificates, platforms, or numbers were flagged.</p>
       ) : (
@@ -1092,7 +1196,15 @@ function ResultStep({
         <button type="button" className="btn btn-secondary" onClick={() => download(ready.files.pdf, `${base}-CV.pdf`, "application/pdf")}>Download PDF</button>
       </div>
       <Paper model={ready.apply} />
-      <button type="button" className="btn btn-ghost" onClick={onBack}>Back to questions</button>
+      <div className="cv-actions">
+        {remainingCredits > 0 ? (
+          <button type="button" className="btn btn-secondary" onClick={onTailorAnother}>
+            Tailor another CV ({remainingCredits} {remainingCredits === 1 ? "credit" : "credits"} left)
+          </button>
+        ) : (
+          <button type="button" className="btn btn-ghost" onClick={onBack}>Back to payment</button>
+        )}
+      </div>
     </section>
   );
 }
@@ -1155,6 +1267,16 @@ function Style() {
       .cv-hero h1 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -0.04em; margin: 8px 0 10px; }
       .cv-hero p, .cv-lead { color: var(--text-secondary); }
       .cv-hero p { max-width: 680px; margin: 0; }
+      .cv-promo-banner { margin: 16px 0 4px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid #f59e0b; background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .cv-promo-banner.unlocked { border-color: #10b981; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); }
+      .cv-promo-card { padding: 16px 18px; border-radius: 14px; border: 1.5px solid #f59e0b; background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); display: flex; flex-direction: column; gap: 8px; }
+      .cv-promo-tag { display: inline-flex; align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #9a3412; background: #ffedd5; border: 1px solid #fdba74; padding: 3px 9px; border-radius: 999px; }
+      .cv-promo-banner.unlocked .cv-promo-tag { color: #065f46; background: #d1fae5; border-color: #6ee7b7; }
+      .cv-promo-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .cv-promo-row strong, .cv-promo-banner strong { color: #1c1917; font-size: 16px; display: block; }
+      .cv-promo-sub { margin: 4px 0 0; font-size: 14px; color: #57534e; max-width: 640px; }
+      .cv-promo-price { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: #9a3412; white-space: nowrap; }
+      .cv-promo-pill { font-weight: 700; font-size: 14px; color: #065f46; background: white; border: 1px solid #a7f3d0; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
       .cv-note, .cv-error, .cv-ok { border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
       .cv-note { background: #fff7ed; color: #9a3412; }
       .cv-error { background: #fef2f2; color: #991b1b; }

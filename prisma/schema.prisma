@@ -35,6 +35,7 @@ model User {
   academyLessonProgress AcademyLessonProgress[]
   academyQuizAttempts   AcademyQuizAttempt[]
   academyExamAttempts   AcademyExamAttempt[]
+  cvCreditUsages        CvCreditUsage[]
 }
 
 model WorkerApplication {
@@ -482,4 +483,18 @@ model AcademyExamAttempt {
   submittedAt   DateTime  @default(now())
 
   @@index([userId, submittedAt])
+}
+
+// Tracks completed CV generations against the paid CV tailoring credit pack
+// (1 included CV + 3 free promo bonus credits = 4 generations per purchase).
+model CvCreditUsage {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode      String
+  target    String   @default("")
+  model     String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
 }

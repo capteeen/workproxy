@@ -661,8 +661,8 @@ export default function HomePage() {
                   <Link href="/cv" className="lp-tool-card">
                     <div className="lp-tool-icon"><FileText size={20} /></div>
                     <h4>AI Evaluator CV Maker</h4>
-                    <p>Reframe real banking, teaching, healthcare, legal, or technical work into an ATS-clean AI evaluator CV without invented claims.</p>
-                    <span className="lp-tool-cta">Tailor your CV <ArrowRight size={14} /></span>
+                    <p>Reframe real banking, teaching, healthcare, legal, or technical work into an ATS-clean AI evaluator CV without invented claims. <strong>Promo:</strong> pay ₦5,000 now and get <strong>3 free bonus CV credits</strong> (4 CVs total).</p>
+                    <span className="lp-tool-cta">Tailor your CV · ₦5,000 <ArrowRight size={14} /></span>
                   </Link>
 
                   <Link href="/services" className="lp-tool-card">
