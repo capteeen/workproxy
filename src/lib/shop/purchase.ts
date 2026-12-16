@@ -9,10 +9,11 @@ import { createBachsCheckout } from "@/lib/billing/bachs";
 import { debitWallet } from "@/lib/wallet/service";
 import { hasAccess } from "@/lib/shop/access";
 import { decideProductPayment } from "@/lib/shop/decision";
+import { CV_PRICE_AMOUNT, CV_PRICE_CURRENCY, CV_PRODUCT_ID } from "@/lib/cv/payment";
 
 const NOTE_LIMIT = 240;
 
-const DEFAULT_CATALOG_SEED: Record<string, { kind: string; title: string; summary: string; amount: string; currency: string }> = {
+const DEFAULT_CATALOG_SEED: Record<string, { kind: string; title: string; summary: string; amount: string; currency: string; syncAmount?: boolean }> = {
   "dispatch-bible": {
     kind: "course",
     title: "The Dispatch Bible",
@@ -20,20 +21,45 @@ const DEFAULT_CATALOG_SEED: Record<string, { kind: string; title: string; summar
     amount: "20000.00",
     currency: "NGN",
   },
+  [CV_PRODUCT_ID]: {
+    kind: "cv",
+    title: "CV tailoring",
+    summary: "One tailored CV, as Word and PDF, after your details are confirmed.",
+    amount: CV_PRICE_AMOUNT,
+    currency: CV_PRICE_CURRENCY,
+    syncAmount: true,
+  },
 };
 
 export async function loadProduct(productId: string) {
   let product = await prisma.catalogProduct.findUnique({ where: { id: productId } });
-  if (!product && DEFAULT_CATALOG_SEED[productId]) {
-    const seed = DEFAULT_CATALOG_SEED[productId];
+  const seed = DEFAULT_CATALOG_SEED[productId];
+  if (!product && seed) {
     try {
       product = await prisma.catalogProduct.upsert({
         where: { id: productId },
-        create: { id: productId, ...seed, active: true },
+        create: {
+          id: productId,
+          kind: seed.kind,
+          title: seed.title,
+          summary: seed.summary,
+          amount: seed.amount,
+          currency: seed.currency,
+          active: true,
+        },
         update: {},
       });
     } catch {
       product = await prisma.catalogProduct.findUnique({ where: { id: productId } });
+    }
+  } else if (product && seed?.syncAmount && (product.amount !== seed.amount || product.currency !== seed.currency)) {
+    try {
+      product = await prisma.catalogProduct.update({
+        where: { id: productId },
+        data: { amount: seed.amount, currency: seed.currency },
+      });
+    } catch {
+      product = { ...product, amount: seed.amount, currency: seed.currency };
     }
   }
   if (!product || !product.active) throw new HttpError(404, "That product is not for sale.");

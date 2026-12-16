@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { MASTERCLASS_PRODUCT_ID } from "@/lib/academy/course";
+import { CV_PRICE_AMOUNT, CV_PRICE_CURRENCY, CV_PRODUCT_ID } from "@/lib/cv/payment";
 import { COMPARE_AT_PRICE, percentOff, priceOfferView } from "./compare-at";
 
 describe("compare-at prices", () => {
@@ -18,5 +19,14 @@ describe("compare-at prices", () => {
     assert.match(offer.label, /30,000/);
     assert.match(offer.compareLabel ?? "", /50,000/);
     assert.doesNotMatch(`${offer.label} ${offer.compareLabel}`, /250/);
+  });
+
+  it("prices CV tailoring at ₦5,000", () => {
+    assert.equal(CV_PRICE_AMOUNT, "5000.00");
+    assert.equal(CV_PRICE_CURRENCY, "NGN");
+    const offer = priceOfferView(CV_PRICE_AMOUNT, CV_PRICE_CURRENCY, CV_PRODUCT_ID);
+    assert.equal(offer.compareLabel, null);
+    assert.equal(offer.percent, null);
+    assert.match(offer.label, /5,000/);
   });
 });

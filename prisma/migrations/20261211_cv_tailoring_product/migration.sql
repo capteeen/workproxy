@@ -8,7 +8,7 @@ VALUES (
     'cv',
     'CV tailoring',
     'One tailored CV, as Word and PDF, after your details are confirmed.',
-    '250.00',
+    '5000.00',
     'NGN',
     true,
     CURRENT_TIMESTAMP

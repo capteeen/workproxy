@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import BuyProduct from "@/components/shop/BuyProduct";
 import { COURSE_CATEGORIES, COURSES } from "@/lib/cv/courses";
 import { CV_PRODUCT_ID } from "@/lib/cv/payment";
+import { formatListPrice } from "@/lib/shop/compare-at";
 import { fieldById, FIELDS } from "@/lib/cv/fields";
 import { detectGaps, mergeGaps } from "@/lib/cv/gaps";
 import { formatRange } from "@/lib/cv/format";
@@ -1023,7 +1024,9 @@ function PaymentStep({
       <p className="cv-lead">
         Buy CV tailoring with your wallet or a card. The card page is hosted by Bachs. Generation stays locked until this account has access.
       </p>
-      {offer && <p className="cv-lead">{offer.title} is {offer.amount} {offer.currency}.</p>}
+      {offer && offer.amount && offer.currency && (
+        <p className="cv-lead">{offer.title} is {formatListPrice(offer.amount, offer.currency)}.</p>
+      )}
       {!signedIn && <p className="cv-lead">Sign in to pay. Your answers stay in this browser.</p>}
       {owned && <p className="cv-ok" role="status">This account already has access.</p>}
       <BuyProduct productId={CV_PRODUCT_ID} returnPath="/cv" />
