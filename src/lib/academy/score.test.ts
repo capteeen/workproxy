@@ -343,4 +343,20 @@ describe("CV free provider resolution and thinking-tag JSON extraction", () => {
       else process.env.NVIDIA_NIM_API_KEY = prevNvidia;
     }
   });
+
+  it("resolves GEMINI_API_KEY to current non-deprecated Gemini models with fallback", () => {
+    const prevGemini = process.env.GEMINI_API_KEY;
+    try {
+      process.env.GEMINI_API_KEY = "AIza-test-token";
+      const backends = resolveCvBackends().filter((b) => b.label.startsWith("gemini"));
+      assert.ok(backends.length >= 2);
+      assert.equal(backends[0]?.model, "gemini-3.5-flash-lite");
+      assert.ok(backends.every((b) => b.model !== "gemini-2.5-flash"));
+      const last = backends[backends.length - 1];
+      assert.equal(last?.kind === "openai-compatible" ? last.allowCatalogFallback : false, true);
+    } finally {
+      if (prevGemini === undefined) delete process.env.GEMINI_API_KEY;
+      else process.env.GEMINI_API_KEY = prevGemini;
+    }
+  });
 });

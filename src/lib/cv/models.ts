@@ -48,7 +48,12 @@ export const CV_MODELS = {
     "google/gemma-3-12b-it",
   ],
   groq: ["llama-3.3-70b-versatile"],
-  gemini: ["gemini-2.5-flash"],
+  gemini: [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
+    "gemini-2.5-flash-lite",
+  ],
   openrouter: [
     "google/gemma-4-31b-it:free",
     "nvidia/nemotron-3.5-lightning:free",
@@ -109,13 +114,14 @@ export function resolveCvBackends(): ResolvedCvBackend[] {
   if (geminiKey) {
     const baseUrl = overrideBase ?? "https://generativelanguage.googleapis.com/v1beta/openai";
     const models = overrideModel ? [overrideModel] : CV_MODELS.gemini;
-    models.forEach((model) => {
+    models.forEach((model, idx) => {
       list.push({
         kind: "openai-compatible",
-        label: "gemini",
+        label: idx === 0 ? "gemini" : `gemini-${idx + 1}`,
         baseUrl,
         apiKey: geminiKey,
         model,
+        allowCatalogFallback: idx === models.length - 1,
       });
     });
   }

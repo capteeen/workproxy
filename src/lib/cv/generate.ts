@@ -34,7 +34,7 @@ const JSON_SCHEMA_INSTRUCTION = [
 ].join("\n");
 
 const NON_CHAT_MODEL_RE =
-  /embed|guard|safety|retriever|clip|detector|translate|pii|calibration|whisper|tts|rerank|moderation/i;
+  /embed|guard|safety|retriever|clip|detector|translate|pii|calibration|whisper|tts|rerank|moderation|image|imagen|video|veo|lyria|genie|live|transcribe|omni|banana|aqa|bison|gecko|robotics/i;
 
 export class GenerationError extends Error {
   status?: number;
@@ -111,7 +111,7 @@ async function discoverLiveChatModels(baseUrl: string, apiKey: string, alreadyTr
     if (!res.ok) return [];
     const body = (await res.json()) as { data?: Array<{ id?: string }> };
     const all = (body.data ?? [])
-      .map((item) => item.id ?? "")
+      .map((item) => (item.id ?? "").replace(/^models\//, ""))
       .filter((id) => id.length > 0 && !alreadyTried.has(id) && !NON_CHAT_MODEL_RE.test(id));
     if (baseUrl.includes("openrouter.ai")) {
       return all.filter((id) => id.endsWith(":free")).slice(0, 2);
@@ -135,6 +135,7 @@ async function runOpenAiCompatible(
   prompt: string,
 ): Promise<ModelCopy> {
   const endpoint = `${backend.baseUrl.replace(/\/+$/, "")}/chat/completions`;
+  const isGemini = backend.baseUrl.includes("generativelanguage.googleapis.com");
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     Authorization: `Bearer ${backend.apiKey}`,
@@ -144,6 +145,20 @@ async function runOpenAiCompatible(
     headers["X-Title"] = "Work Proxy CV Maker";
   }
 
+  const requestBody: Record<string, unknown> = {
+    model: backend.model,
+    temperature: 0.2,
+    max_tokens: isGemini ? 8192 : 4096,
+    messages: [
+      { role: "system", content: `${SYSTEM_PROMPT}\n\n${JSON_SCHEMA_INSTRUCTION}` },
+      { role: "user", content: prompt },
+    ],
+  };
+  if (isGemini) {
+    requestBody.reasoning_effort = "low";
+    requestBody.response_format = { type: "json_object" };
+  }
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 28_000);
   try {
@@ -151,15 +166,7 @@ async function runOpenAiCompatible(
       method: "POST",
       headers,
       signal: controller.signal,
-      body: JSON.stringify({
-        model: backend.model,
-        temperature: 0.2,
-        max_tokens: 4096,
-        messages: [
-          { role: "system", content: `${SYSTEM_PROMPT}\n\n${JSON_SCHEMA_INSTRUCTION}` },
-          { role: "user", content: prompt },
-        ],
-      }),
+      body: JSON.stringify(requestBody),
     });
 
     if (!response.ok) {
