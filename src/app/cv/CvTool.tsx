@@ -290,18 +290,18 @@ export default function CvTool() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(toRequest(draft)),
       });
-      const payload = await response.json();
+      const payload = await response.json().catch(() => null);
       if (response.status === 401 || response.status === 402) {
-        setError(payload.error || "Buy CV tailoring before a CV can be generated.");
+        setError(payload?.error || "Sign in and check your CV credits before generating.");
         return;
       }
-      if (response.status === 503 && payload.configured === false) {
+      if (response.status === 503 && payload?.configured === false) {
         setResult({ configured: false, message: payload.message });
         setStep(4);
         return;
       }
-      if (!response.ok) {
-        setResult({ error: payload.error || "The CV could not be generated." });
+      if (!response.ok || !payload) {
+        setResult({ error: payload?.error || "The CV service did not respond. Your form is still here. Check your credits before trying again." });
         setStep(4);
         return;
       }
