@@ -45,11 +45,28 @@ export class GenerationError extends Error {
   }
 }
 
-function safeMessage(error: unknown): string {
-  const text = error instanceof Error ? error.message : "Generation failed";
-  return text
-    .replace(/(?:sk|nvapi|gsk|AIza)[a-zA-Z0-9_-]+/g, "[key]")
-    .slice(0, 300);
+// Keep AI calls below the 60s route limit so there is time to render both files
+// and record the credit after a successful generation.
+const GENERATION_BUDGET_MS = 40_000;
+const MODEL_TIMEOUT_MS = 15_000;
+const CATALOG_TIMEOUT_MS = 4_000;
+
+export const CV_AI_UNAVAILABLE = "The CV writing service is temporarily unavailable. Your CV credit was not used. Please try again.";
+
+function providerFor(backend: ResolvedCvBackend): string {
+  return backend.label.replace(/-\d+$/, "");
+}
+
+function preferProviderFallbacks(backends: ResolvedCvBackend[]): ResolvedCvBackend[] {
+  const seen = new Set<string>();
+  const first: ResolvedCvBackend[] = [];
+  const alternatives: ResolvedCvBackend[] = [];
+  for (const backend of backends) {
+    const provider = providerFor(backend);
+    (seen.has(provider) ? alternatives : first).push(backend);
+    seen.add(provider);
+  }
+  return [...first, ...alternatives];
 }
 
 /** Strips <think>...</think> blocks and markdown code fences, then extracts the JSON object. */
@@ -99,14 +116,17 @@ export function extractModelJson(rawText: string): ModelCopy {
   return copySchema.parse(normalized);
 }
 
-async function discoverLiveChatModels(baseUrl: string, apiKey: string, alreadyTried: Set<string>): Promise<string[]> {
+async function discoverLiveChatModels(
+  baseUrl: string,
+  apiKey: string,
+  alreadyTried: Set<string>,
+  signal: AbortSignal,
+): Promise<string[]> {
   const url = `${baseUrl.replace(/\/+$/, "")}/models`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8_000);
   try {
     const res = await fetch(url, {
       headers: { Authorization: `Bearer ${apiKey}` },
-      signal: controller.signal,
+      signal,
     });
     if (!res.ok) return [];
     const body = (await res.json()) as { data?: Array<{ id?: string }> };
@@ -125,14 +145,13 @@ async function discoverLiveChatModels(baseUrl: string, apiKey: string, alreadyTr
     return scored.slice(0, 2);
   } catch {
     return [];
-  } finally {
-    clearTimeout(timer);
   }
 }
 
 async function runOpenAiCompatible(
   backend: Extract<ResolvedCvBackend, { kind: "openai-compatible" }>,
   prompt: string,
+  signal: AbortSignal,
 ): Promise<ModelCopy> {
   const endpoint = `${backend.baseUrl.replace(/\/+$/, "")}/chat/completions`;
   const isGemini = backend.baseUrl.includes("generativelanguage.googleapis.com");
@@ -159,38 +178,33 @@ async function runOpenAiCompatible(
     requestBody.response_format = { type: "json_object" };
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 28_000);
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers,
-      signal: controller.signal,
-      body: JSON.stringify(requestBody),
-    });
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers,
+    signal,
+    body: JSON.stringify(requestBody),
+  });
 
-    if (!response.ok) {
-      const detail = await response.text().catch(() => "");
-      throw new GenerationError(`${backend.label} (${backend.model}) HTTP ${response.status}: ${detail.slice(0, 140)}`, response.status);
-    }
-
-    const payload = (await response.json()) as {
-      choices?: Array<{ message?: { content?: string | null; reasoning_content?: string | null } }>;
-    };
-    const msg = payload.choices?.[0]?.message;
-    const content = msg?.content || msg?.reasoning_content;
-    if (!content || typeof content !== "string") {
-      throw new GenerationError(`${backend.label} (${backend.model}) returned an empty completion.`);
-    }
-    return extractModelJson(content);
-  } finally {
-    clearTimeout(timeout);
+  if (!response.ok) {
+    // Do not read or forward upstream error bodies; they may echo sensitive input.
+    void response.body?.cancel().catch(() => undefined);
+    throw new GenerationError("Provider rejected the generation request.", response.status);
   }
+
+  const payload = (await response.json()) as {
+    choices?: Array<{ message?: { content?: string | null } }>;
+  };
+  const content = payload.choices?.[0]?.message?.content;
+  if (!content || typeof content !== "string") {
+    throw new GenerationError("Provider returned no final answer.");
+  }
+  return extractModelJson(content);
 }
 
 async function runAnthropic(
   backend: Extract<ResolvedCvBackend, { kind: "anthropic" }>,
   prompt: string,
+  signal: AbortSignal,
 ): Promise<ModelCopy> {
   const client = createAnthropic({
     apiKey: backend.apiKey,
@@ -202,59 +216,72 @@ async function runAnthropic(
     prompt,
     temperature: 0.2,
     maxOutputTokens: 3500,
-    maxRetries: 1,
+    maxRetries: 0,
+    abortSignal: signal,
     output: Output.object({ schema: copySchema }),
   });
   if (!result.output) throw new GenerationError("The model returned no CV.");
   return result.output;
 }
 
-export async function generateCopy(input: CvRequest): Promise<{ copy: ModelCopy; model: string }> {
-  const backends = resolveCvBackends();
-  if (!backends.length) {
-    throw new GenerationError("CV generation is not configured yet.");
-  }
+export async function generateCopy(
+  input: CvRequest,
+  { backends = resolveCvBackends(), budgetMs = GENERATION_BUDGET_MS } = {},
+): Promise<{ copy: ModelCopy; model: string }> {
+  if (!backends.length) throw new GenerationError(CV_AI_UNAVAILABLE);
 
   const prompt = buildPrompt(input);
-  const errors: string[] = [];
-  const triedModels = new Set<string>();
-  let sawGoneOrNotFound = false;
+  const deadline = AbortSignal.timeout(budgetMs);
+  const attempts: { provider: string; outcome: number | string }[] = [];
+  const tried = new Map<string, Set<string>>();
+  const unavailableModels = new Set<string>();
+  const unauthorizedProviders = new Set<string>();
 
-  for (const backend of backends) {
-    triedModels.add(backend.model);
+  async function attempt(backend: ResolvedCvBackend, provider: string): Promise<ModelCopy | null> {
+    if (deadline.aborted) return null;
+    const signal = AbortSignal.any([deadline, AbortSignal.timeout(MODEL_TIMEOUT_MS)]);
     try {
-      const copy = backend.kind === "anthropic"
-        ? await runAnthropic(backend, prompt)
-        : await runOpenAiCompatible(backend, prompt);
-      return { copy, model: `${backend.label}:${backend.model}` };
+      return backend.kind === "anthropic"
+        ? await runAnthropic(backend, prompt, signal)
+        : await runOpenAiCompatible(backend, prompt, signal);
     } catch (error) {
-      if (error instanceof GenerationError && (error.status === 404 || error.status === 410)) {
-        sawGoneOrNotFound = true;
-      }
-      errors.push(safeMessage(error));
+      const status = error instanceof GenerationError
+        ? error.status
+        : (error as { statusCode?: unknown } | null)?.statusCode;
+      if (status === 401 || status === 403) unauthorizedProviders.add(provider);
+      if (status === 404 || status === 410) unavailableModels.add(provider);
+      attempts.push({ provider, outcome: signal.aborted ? "timeout" : typeof status === "number" ? status : "invalid-response-or-network" });
+      return null;
+    }
+  }
 
-      // If all preset models for this provider hit 404/410 (e.g., future catalog rotation), auto-discover live chat models from /models
-      if (
-        backend.kind === "openai-compatible" &&
-        backend.allowCatalogFallback &&
-        sawGoneOrNotFound
-      ) {
-        const discovered = await discoverLiveChatModels(backend.baseUrl, backend.apiKey, triedModels);
-        for (const liveModel of discovered) {
-          triedModels.add(liveModel);
-          try {
-            const copy = await runOpenAiCompatible(
-              { ...backend, label: `${backend.label}-auto`, model: liveModel, allowCatalogFallback: false },
-              prompt,
-            );
-            return { copy, model: `${backend.label}:${liveModel}` };
-          } catch (innerError) {
-            errors.push(safeMessage(innerError));
-          }
-        }
+  for (const backend of preferProviderFallbacks(backends)) {
+    if (deadline.aborted) break;
+    const provider = providerFor(backend);
+    if (unauthorizedProviders.has(provider)) continue;
+    const providerModels = tried.get(provider) ?? new Set<string>();
+    tried.set(provider, providerModels);
+    providerModels.add(backend.model);
+    const copy = await attempt(backend, provider);
+    if (copy) return { copy, model: `${backend.label}:${backend.model}` };
+
+    if (
+      backend.kind === "openai-compatible" &&
+      backend.allowCatalogFallback &&
+      unavailableModels.has(provider) &&
+      !unauthorizedProviders.has(provider) &&
+      !deadline.aborted
+    ) {
+      const catalogSignal = AbortSignal.any([deadline, AbortSignal.timeout(CATALOG_TIMEOUT_MS)]);
+      const discovered = await discoverLiveChatModels(backend.baseUrl, backend.apiKey, providerModels, catalogSignal);
+      for (const model of new Set(discovered)) {
+        if (deadline.aborted || unauthorizedProviders.has(provider)) break;
+        const discoveredCopy = await attempt({ ...backend, model }, provider);
+        if (discoveredCopy) return { copy: discoveredCopy, model: `${provider}:${model}` };
       }
     }
   }
 
-  throw new GenerationError(`Generation failed. Nothing was invented in its place. ${errors.join(" | ")}`);
+  console.warn("CV generation providers failed", { timedOut: deadline.aborted, attempts });
+  throw new GenerationError(CV_AI_UNAVAILABLE);
 }
