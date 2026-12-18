@@ -87,7 +87,7 @@ export function DispatchPreviewUpsell({
           </li>
           <li>
             <CheckCircle2 size={17} />
-            <span><b>All {dispatchCourse.modules.length} Chapters (2026 Edition):</b> USD earnings roadmap, 49 CFR § 371.2 law, 10 trailer specs, DAT/Truckstop vetting, RPM/deadhead math, 10-step workflow, HOS clock, scripts, crisis playbooks &amp; Nigeria-to-USA ops.</span>
+            <span><b>All {dispatchCourse.modules.length} Chapters (2026 Edition):</b> USD earnings roadmap, 49 CFR § 371.2 law, trailer and niche specs, DAT/Truckstop and Amazon Relay, RPM and break-even math, booking SOP, HOS and the 80,000 lb check, call scripts, detention and layover, freight regions, crisis playbooks, and Nigeria-to-USA ops.</span>
           </li>
           <li>
             <CheckCircle2 size={17} />

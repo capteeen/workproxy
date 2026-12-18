@@ -209,7 +209,7 @@ export default async function AcademyPage() {
                 {DISPATCH_COURSE_NAME}: Independent Freight Dispatching
               </h2>
               <p className={styles.sub}>
-                {dispatchCourse.modules.length} chapters — starting with a free breakdown of how Nigerians earn $2,000–$10,000+/month dispatching US trucks remotely, followed by trailer specs, All-In RPM math, FMCSA compliance, broker scripts, crisis playbooks, Nigeria-to-USA VoIP/USD banking, and a {dispatchCourse.finalExam.timeLimitMinutes}-minute Certification Exam.
+                {dispatchCourse.modules.length} chapters — starting with a free breakdown of how Nigerians earn $2,000–$10,000+/month dispatching US trucks remotely, followed by trailer specs, All-In RPM math, FMCSA compliance, broker-call playbooks, detention and region strategy, owner-operator break-even, Nigeria-to-USA VoIP/USD banking, and a {dispatchCourse.finalExam.timeLimitMinutes}-minute Certification Exam.
               </p>
               <div className={styles.spotlightActions}>
                 <Link href={DISPATCH_HOME} className="wp-btn wp-btn-primary">

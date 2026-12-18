@@ -1,3 +1,8 @@
+import { dispatchCourse } from "@/lib/dispatch/course";
+
+const DISPATCH_CHAPTERS = dispatchCourse.modules.length;
+const DISPATCH_QUIZ_ITEMS = dispatchCourse.modules.reduce((sum, item) => sum + item.quiz.questions.length, 0);
+
 export interface EditorialBlogPost {
   id: string;
   slug: string;
@@ -63,12 +68,12 @@ If you want to stop guessing and follow a real, beginner-to-pro operational manu
 
 Inside **The Dispatch Bible**, you get:
 
-- **12 Structured Field Chapters** covering everything from USD/Naira fleet math and federal compliance boundaries to all 10 commercial trailer specs, DAT/Truckstop load boards, All-In RPM math, the 10-step daily workflow, and FMCSA Hours-of-Service rules.
-- **Word-for-Word Negotiation Scripts & Templates:** Proven broker call scripts, objection-handling responses, carrier outreach emails, and 8 emergency playbooks for breakdowns, detention, TONU, and OS&D claims.
+- **${DISPATCH_CHAPTERS} Structured Field Chapters** covering everything from USD/Naira fleet math and federal compliance boundaries to trailer niches, DAT/Truckstop and Amazon Relay, All-In RPM math, the booking SOP, FMCSA Hours-of-Service and the 80,000 lb gross check, broker-call scripts, detention and layover, freight regions, owner-operator break-even, and Nigeria-to-USA operations.
+- **Word-for-Word Negotiation Scripts & Templates:** Broker call simulations, a terminology glossary, objection handling, carrier outreach emails, and 8 emergency playbooks for breakdowns, detention, TONU, and OS&D claims.
 - **Complete Nigeria-to-USA Setup Guide:** Tested +1 US VoIP phone options, virtual USD ACH collection (Grey, Raenest, Payoneer), WAT-to-EST shift mapping, power/ISP redundancy, and remote US LLC formation.
-- **60 Interactive Chapter Quiz Questions & a 60-Minute Certification Exam** featuring interactive Rate Confirmation and ELD visual inspection labs so you prove you are ready before calling a single real broker.
+- **${DISPATCH_QUIZ_ITEMS} Interactive Chapter Quiz Questions & a 60-Minute Certification Exam** featuring interactive Rate Confirmation and ELD visual inspection labs so you prove you are ready before calling a single real broker.
 
-> **Launch Discount:** Unlock lifetime access to all 12 chapters, quizzes, scripts, and the 60-minute Certification Exam for **₦20,000** (regular price **₦30,000 — save 33%**).
+> **Launch Discount:** Unlock lifetime access to all ${DISPATCH_CHAPTERS} chapters, quizzes, scripts, and the 60-minute Certification Exam for **₦20,000** (regular price **₦30,000 — save 33%**).
 
 Not sure yet? **[Read Chapter 01 completely free here](/academy/dispatch/earning-usd-from-nigeria-benefits-and-income-potential)** — no login or payment required — and see the full Nigerian USD/Naira earning breakdown for yourself before you decide.
 
@@ -84,7 +89,7 @@ No. Only licensed freight brokers need a $75,000 BMC-84 surety bond. The Dispatc
 Yes. Chapter 01 (the full Nigerian USD income breakdown, benefits, worked pitch case study, and chapter quiz) is 100% free to read without an account at [/academy/dispatch](/academy/dispatch).
 
 ### How much does The Dispatch Bible cost?
-During launch, lifetime access to all 12 chapters, scripts, playbooks, quizzes, and the 60-minute Certification Exam is **₦20,000** (33% off the regular ₦30,000 price), payable via your Work Proxy Wallet or card.
+During launch, lifetime access to all ${DISPATCH_CHAPTERS} chapters, scripts, playbooks, quizzes, and the 60-minute Certification Exam is **₦20,000** (33% off the regular ₦30,000 price), payable via your Work Proxy Wallet or card.
 `;
 
 export const EDITORIAL_BLOG_POSTS: EditorialBlogPost[] = [

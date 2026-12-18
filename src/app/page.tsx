@@ -1,4 +1,8 @@
 import { AI_TRAINING_COVER, DISPATCH_BIBLE_COVER } from "@/lib/academy/covers";
+import { dispatchCourse } from "@/lib/dispatch/course";
+
+const DISPATCH_CHAPTERS = dispatchCourse.modules.length;
+const DISPATCH_QUIZ_ITEMS = dispatchCourse.modules.reduce((sum, item) => sum + item.quiz.questions.length, 0);
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -177,7 +181,7 @@ export default function HomePage() {
                   <div className="lp-hero-dispatch-meta">
                     <span className="lp-tag lp-tag-green">New Launch · 33% Off</span>
                     <span>
-                      <strong>The Dispatch Bible (12 Chapters + 60-Min Exam):</strong> Learn how Nigerians earn $520/week per US truck in daytime WAT hours.{" "}
+                      <strong>The Dispatch Bible ({DISPATCH_CHAPTERS} Chapters + 60-Min Exam):</strong> Learn how Nigerians earn $520/week per US truck in daytime WAT hours.{" "}
                       <strong>₦20,000</strong> <s>₦30,000</s>.
                     </span>
                   </div>
@@ -306,7 +310,7 @@ export default function HomePage() {
                     Read Chapter 01 Free <ArrowRight size={16} />
                   </Link>
                   <Link href="/academy/dispatch#buy" className="lp-btn lp-btn-light">
-                    Unlock All 12 Chapters (₦20,000)
+                    Unlock All {DISPATCH_CHAPTERS} Chapters (₦20,000)
                   </Link>
                   <Link href="/blog/how-nigerians-earn-usd-weekly-us-freight-dispatching" className="lp-btn lp-btn-outline-dark">
                     Read the Blog Breakdown
@@ -333,8 +337,8 @@ export default function HomePage() {
                       loading="lazy"
                     />
                     <div>
-                      <strong>12-Chapter Field Manual</strong>
-                      <span>60 chapter quiz items &amp; scripts</span>
+                      <strong>{DISPATCH_CHAPTERS}-Chapter Field Manual</strong>
+                      <span>{DISPATCH_QUIZ_ITEMS} chapter quiz items &amp; scripts</span>
                     </div>
                   </Link>
                   <Link href="/academy/dispatch/exam" className="lp-dispatch-mini-card">
@@ -525,7 +529,7 @@ export default function HomePage() {
               <div className="lp-academy-copy">
                 <div className="lp-badge-row">
                   <span className="lp-tag lp-tag-green">
-                    <Truck size={14} /> New Launch · 12 Chapters + 60-Min Exam
+                    <Truck size={14} /> New Launch · {DISPATCH_CHAPTERS} Chapters + 60-Min Exam
                   </span>
                   <span className="lp-tag lp-tag-blue">Chapter 01 Free Preview</span>
                 </div>
@@ -543,7 +547,7 @@ export default function HomePage() {
                     Read Chapter 01 Free <ArrowRight size={15} />
                   </Link>
                   <Link href="/academy/dispatch" className="lp-btn lp-btn-ink">
-                    Explore 12 Chapters
+                    Explore {DISPATCH_CHAPTERS} Chapters
                   </Link>
                   <Link href="/academy/dispatch/exam" className="lp-btn lp-btn-paper">
                     Preview 60-Min Exam

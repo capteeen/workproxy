@@ -29,7 +29,7 @@ export function getDispatchModule(slug: string): CourseModule | undefined {
   return bySlug.get(slug);
 }
 
-/** Chapter 1 is the free preview. Chapters 2–11 require a paid purchase. */
+/** Chapter 1 is the free preview. Every later chapter requires a paid purchase. */
 export function isDispatchPreviewLesson(slug: string): boolean {
   return getDispatchModule(slug)?.number === 1;
 }

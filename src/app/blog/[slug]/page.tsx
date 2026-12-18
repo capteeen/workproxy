@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
 import { getEditorialPost, mergeWithEditorialPosts } from "@/lib/blog/editorial";
+import { dispatchCourse } from "@/lib/dispatch/course";
 import { ArrowLeft, Calendar, Clock, ArrowRight, BookOpen, Sparkles, CheckCircle2 } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -203,7 +204,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <h2 className="bp-promo-title">Ready to get the complete Freight Dispatching playbook?</h2>
                 <p className="bp-promo-sub">
                   Stop piecing together half-baked YouTube clips. <strong>The Dispatch Bible (2026 Edition)</strong>{" "}
-                  gives you all 12 field chapters, 60 quiz questions, broker phone scripts, Nigeria-to-USA VoIP &amp; USD banking setup, and a 60-minute Certification Exam.
+                  gives you all {dispatchCourse.modules.length} field chapters, {dispatchCourse.modules.reduce((sum, item) => sum + item.quiz.questions.length, 0)} quiz questions, broker phone scripts, Nigeria-to-USA VoIP &amp; USD banking setup, and a 60-minute Certification Exam.
                 </p>
                 <ul className="bp-promo-list">
                   <li><CheckCircle2 size={16} /> Chapter 01 (Nigerian USD &amp; Naira income breakdown) is 100% free to preview</li>
