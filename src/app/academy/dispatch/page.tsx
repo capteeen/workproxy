@@ -141,7 +141,7 @@ export default async function DispatchBiblePage() {
                 {...DISPATCH_BIBLE_COVER}
                 alt=""
                 className={styles.courseHeroCover}
-                sizes="(min-width: 1150px) 480px, (min-width: 880px) 42vw, 94vw"
+                unoptimized
                 loading="eager"
                 fetchPriority="high"
               />

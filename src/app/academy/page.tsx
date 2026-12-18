@@ -144,7 +144,7 @@ export default async function AcademyPage() {
                 {...AI_TRAINING_COVER}
                 alt=""
                 className={styles.courseHeroCover}
-                sizes="(min-width: 1150px) 480px, (min-width: 880px) 42vw, 94vw"
+                unoptimized
                 loading="eager"
                 fetchPriority="high"
               />
@@ -224,7 +224,7 @@ export default async function AcademyPage() {
               <Image
                 {...DISPATCH_BIBLE_COVER}
                 alt=""
-                sizes="(min-width: 900px) 340px, 94vw"
+                unoptimized
               />
               <span>Chapter 01 Free · Unlock all {dispatchCourse.modules.length} chapters for ₦20,000 →</span>
             </Link>
