@@ -1,3 +1,4 @@
+import { AI_TRAINING_COVER, DISPATCH_BIBLE_COVER } from "@/lib/academy/covers";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -327,10 +328,8 @@ export default function HomePage() {
                 <div className="lp-dispatch-visual-row">
                   <Link href="/academy/dispatch" className="lp-dispatch-mini-card">
                     <img
-                      src="/academy/images/dispatch_cover.jpg"
-                      alt="The Dispatch Bible 2026 Edition cover"
-                      width={1344}
-                      height={756}
+                      {...DISPATCH_BIBLE_COVER}
+                      alt=""
                       loading="lazy"
                     />
                     <div>
@@ -553,15 +552,9 @@ export default function HomePage() {
               </div>
 
               <div className="lp-academy-shots">
-                <figure className="lp-shot-main">
-                  <img
-                    src="/academy/images/dispatch_nigeria_us.jpg"
-                    alt="Remote cross-border Nigeria-to-USA freight dispatch operations tech stack"
-                    width={1344}
-                    height={756}
-                    loading="lazy"
-                  />
-                  <figcaption>Nigeria-to-USA VoIP, load boards &amp; weekly USD ACH payouts</figcaption>
+                <figure className="lp-shot-main lp-course-cover">
+                  <img {...DISPATCH_BIBLE_COVER} alt="" loading="lazy" decoding="async" />
+                  <figcaption>Book loads, negotiate rates, and manage pickups and deliveries.</figcaption>
                 </figure>
                 <figure className="lp-shot-sub">
                   <img
@@ -605,15 +598,9 @@ export default function HomePage() {
               </div>
 
               <div className="lp-academy-shots">
-                <figure className="lp-shot-main">
-                  <img
-                    src="/academy/images/ex_m16_perception_boxes.jpg"
-                    alt="Robotics perception bounding box annotation lesson from Work Proxy Academy"
-                    width={1600}
-                    height={873}
-                    loading="lazy"
-                  />
-                  <figcaption>Robotics &amp; multimodal perception exercises</figcaption>
+                <figure className="lp-shot-main lp-course-cover">
+                  <img {...AI_TRAINING_COVER} alt="" loading="lazy" decoding="async" />
+                  <figcaption>Practice annotation, AI response comparison, and rubric grading.</figcaption>
                 </figure>
                 <figure className="lp-shot-sub">
                   <img
@@ -1792,6 +1779,10 @@ export default function HomePage() {
           height: 165px;
           object-fit: cover;
           border-radius: 9px;
+        }
+        .lp-course-cover img {
+          height: auto;
+          aspect-ratio: 16 / 9;
         }
         .lp-shot-main figcaption,
         .lp-shot-sub figcaption {

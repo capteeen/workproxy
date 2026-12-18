@@ -1934,3 +1934,31 @@ a.moduleCard:hover {
   }
 }
 
+
+.courseHero {
+  display: grid;
+  gap: clamp(18px, 3vw, 36px);
+  align-items: center;
+}
+
+.courseIntro {
+  min-width: 0;
+}
+
+.courseHeroCover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #091c22;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 880px) {
+  .courseHero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+}
