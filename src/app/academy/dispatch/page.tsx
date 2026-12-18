@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -19,6 +20,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import styles from "@/components/academy/academy.module.css";
+import { DISPATCH_BIBLE_COVER, courseShareImage } from "@/lib/academy/covers";
 import { hasAccess } from "@/lib/shop/access";
 import { loadCatalogOffer } from "@/lib/shop/catalog-price";
 import { TRAINER_HOME } from "@/lib/academy/course";
@@ -43,8 +45,8 @@ const description =
 export const metadata: Metadata = {
   title: DISPATCH_COURSE_NAME,
   description,
-  openGraph: { title: DISPATCH_COURSE_NAME, description },
-  twitter: { title: DISPATCH_COURSE_NAME, description },
+  openGraph: { title: DISPATCH_COURSE_NAME, description, images: [courseShareImage(DISPATCH_BIBLE_COVER)] },
+  twitter: { card: "summary_large_image", title: DISPATCH_COURSE_NAME, description, images: [courseShareImage(DISPATCH_BIBLE_COVER)] },
 };
 
 const TRACK_SHOWCASE = [
@@ -96,41 +98,53 @@ export default async function DispatchBiblePage() {
       <header className={styles.hero}>
         <div className={styles.heroInner}>
           <div>
-            <Link href={TRAINER_HOME} className={styles.back}>
-              <ArrowLeft size={15} /> Work Proxy Academy
-            </Link>
-            <Heading
-              title={DISPATCH_COURSE_NAME}
-              lede="The Complete Beginner-to-Pro Field Manual for Independent Freight Dispatching (2026 Edition) — step-by-step operations, rate math, FMCSA compliance, word-for-word negotiation scripts, Nigeria-to-USA setup, chapter quizzes, and a 60-minute certification exam."
-              eyebrow={
-                <>
-                  <PriceOffer offer={offer} size="sm" />
-                  <span className="badge badge-green">Chapter 01 Free Preview</span>
-                  <span className="badge badge-blue">{dispatchCourse.modules.length} Chapters + Certification Exam</span>
-                </>
-              }
-            />
-            <div className={styles.actions}>
-              {owned ? (
-                <>
-                  <Button href="#chapters">Continue chapters</Button>
-                  <Button href={DISPATCH_EXAM} variant={examUnlocked ? "dark" : "ghost"}>
-                    {examUnlocked ? "Take Certification Exam" : `Certification Exam (${doneCount}/${dispatchCourse.modules.length} done)`}
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button href={dispatchLessonPath(previewModule.slug)}>
-                    Start Free Chapter 01
-                  </Button>
-                  <Button href="#buy" variant="dark">
-                    Unlock All {dispatchCourse.modules.length} Chapters (₦20,000)
-                  </Button>
-                  <Button href="#chapters" variant="ghost">
-                    See full table of contents
-                  </Button>
-                </>
-              )}
+            <div className={styles.courseHero}>
+              <div className={styles.courseIntro}>
+                <Link href={TRAINER_HOME} className={styles.back}>
+                  <ArrowLeft size={15} /> Work Proxy Academy
+                </Link>
+                <Heading
+                  title={DISPATCH_COURSE_NAME}
+                  lede="Learn how to book U.S. freight from a remote dispatch desk: price a lane, negotiate with brokers, and manage a load from pickup to delivery."
+                  eyebrow={
+                    <>
+                      <PriceOffer offer={offer} size="sm" />
+                      <span className="badge badge-green">Chapter 01 Free Preview</span>
+                      <span className="badge badge-blue">{dispatchCourse.modules.length} Chapters + Certification Exam</span>
+                    </>
+                  }
+                />
+                <div className={styles.actions}>
+                  {owned ? (
+                    <>
+                      <Button href="#chapters">Continue chapters</Button>
+                      <Button href={DISPATCH_EXAM} variant={examUnlocked ? "dark" : "ghost"}>
+                        {examUnlocked ? "Take Certification Exam" : `Certification Exam (${doneCount}/${dispatchCourse.modules.length} done)`}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button href={dispatchLessonPath(previewModule.slug)}>
+                        Start Free Chapter 01
+                      </Button>
+                      <Button href="#buy" variant="dark">
+                        Unlock All {dispatchCourse.modules.length} Chapters (₦20,000)
+                      </Button>
+                      <Button href="#chapters" variant="ghost">
+                        See full table of contents
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
+              <Image
+                {...DISPATCH_BIBLE_COVER}
+                alt=""
+                className={styles.courseHeroCover}
+                sizes="(min-width: 1150px) 480px, (min-width: 880px) 42vw, 94vw"
+                loading="eager"
+                fetchPriority="high"
+              />
             </div>
 
             <div className={styles.proofStrip}>

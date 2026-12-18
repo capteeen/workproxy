@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -18,6 +19,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import styles from "@/components/academy/academy.module.css";
+import { AI_TRAINING_COVER, DISPATCH_BIBLE_COVER, courseShareImage } from "@/lib/academy/covers";
 import { hasAccess } from "@/lib/shop/access";
 import { loadCatalogOffer } from "@/lib/shop/catalog-price";
 import {
@@ -49,8 +51,8 @@ const description =
 export const metadata: Metadata = {
   title: COURSE_NAME,
   description,
-  openGraph: { title: COURSE_NAME, description },
-  twitter: { title: COURSE_NAME, description },
+  openGraph: { title: COURSE_NAME, description, images: [courseShareImage(AI_TRAINING_COVER)] },
+  twitter: { card: "summary_large_image", title: COURSE_NAME, description, images: [courseShareImage(AI_TRAINING_COVER)] },
 };
 
 const TRACK_SHOWCASE = [
@@ -102,38 +104,50 @@ export default async function AcademyPage() {
       <header className={styles.hero}>
         <div className={styles.heroInner}>
           <div>
-            <Heading
-              title={COURSE_NAME}
-              lede="Master the practical annotation, RLHF evaluation, and specialist grading workflows AI labs pay remote contributors for — from passing your first screening test to qualifying for coding, STEM, medical, and robotics projects."
-              eyebrow={
-                <>
-                  <PriceOffer offer={offer} size="sm" />
-                  <span className="badge badge-green">Class 01 Free Preview</span>
-                  <span className="badge badge-blue">{course.modules.length} Classes + Final Exam</span>
-                </>
-              }
-            />
-            <div className={styles.actions}>
-              {owned ? (
-                <>
-                  <Button href="#classes">Continue classes</Button>
-                  <Button href={TRAINER_EXAM} variant={examUnlocked ? "dark" : "ghost"}>
-                    {examUnlocked ? "Take Final Exam" : `Final Exam (${doneCount}/${course.modules.length} done)`}
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button href={lessonPath(previewModule.slug)}>
-                    Start Free Class 01
-                  </Button>
-                  <Button href="#buy" variant="dark">
-                    Unlock All {course.modules.length} Classes
-                  </Button>
-                  <Button href="#classes" variant="ghost">
-                    See full curriculum
-                  </Button>
-                </>
-              )}
+            <div className={styles.courseHero}>
+              <div className={styles.courseIntro}>
+                <Heading
+                  title={COURSE_NAME}
+                  lede="Learn to label data, compare AI answers, and explain your ratings. Practice with real task formats before taking the final exam."
+                  eyebrow={
+                    <>
+                      <PriceOffer offer={offer} size="sm" />
+                      <span className="badge badge-green">Class 01 Free Preview</span>
+                      <span className="badge badge-blue">{course.modules.length} Classes + Final Exam</span>
+                    </>
+                  }
+                />
+                <div className={styles.actions}>
+                  {owned ? (
+                    <>
+                      <Button href="#classes">Continue classes</Button>
+                      <Button href={TRAINER_EXAM} variant={examUnlocked ? "dark" : "ghost"}>
+                        {examUnlocked ? "Take Final Exam" : `Final Exam (${doneCount}/${course.modules.length} done)`}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button href={lessonPath(previewModule.slug)}>
+                        Start Free Class 01
+                      </Button>
+                      <Button href="#buy" variant="dark">
+                        Unlock All {course.modules.length} Classes
+                      </Button>
+                      <Button href="#classes" variant="ghost">
+                        See full curriculum
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
+              <Image
+                {...AI_TRAINING_COVER}
+                alt=""
+                className={styles.courseHeroCover}
+                sizes="(min-width: 1150px) 480px, (min-width: 880px) 42vw, 94vw"
+                loading="eager"
+                fetchPriority="high"
+              />
             </div>
 
             <div className={styles.proofStrip}>
@@ -207,11 +221,10 @@ export default async function AcademyPage() {
               </div>
             </div>
             <Link href={DISPATCH_HOME} className={styles.spotlightVisual}>
-              <img
-                src="/academy/images/dispatch_cover.jpg"
-                alt="The Dispatch Bible 2026 Edition cover"
-                loading="lazy"
-                decoding="async"
+              <Image
+                {...DISPATCH_BIBLE_COVER}
+                alt=""
+                sizes="(min-width: 900px) 340px, 94vw"
               />
               <span>Chapter 01 Free · Unlock all {dispatchCourse.modules.length} chapters for ₦20,000 →</span>
             </Link>
