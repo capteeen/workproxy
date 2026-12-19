@@ -18,7 +18,7 @@ const DEFAULT_CATALOG_SEED: Record<string, { kind: string; title: string; summar
     kind: "course",
     title: "The Dispatch Bible",
     summary: "12-chapter independent freight dispatching manual, chapter quizzes, and 60-minute certification exam. Chapter 1 is free to preview.",
-    amount: "20000.00",
+    amount: "30000.00",
     currency: "NGN",
   },
   [CV_PRODUCT_ID]: {
