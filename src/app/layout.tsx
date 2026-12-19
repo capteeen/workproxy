@@ -5,23 +5,22 @@ import { HelpButton } from "@/components/ui/HelpButton";
 export const metadata: Metadata = {
   metadataBase: new URL("https://workproxy.fun"),
   title: {
-    default: "Work Proxy — Where You Find Work, Earn, and Grow Online",
+    default: "Work Proxy | Freight Dispatch and AI Evaluation Courses",
     template: "%s | Work Proxy",
   },
   description:
-    "Work Proxy connects UK/US account holders with skilled Nigerian remote workers, enabling earnings from geo-restricted platforms like Outlier AI, Scale AI, Appen, and more.",
-  keywords: "account management, remote work, geo-restricted platforms, Nigeria, Outlier AI, Scale AI",
+    "Learn freight dispatch or AI evaluation with free first lessons. Tailor your CV and browse jobs and remote-work tools.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     siteName: "Work Proxy",
     url: "https://workproxy.fun",
-    title: "Work Proxy — Where You Find Work, Earn, and Grow Online",
+    title: "Work Proxy | Freight Dispatch and AI Evaluation Courses",
     description:
-      "Find work, earn, and grow online. Work Proxy helps people access and succeed on global freelance and AI-training platforms.",
+      "Courses in freight dispatch and AI evaluation, a CV creator, and job listings.",
   },
-  twitter: { card: "summary_large_image", title: "Work Proxy", description: "Where you find work, earn, and grow online." },
+  twitter: { card: "summary_large_image", title: "Work Proxy", description: "Courses in freight dispatch and AI evaluation, a CV creator, and job listings." },
   icons: {
     icon: '/logo.jpg',
     apple: '/logo.jpg',

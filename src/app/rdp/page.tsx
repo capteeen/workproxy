@@ -56,10 +56,10 @@ const sharedFeatures = [
 ];
 
 const specStrip = [
-  { icon: <Cpu size={22} />, title: "Dedicated vCores", desc: "Real compute, never overbooked or throttled." },
-  { icon: <HardDrive size={22} />, title: "NVMe Storage", desc: "Flash-speed disk on every plan, no spinning rust." },
-  { icon: <Network size={22} />, title: "Dual 25 Gbps", desc: "Redundant uplinks engineered for zero downtime." },
-  { icon: <ShieldCheck size={22} />, title: "Licensed Windows", desc: "Genuine, activated Windows Server out of the box." },
+  { icon: <Cpu size={22} />, title: "Dedicated vCores", desc: "Choose 1, 2 or 4 vCores." },
+  { icon: <HardDrive size={22} />, title: "NVMe Storage", desc: "30, 50 or 100 GB, depending on the plan." },
+  { icon: <Network size={22} />, title: "Dual 25 Gbps", desc: "Two network uplinks." },
+  { icon: <ShieldCheck size={22} />, title: "Licensed Windows", desc: "Windows Server comes installed." },
 ];
 
 const locations = [
@@ -146,40 +146,14 @@ export default function RdpPage() {
     <div className="rdp-root">
       {/* ───────────────── HERO ───────────────── */}
       <section className="rdp-hero">
-        <div className="rdp-hero-grid" aria-hidden />
-        <div className="rdp-hero-glow" aria-hidden />
         <div className="container rdp-hero-inner">
-          <span className="rdp-pill reveal">
-            <span className="rdp-dot" /> 18 global locations · online now
-          </span>
-          <h1 className="rdp-h1 reveal" style={{ ['--delay' as string]: '60ms' }}>
-            Enterprise RDP,<br />
-            <span className="rdp-h1-accent">racked in real datacenters.</span>
-          </h1>
-          <p className="rdp-sub reveal" style={{ ['--delay' as string]: '120ms' }}>
-            Genuine licensed Windows on dedicated vCores, NVMe storage and dual
-            25 Gbps uplinks — from <strong>$20/month</strong>. Pick a city, get a
-            dedicated IP, log in in minutes.
+          <h1 className="rdp-h1">Remote Windows desktops</h1>
+          <p className="rdp-sub">
+            Compare CPU, memory and storage across three plans. Plans start at <strong>${plans[0].price}/month</strong>.
           </p>
-          <div className="rdp-hero-cta reveal" style={{ ['--delay' as string]: '180ms' }}>
-            <a href="#pricing" className="btn btn-primary">View plans <ArrowRight size={16} /></a>
+          <div className="rdp-hero-cta">
+            <a href="#pricing" className="btn btn-primary">View plans <ArrowRight size={16} aria-hidden /></a>
             <a href="#locations" className="btn btn-ghost">Browse locations</a>
-          </div>
-
-          {/* terminal card */}
-          <div className="rdp-term reveal" style={{ ['--delay' as string]: '240ms' }}>
-            <div className="rdp-term-bar">
-              <span /><span /><span />
-              <span className="rdp-term-title">rdp · session</span>
-            </div>
-            <pre className="rdp-term-body">
-{`> connect --location london --plan pro
-✓ provisioning Equinix LD8 ........... done
-✓ assigning dedicated IP ............. 45.87.60.12
-✓ activating Windows license ......... genuine
-✓ link state ......................... 2×25 Gbps
-session ready in 47s — welcome aboard.`}
-            </pre>
           </div>
         </div>
       </section>
@@ -204,7 +178,7 @@ session ready in 47s — welcome aboard.`}
         <div className="container">
           <div className="rdp-head">
             <span className="rdp-eyebrow">Pricing</span>
-            <h2 className="rdp-h2">Three tiers. <span className="rdp-grad">Zero compromises.</span></h2>
+            <h2 className="rdp-h2">Compare plans</h2>
             <p className="rdp-head-sub">
               Every plan ships with the same backbone — unmetered bandwidth, dual
               25 Gbps, a dedicated IP and a licensed Windows install. Scale the
@@ -222,7 +196,7 @@ session ready in 47s — welcome aboard.`}
                   className={`rdp-plan ${p.featured ? "is-featured" : ""} ${active ? "is-active" : ""}`}
                   style={{ ['--accent' as string]: p.accent, ['--glow' as string]: p.glow }}
                 >
-                  {p.featured && <span className="rdp-plan-tag">Most popular</span>}
+                  {p.featured && <span className="rdp-plan-tag">Suggested plan</span>}
                   <div className="rdp-plan-name">{p.name}</div>
                   <div className="rdp-plan-price">
                     <span className="rdp-plan-cur">$</span>{p.price}
@@ -272,7 +246,7 @@ session ready in 47s — welcome aboard.`}
         <div className="container">
           <div className="rdp-head">
             <span className="rdp-eyebrow">Network</span>
-            <h2 className="rdp-h2">Deploy in <span className="rdp-grad">18 cities</span> across 3 continents</h2>
+            <h2 className="rdp-h2">Server locations</h2>
             <p className="rdp-head-sub">
               Tier-1 carrier-grade datacenters with public test IPs you can ping
               before you buy. Tap any IP to copy it.
@@ -367,7 +341,7 @@ session ready in 47s — welcome aboard.`}
       <section className="rdp-cta">
         <div className="container rdp-cta-inner">
           <Zap size={28} className="rdp-cta-spark" />
-          <h2 className="rdp-cta-h">Spin up your remote desktop today.</h2>
+          <h2 className="rdp-cta-h">Order your selected plan</h2>
           <p className="rdp-cta-sub">The price is the first month in USD. Pay by card, or from a USD wallet. Renewal is not charged automatically.</p>
           <BuyProduct productId={`rdp-${selectedPlan.id}`} returnPath="/rdp" />
         </div>
@@ -382,43 +356,10 @@ session ready in 47s — welcome aboard.`}
           background: var(--bg-secondary);
           color: var(--text-primary);
           overflow: hidden;
-          padding: 12px 0 48px;
+          padding: 36px 0 48px;
           border-bottom: 1px solid var(--border);
         }
-        .rdp-hero-grid {
-          position: absolute; inset: 0;
-          background-image:
-            linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
-          background-size: 46px 46px;
-          mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
-          -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
-        }
-        .rdp-hero-glow {
-          position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
-          width: 720px; height: 520px;
-          background: radial-gradient(circle, rgba(37,99,235,0.12), transparent 65%);
-          filter: blur(20px); pointer-events: none;
-        }
-        .rdp-hero-inner { position: relative; text-align: center; }
-        .rdp-pill {
-          display: inline-flex; align-items: center; gap: 8px;
-          font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
-          color: var(--accent-primary);
-          background: var(--bg-glass-blue);
-          border: 1px solid var(--border-accent);
-          padding: 7px 16px; border-radius: var(--radius-full);
-          margin-bottom: 26px;
-        }
-        .rdp-dot {
-          width: 7px; height: 7px; border-radius: 50%; background: var(--accent-emerald);
-          box-shadow: 0 0 0 0 rgba(5,150,105,0.5); animation: rdpPulse 1.8s infinite;
-        }
-        @keyframes rdpPulse {
-          0% { box-shadow: 0 0 0 0 rgba(5,150,105,0.5); }
-          70% { box-shadow: 0 0 0 8px rgba(5,150,105,0); }
-          100% { box-shadow: 0 0 0 0 rgba(5,150,105,0); }
-        }
+        .rdp-hero-inner { text-align: center; }
         .rdp-h1 {
           font-family: var(--font-display);
           font-size: clamp(36px, 6vw, 68px);
@@ -431,29 +372,7 @@ session ready in 47s — welcome aboard.`}
           font-size: 18px; line-height: 1.7; color: var(--text-secondary);
         }
         .rdp-sub strong { color: var(--text-primary); }
-        .rdp-hero-cta { display: flex; gap: 12px; justify-content: center; margin-bottom: 56px; flex-wrap: wrap; }
-
-        .rdp-term {
-          max-width: 560px; margin: 0 auto; text-align: left;
-          background: #0B1220; border: 1px solid rgba(37,99,235,0.2);
-          border-radius: var(--radius-lg);
-          box-shadow: var(--shadow-xl);
-          overflow: hidden;
-        }
-        .rdp-term-bar {
-          display: flex; align-items: center; gap: 7px;
-          padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);
-          background: rgba(255,255,255,0.02);
-        }
-        .rdp-term-bar span:not(.rdp-term-title) { width: 11px; height: 11px; border-radius: 50%; background: #334155; }
-        .rdp-term-bar span:nth-child(1) { background: #ef4444; }
-        .rdp-term-bar span:nth-child(2) { background: #eab308; }
-        .rdp-term-bar span:nth-child(3) { background: #22c55e; }
-        .rdp-term-title { margin-left: auto; font-size: 12px; color: #64748B; font-family: ${MONO}; }
-        .rdp-term-body {
-          margin: 0; padding: 20px; font-family: ${MONO};
-          font-size: 12.5px; line-height: 1.9; color: #7DD3FC; white-space: pre-wrap;
-        }
+        .rdp-hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
         /* SPEC STRIP */
         .rdp-strip { background: var(--bg-primary); padding: 64px 0; }

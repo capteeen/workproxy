@@ -9,8 +9,6 @@ import {
   Clock,
   GraduationCap,
   Lock,
-  PlayCircle,
-  Sparkles,
 } from "lucide-react";
 import { Markdown } from "@/components/academy/Markdown";
 import BuyProduct from "@/components/shop/BuyProduct";
@@ -19,7 +17,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import styles from "@/components/academy/academy.module.css";
-import { AI_TRAINING_COVER, DISPATCH_BIBLE_COVER, courseShareImage } from "@/lib/academy/covers";
+import { AI_TRAINING_COVER, courseShareImage } from "@/lib/academy/covers";
 import { hasAccess } from "@/lib/shop/access";
 import { loadCatalogOffer } from "@/lib/shop/catalog-price";
 import {
@@ -37,10 +35,7 @@ import {
 import { loadViewer } from "@/lib/academy/progress";
 import {
   DISPATCH_COURSE_NAME,
-  DISPATCH_EXAM,
   DISPATCH_HOME,
-  DISPATCH_PRODUCT_ID,
-  dispatchCourse,
 } from "@/lib/dispatch/course";
 
 export const dynamic = "force-dynamic";
@@ -57,41 +52,36 @@ export const metadata: Metadata = {
 
 const TRACK_SHOWCASE = [
   {
-    tag: "Class 02 · CV & Application Gate",
-    title: "Tailor Your CV the Right Way for Any AI Job",
-    desc: "Format an ATS-safe single-column evaluator CV, reframe real past work around rubrics, and audit risky claims.",
-    img: "/academy/images/mock_m02_cv_tailoring.jpg",
+    tag: "Class 2",
+    title: "Tailor your CV",
+    desc: "Show relevant experience in a simple layout without adding claims you can’t back up.",
     href: "/academy/how-to-tailor-your-cv-for-ai-training-jobs",
   },
   {
-    tag: "Classes 03–10 · Screening & Core RLHF",
-    title: "Pass Screening & Judge Pairwise Responses",
-    desc: "Beat timed platform assessments, verify claims against primary sources, handle safety triage, and audit JSON.",
-    img: "/academy/images/mock_m05_factcheck.jpg",
+    tag: "Classes 3–10",
+    title: "Practice screening and answer review",
+    desc: "Try a timed practice assessment, compare two answers, and check claims against sources.",
     href: "/academy/passing-the-screening-process",
   },
   {
-    tag: "Classes 11–16 · High-Pay Specialist Tracks",
-    title: "Qualify for Coding, SQL, Medical & STEM Projects",
-    desc: "Step out of crowded generalist queues into higher-rate Python evaluation, SQL joins, HIPAA SOAP notes, and LaTeX math.",
-    img: "/academy/images/mock_m12_interview.jpg",
+    tag: "Classes 11–16",
+    title: "Coding, SQL, medical and STEM examples",
+    desc: "Review Python code, check a SQL join, or score a worked math answer.",
     href: "/academy/live-code-review-and-debugging-interviews",
   },
   {
-    tag: "Classes 17–19 · Embodied AI & Video",
-    title: "Annotate Robotics & Smart-Glasses Video Datasets",
-    desc: "Segment robot episodes using gripper force telemetry, diagnose failure root causes, and mark points of no return.",
-    img: "/academy/images/mock_m18_ego.jpg",
+    tag: "Classes 17–19",
+    title: "Robotics and first-person video",
+    desc: "Break a video into steps and mark where a robot succeeds or goes off track.",
     href: "/academy/egocentric-video-annotation",
   },
 ];
 
 export default async function AcademyPage() {
   const { userId, progress } = await loadViewer();
-  const [owned, offer, dispatchOffer] = await Promise.all([
+  const [owned, offer] = await Promise.all([
     userId ? hasAccess(userId, MASTERCLASS_PRODUCT_ID).catch(() => false) : Promise.resolve(false),
     loadCatalogOffer(MASTERCLASS_PRODUCT_ID),
-    loadCatalogOffer(DISPATCH_PRODUCT_ID),
   ]);
   const parts = modulesByPart();
   const previewModule = course.modules[0];
@@ -110,11 +100,7 @@ export default async function AcademyPage() {
                   title={COURSE_NAME}
                   lede="Learn to label data, compare AI answers, and explain your ratings. Practice with real task formats before taking the final exam."
                   eyebrow={
-                    <>
-                      <PriceOffer offer={offer} size="sm" />
-                      <span className="badge badge-green">Class 01 Free Preview</span>
-                      <span className="badge badge-blue">{course.modules.length} Classes + Final Exam</span>
-                    </>
+                    <span className={styles.courseFacts}>{course.modules.length} classes · {course.finalExam.timeLimitMinutes}-minute exam</span>
                   }
                 />
                 <div className={styles.actions}>
@@ -128,13 +114,13 @@ export default async function AcademyPage() {
                   ) : (
                     <>
                       <Button href={lessonPath(previewModule.slug)}>
-                        Start Free Class 01
+                        Try class 1 free
                       </Button>
                       <Button href="#buy" variant="dark">
-                        Unlock All {course.modules.length} Classes
+                        See price and access
                       </Button>
                       <Button href="#classes" variant="ghost">
-                        See full curriculum
+                        See classes
                       </Button>
                     </>
                   )}
@@ -148,25 +134,6 @@ export default async function AcademyPage() {
                 loading="eager"
                 fetchPriority="high"
               />
-            </div>
-
-            <div className={styles.proofStrip}>
-              <div>
-                <strong>{course.modules.length} Practical Classes</strong>
-                <span>5 career tracks from CV &amp; screening to specialist</span>
-              </div>
-              <div>
-                <strong>Real Tool Simulations</strong>
-                <span>RLHF, fact-check, code, SQL, SOAP &amp; robotics</span>
-              </div>
-              <div>
-                <strong>Interactive Quizzes</strong>
-                <span>Instant MCQ scoring + model written answers</span>
-              </div>
-              <div>
-                <strong>{course.finalExam.timeLimitMinutes}-Min Final Exam</strong>
-                <span>Visual exhibits, image annotation labs &amp; 4 rubric tasks</span>
-              </div>
             </div>
 
             {userId && progress && (
@@ -187,8 +154,8 @@ export default async function AcademyPage() {
             )}
             {!userId && (
               <p className={styles.heroFootnote}>
-                No account required to read Class 01 and try its quiz.{" "}
-                <Link href="/auth/login?next=/academy">Sign in</Link> anytime to save quiz scores or unlock all {course.modules.length} classes.
+                Read class 1 and take the quiz without an account.{" "}
+                <Link href="/auth/login?next=/academy">Sign in</Link> to save your scores.
               </p>
             )}
           </div>
@@ -196,54 +163,18 @@ export default async function AcademyPage() {
       </header>
 
       <div className={styles.wrap}>
-        <section className={styles.section} aria-label="Also in Work Proxy Academy: The Dispatch Bible">
-          <div className={styles.spotlightCard}>
-            <div className={styles.spotlightContent}>
-              <div className={styles.kicker} style={{ marginBottom: 6 }}>
-                <span className={styles.upsellPill}>
-                  <Sparkles size={13} /> New Academy Course · 2026 Edition
-                </span>
-                <PriceOffer offer={dispatchOffer} size="sm" />
-              </div>
-              <h2 className={styles.spotlightTitle}>
-                {DISPATCH_COURSE_NAME}: Independent Freight Dispatching
-              </h2>
-              <p className={styles.sub}>
-                {dispatchCourse.modules.length} chapters — starting with a free breakdown of how Nigerians earn $2,000–$10,000+/month dispatching US trucks remotely, followed by trailer specs, All-In RPM math, FMCSA compliance, broker scripts, crisis playbooks, Nigeria-to-USA VoIP/USD banking, and a {dispatchCourse.finalExam.timeLimitMinutes}-minute Certification Exam.
-              </p>
-              <div className={styles.spotlightActions}>
-                <Link href={DISPATCH_HOME} className="wp-btn wp-btn-primary">
-                  Open {DISPATCH_COURSE_NAME} <ArrowRight size={16} />
-                </Link>
-                <Link href={DISPATCH_EXAM} className="wp-btn wp-btn-ghost">
-                  Preview Certification Exam
-                </Link>
-              </div>
-            </div>
-            <Link href={DISPATCH_HOME} className={styles.spotlightVisual}>
-              <Image
-                {...DISPATCH_BIBLE_COVER}
-                alt=""
-                unoptimized
-              />
-              <span>Chapter 01 Free · Unlock all {dispatchCourse.modules.length} chapters for ₦20,000 →</span>
-            </Link>
-          </div>
-        </section>
-
         {!owned && previewModule && (
           <section className={styles.section} aria-label="Free class preview">
             <div className={styles.spotlightCard}>
               <div className={styles.spotlightContent}>
                 <span className={styles.upsellPill}>
-                  <PlayCircle size={14} /> Free Interactive Sample · No Login Required
+                  Free first class
                 </span>
                 <h2 className={styles.spotlightTitle}>
-                  Try Class 01 Free: {previewModule.title}
+                  Try an AI evaluation
                 </h2>
                 <p className={styles.sub}>
-                  Experience how the Master Class teaches before paying a naira. Walk through a real contributor
-                  dashboard, study a complete worked A-vs-B evaluation, and test your judgment on the interactive quiz.
+                  Compare two example answers, see how they’re scored, and take a short quiz.
                 </p>
                 <ul className={styles.compactChecklist}>
                   {previewModule.goals.slice(0, 3).map((goal) => (
@@ -252,7 +183,7 @@ export default async function AcademyPage() {
                 </ul>
                 <div className={styles.spotlightActions}>
                   <Link href={lessonPath(previewModule.slug)} className="wp-btn wp-btn-primary">
-                    Open Free Class 01 ({previewModule.estimatedTime}) <ArrowRight size={16} />
+                    Try class 1 ({previewModule.estimatedTime}) <ArrowRight size={16} />
                   </Link>
                 </div>
               </div>
@@ -262,7 +193,7 @@ export default async function AcademyPage() {
                   alt="Contributor home dashboard inside Class 01"
                   loading="eager"
                 />
-                <span>Click to read Class 01 + take the interactive quiz →</span>
+                <span>Example from class 1</span>
               </Link>
             </div>
           </section>
@@ -270,21 +201,19 @@ export default async function AcademyPage() {
 
         {!owned && (
           <section className={styles.section}>
-            <h2 className={styles.h2}>Peek inside the locked classes</h2>
+            <h2 className={styles.h2}>What you’ll learn</h2>
             <p className={styles.sub}>
-              Every class includes realistic annotation tool simulations, Nigerian &amp; global worked examples,
-              practice drills with model answers, and an interactive quiz. Click any track below to preview its learning goals.
+              See what each group of classes covers, from applying to reviewing specialist tasks.
             </p>
             <div className={styles.showcaseGrid}>
               {TRACK_SHOWCASE.map((item) => (
                 <Link key={item.title} href={item.href} className={styles.showcaseCard}>
-                  <img src={item.img} alt={item.title} loading="lazy" decoding="async" />
                   <div className={styles.showcaseBody}>
                     <span className={styles.sneakBadge}>{item.tag}</span>
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
                     <span className={styles.showcaseLink}>
-                      Preview class syllabus <ArrowRight size={14} />
+                      Preview class <ArrowRight size={14} aria-hidden />
                     </span>
                   </div>
                 </Link>
@@ -298,7 +227,7 @@ export default async function AcademyPage() {
             <div className={styles.paywallGrid}>
               <div>
                 <span className={styles.upsellPill}>
-                  <Sparkles size={14} /> {owned ? "Enrolled · Full Access Active" : "Limited-Time Launch Discount · 40% Off"}
+                  {owned ? "Enrolled" : "Full course"}
                 </span>
                 <h2 className={styles.h2}>
                   {owned ? "You own the complete AI Training Master Class" : `Unlock all ${course.modules.length} classes, quizzes & the Final Exam`}
@@ -306,7 +235,7 @@ export default async function AcademyPage() {
                 <p className={styles.sub}>
                   {owned
                     ? `Every class, worked example, quiz, and the ${course.finalExam.timeLimitMinutes}-minute Final Exam (unlocks once all classes are complete) are included on your account.`
-                    : "Go beyond general guesswork. Build the exact quality habits that pass screening assessments and keep you in good standing on paid projects."}
+                    : "Practice applying a scoring guide, checking sources, and writing clear explanations for your ratings."}
                 </p>
 
                 {!owned && (
@@ -340,7 +269,7 @@ export default async function AcademyPage() {
                 <p className={styles.checkoutHint}>
                   {owned
                     ? "Jump back into any class below."
-                    : "Instant access right after payment via your Work Proxy Wallet or Card."}
+                    : "Pay by card or with your Work Proxy wallet."}
                 </p>
                 <BuyProduct productId={MASTERCLASS_PRODUCT_ID} returnPath={TRAINER_HOME} />
               </div>
@@ -351,7 +280,7 @@ export default async function AcademyPage() {
         <section id="classes" className={styles.section}>
           <h2 className={styles.h2}>Full {course.modules.length}-class curriculum</h2>
           <p className={styles.sub}>
-            Grouped into five practical parts. Class 01 is open to everyone; click any locked class to preview its syllabus and tool walkthrough.
+            Try class 1 free or preview the topics in any class.
           </p>
           {parts.map((group) => (
             <div key={group.part} className={styles.part}>
@@ -383,7 +312,7 @@ export default async function AcademyPage() {
                       {item.goals[0] && <p className={styles.moduleGoal}>{item.goals[0]}</p>}
                       <div className={styles.moduleMeta}>
                         <span><Clock size={13} /> {item.estimatedTime}</span>
-                        <span>{mcqCount(item.quiz.questions)} quiz MCQs</span>
+                        <span>{mcqCount(item.quiz.questions)} quiz questions</span>
                         {quiz && <span>Score {quiz.correct}/{quiz.total}</span>}
                       </div>
                     </Link>
@@ -431,6 +360,7 @@ export default async function AcademyPage() {
         <section className={styles.section}>
           <div className={styles.footerNote}>
             <p>{course.disclaimer} · Edition {course.edition}.</p>
+            <Link href={DISPATCH_HOME}>Also in the Academy: {DISPATCH_COURSE_NAME}</Link>
             <Link href={TRAINER_CREDITS}>Sources, credits &amp; image licences →</Link>
           </div>
         </section>

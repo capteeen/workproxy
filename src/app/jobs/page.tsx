@@ -81,24 +81,18 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
           <div className="container">
             <div className="jb-hero-grid">
               <div>
-                <p className="jb-eyebrow">Jobs / Remote work</p>
-                <h1 id="jobs-title">
-                  Find your next
-                  <br />
-                  <span>remote opportunity.</span>
-                </h1>
+                <h1 id="jobs-title">Remote jobs</h1>
                 <p className="jb-lead">
-                  Discover top remote jobs, AI training tasks, and freelance opportunities
-                  hand-picked by the Work Proxy team for global professionals.
+                  Browse jobs and freelance projects. Check the location and application requirements on each listing.
                 </p>
               </div>
               <aside className="jb-note">
                 <span className="jb-note-icon" aria-hidden>
                   <Briefcase size={18} />
                 </span>
-                <strong>Hand-picked remote roles.</strong>
+                <strong>How to apply</strong>
                 <p>
-                  Open a listing to read the requirements and the application path for that role.
+                  Open a listing for its application instructions.
                 </p>
                 <Link href="/workers/apply">
                   New here? Apply to work <ArrowRight size={16} />
