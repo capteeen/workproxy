@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
 import { getEditorialPost, mergeWithEditorialPosts } from "@/lib/blog/editorial";
-import { ArrowLeft, Calendar, Clock, ArrowRight, BookOpen, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, ArrowRight, BookOpen } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Metadata } from "next";
@@ -197,25 +197,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {showDispatchPromo && (
               <section className="bp-promo-card" aria-label="The Dispatch Bible Course Offer">
-                <div className="bp-promo-pill">
-                  <Sparkles size={13} /> Launch Discount · ₦20,000 (Save 33% off ₦30,000)
-                </div>
-                <h2 className="bp-promo-title">Ready to get the complete Freight Dispatching playbook?</h2>
+                <h2 className="bp-promo-title">The Dispatch Bible</h2>
                 <p className="bp-promo-sub">
-                  Stop piecing together half-baked YouTube clips. <strong>The Dispatch Bible (2026 Edition)</strong>{" "}
-                  gives you all 12 field chapters, 60 quiz questions, broker phone scripts, Nigeria-to-USA VoIP &amp; USD banking setup, and a 60-minute Certification Exam.
+                  Practice evaluating loads, negotiating with brokers, and handling delays. Read the first chapter before deciding whether to buy.
                 </p>
-                <ul className="bp-promo-list">
-                  <li><CheckCircle2 size={16} /> Chapter 01 (Nigerian USD &amp; Naira income breakdown) is 100% free to preview</li>
-                  <li><CheckCircle2 size={16} /> Exact trailer specs, RPM/deadhead math, RateCon audits &amp; FMCSA compliance</li>
-                  <li><CheckCircle2 size={16} /> Word-for-word broker negotiation scripts + 8 road-crisis playbooks</li>
-                </ul>
                 <div className="bp-promo-actions">
                   <Link href="/academy/dispatch/earning-usd-from-nigeria-benefits-and-income-potential" className="bp-promo-btn-primary">
-                    Read Chapter 01 Free <ArrowRight size={16} />
+                    Read chapter 1 free <ArrowRight size={16} />
                   </Link>
-                  <Link href="/academy/dispatch#buy" className="bp-promo-btn-secondary">
-                    Unlock Full Course (₦20,000)
+                  <Link href="/academy/dispatch" className="bp-promo-btn-secondary">
+                    View the course
                   </Link>
                 </div>
               </section>

@@ -691,41 +691,10 @@ a.moduleCard:hover {
 
 .prompt .md :global(p:last-child) { margin-bottom: 0; }
 
-/* ─── High-Converting Preview, Showcase & Paywall Styles ─── */
-.proofStrip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 20px;
-}
-
-@media (min-width: 760px) {
-  .proofStrip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.proofStrip > div {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  box-shadow: var(--shadow-xs);
-}
-
-.proofStrip strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 15px;
-  color: var(--text-primary);
-  margin-bottom: 2px;
-}
-
-.proofStrip span {
-  display: block;
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--text-muted);
+.courseFacts {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .heroFootnote {
@@ -744,8 +713,8 @@ a.moduleCard:hover {
 .spotlightCard {
   display: grid;
   gap: 20px;
-  background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
-  border: 1.5px solid rgba(37, 99, 235, 0.28);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 22px;
   box-shadow: var(--shadow-md);
@@ -757,6 +726,14 @@ a.moduleCard:hover {
     grid-template-columns: 1.1fr 0.9fr;
     padding: 26px 28px;
   }
+}
+
+.spotlightCard.spotlightSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.spotlightSingle .spotlightContent {
+  max-width: 62ch;
 }
 
 .spotlightTitle {
@@ -831,13 +808,6 @@ a.moduleCard:hover {
   transform: translateY(-2px);
   border-color: var(--border-accent);
   box-shadow: var(--shadow-md);
-}
-
-.showcaseCard img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-bottom: 1px solid var(--border);
 }
 
 .showcaseBody {

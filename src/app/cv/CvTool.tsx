@@ -330,39 +330,35 @@ export default function CvTool() {
     <main className="cv-wrap">
       <div className="container">
         <header className="cv-hero">
-          <span className="badge badge-blue">CV tailoring</span>
-          <h1>Tailor the CV you <span className="gradient-text">already have</span></h1>
+          <h1>Tailor your CV to a job</h1>
           <p>
-            Upload your current CV. Real employers, titles, dates, and education stay as you confirm them.
-            The wording is shaped for a job, or for AI evaluation work.
+            Upload your CV and choose a role. Review your experience and education before generating a Word and PDF copy.
           </p>
         </header>
 
         {payment?.owned ? (
           <div className="cv-promo-banner unlocked" role="status">
             <div>
-              <span className="cv-promo-tag">PROMO UNLOCKED · +{CV_PROMO_BONUS_CREDITS} FREE CREDITS</span>
+              <span className="cv-promo-tag">Your CV credits</span>
               <strong style={{ marginTop: 6 }}>
                 You have {remainingCredits} of {totalCredits} CV {remainingCredits === 1 ? "credit" : "credits"} remaining
               </strong>
               <p className="cv-promo-sub">
-                Each generation uses 1 credit and downloads as both Word and PDF. Tailor separate versions for different AI platforms or job roles.
+                Each version uses one credit and comes in Word and PDF.
               </p>
             </div>
-            <span className="cv-promo-pill">{remainingCredits} / {totalCredits} credits left</span>
           </div>
         ) : (
           <div className="cv-promo-banner" role="note">
             <div>
-              <span className="cv-promo-tag">LIMITED-TIME LAUNCH PROMO</span>
+              <span className="cv-promo-tag">CV pricing (no subscription)</span>
               <strong style={{ marginTop: 6 }}>
-                Pay {formatListPrice(CV_PRICE_AMOUNT, CV_PRICE_CURRENCY)} now and get {CV_PROMO_BONUS_CREDITS} FREE bonus CV credits ({CV_TOTAL_CREDITS_PER_PURCHASE} CVs total)
+                {formatListPrice(CV_PRICE_AMOUNT, CV_PRICE_CURRENCY)} for {CV_TOTAL_CREDITS_PER_PURCHASE} CV versions
               </strong>
               <p className="cv-promo-sub">
-                Pay once today and generate up to {CV_TOTAL_CREDITS_PER_PURCHASE} tailored Word &amp; PDF CVs — ideal for applying across Outlier, Workada, DataAnnotation, Mercor, or job roles.
+                Each version comes in Word and PDF.
               </p>
             </div>
-            <span className="cv-promo-price">{formatListPrice(CV_PRICE_AMOUNT, CV_PRICE_CURRENCY)}</span>
           </div>
         )}
 
@@ -1267,9 +1263,9 @@ function Style() {
       .cv-hero h1 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -0.04em; margin: 8px 0 10px; }
       .cv-hero p, .cv-lead { color: var(--text-secondary); }
       .cv-hero p { max-width: 680px; margin: 0; }
-      .cv-promo-banner { margin: 16px 0 4px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid #f59e0b; background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .cv-promo-banner { margin: 16px 0 4px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-card); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
       .cv-promo-banner.unlocked { border-color: #10b981; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); }
-      .cv-promo-card { padding: 16px 18px; border-radius: 14px; border: 1.5px solid #f59e0b; background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); display: flex; flex-direction: column; gap: 8px; }
+      .cv-promo-card { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-card); display: flex; flex-direction: column; gap: 8px; }
       .cv-promo-tag { display: inline-flex; align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #9a3412; background: #ffedd5; border: 1px solid #fdba74; padding: 3px 9px; border-radius: 999px; }
       .cv-promo-banner.unlocked .cv-promo-tag { color: #065f46; background: #d1fae5; border-color: #6ee7b7; }
       .cv-promo-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }

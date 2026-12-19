@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -7,53 +8,40 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="footer-logo">
-              <img src="/logo.jpg" alt="Logo" style={{ width: 28, height: 28, borderRadius: 6, objectFit: 'cover' }} />
+              <Image src="/logo.jpg" alt="" width={28} height={28} unoptimized style={{ borderRadius: 6, objectFit: "cover" }} />
               <span className="logo-txt" style={{ color: "var(--text-primary)" }}>Work Proxy</span>
             </div>
             <p className="footer-tagline">
-              Account partnerships, clean proxy and RDP infrastructure, CV tooling, and practical AI training for global remote work.
+              Courses in freight dispatch and AI evaluation, a CV creator, and job listings.
             </p>
           </div>
 
           <div className="footer-col">
-            <h4>Platform</h4>
-            <Link href="/proxies">Proxy shop</Link>
-            <Link href="/numbers">Virtual numbers</Link>
-            <Link href="/cv">CV Maker</Link>
-            <Link href="/rdp">RDP Servers</Link>
-            <Link href="/services">Onboarding Services</Link>
-            <Link href="/workers/apply">Become a Worker</Link>
-            <Link href="/auth/register?role=owner">List an Account</Link>
-          </div>
-
-          <div className="footer-col">
-            <h4>Company</h4>
-            <Link href="/#how">How It Works</Link>
-            <Link href="/#earnings">Earnings Model</Link>
-            <Link href="/#faq">FAQ</Link>
-            <Link href="/academy">Academy</Link>
-            <Link href="/academy/dispatch">The Dispatch Bible (New)</Link>
-            <Link href="/academy/dispatch/exam">Dispatch Certification Exam</Link>
+            <h4>Courses</h4>
+            <Link href="/academy/dispatch">The Dispatch Bible</Link>
+            <Link href="/academy">AI Training Master Class</Link>
             <Link href="/academy/credits">Course credits</Link>
-            <Link href="/how-to-register">How to Register</Link>
-            <Link href="/agent-referral">Agent Referral Programme</Link>
-            <Link href="/creator-program">Creator Programme</Link>
           </div>
 
           <div className="footer-col">
-            <h4>Supported Platforms</h4>
-            <span className="footer-platform">Outlier AI</span>
-            <span className="footer-platform">Scale AI</span>
-            <span className="footer-platform">OneForma</span>
-            <span className="footer-platform">Appen</span>
-            <span className="footer-platform">Telus International</span>
-            <span className="footer-platform">Remotasks</span>
+            <h4>Tools</h4>
+            <Link href="/cv">CV Creator</Link>
+            <Link href="/proxies">Proxies</Link>
+            <Link href="/numbers">Virtual numbers</Link>
+            <Link href="/rdp">Windows desktops</Link>
+          </div>
+
+          <div className="footer-col">
+            <h4>More</h4>
+            <Link href="/jobs">Jobs</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/auth/login">Sign in</Link>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p className="text-muted text-sm">© 2026 Work Proxy. All rights reserved.</p>
-          <p className="text-muted text-xs" style={{ marginTop: 4 }}>Disclaimer: Work Proxy is independent of the third-party platforms listed on this site. Users accept platform terms through signed agreements.</p>
+          <p className="text-muted text-xs" style={{ marginTop: 4 }}>Work Proxy is independent of the companies and platforms mentioned on this site.</p>
         </div>
       </div>
 
@@ -118,10 +106,7 @@ export default function Footer() {
           transition: color var(--transition);
         }
         .footer-col a:hover { color: var(--accent-primary); }
-        .footer-platform {
-          font-size: 14px;
-          color: var(--text-muted);
-        }
+
         .footer-bottom {
           border-top: 1px solid var(--border);
           padding-top: 24px;

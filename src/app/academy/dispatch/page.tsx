@@ -10,8 +10,6 @@ import {
   Clock,
   GraduationCap,
   Lock,
-  PlayCircle,
-  Sparkles,
 } from "lucide-react";
 import { Markdown } from "@/components/academy/Markdown";
 import BuyProduct from "@/components/shop/BuyProduct";
@@ -40,7 +38,7 @@ import { loadDispatchViewer } from "@/lib/dispatch/progress";
 export const dynamic = "force-dynamic";
 
 const description =
-  "The Complete Beginner-to-Pro Field Manual for Independent Freight Dispatching (2026 Edition): 12 chapters starting with USD/Naira income potential for Nigerians, followed by 49 CFR § 371.2 law, RPM freight math, FMCSA HOS, negotiation scripts, Nigeria-to-USA operations, chapter quizzes, and a 60-minute certification exam.";
+  "Learn to price freight, negotiate with brokers, and track loads from pickup to delivery. Read chapter 1 free.";
 
 export const metadata: Metadata = {
   title: DISPATCH_COURSE_NAME,
@@ -51,31 +49,27 @@ export const metadata: Metadata = {
 
 const TRACK_SHOWCASE = [
   {
-    tag: "Chapters 01–04 · USD Income, Law & Specs",
-    title: "Nigerian USD Income Potential, 49 CFR § 371.2 & 10 Trailer Specs",
-    desc: "See the exact $2k–$20k+/mo fleet math, stay 100% compliant as a carrier agent, pass 30-second broker equipment calls, and vet DAT credit.",
-    img: "/academy/images/dispatch_equipment.jpg",
+    tag: "Chapters 1–4",
+    title: "Equipment, load boards and carrier rules",
+    desc: "Match a trailer to a load and learn what to check before working with a broker.",
     href: "/academy/dispatch/commercial-equipment-and-trailer-specifications",
   },
   {
-    tag: "Chapters 05–07 · Freight Math, RateCons & HOS",
-    title: "All-In RPM Math, 8-Point RateCon Audits & FMCSA Clocks",
-    desc: "Calculate deadhead margin drag in 60 seconds, strike predatory fine-print clauses, and plan legal 50–55 mph solo transit schedules.",
-    img: "/academy/images/dispatch_rpm_math.jpg",
+    tag: "Chapters 5–7",
+    title: "Load pricing, paperwork and driver hours",
+    desc: "Calculate pay per mile with empty miles included. Review a rate confirmation and plan around a driver’s hours.",
     href: "/academy/dispatch/freight-math-rpm-and-market-lane-strategy",
   },
   {
-    tag: "Chapters 08–09 · Scripts & Crisis Playbooks",
-    title: "Word-for-Word Broker Calls & 8 Emergency Playbooks",
-    desc: "Anchor high with DAT RateView, overcome new-authority objections, recover TONU/detention fees, and resolve breakdowns or OS&D claims.",
-    img: "/academy/images/dispatch_crisis.jpg",
+    tag: "Chapters 8–9",
+    title: "Broker calls and delays",
+    desc: "Practice a rate negotiation and learn what to do when a truck breaks down or a delivery is late.",
     href: "/academy/dispatch/emergency-response-protocols-and-crisis-playbooks",
   },
   {
-    tag: "Chapters 10–12 · Scaling & Nigeria-to-USA Ops",
-    title: "Launch a US Dispatch Agency Remotely from Nigeria",
-    desc: "Deploy +1 US VoIP numbers with call recording, collect weekly 5%–10% USD fees via Grey/Raenest/Payoneer ACH, and sync WAT to US hours.",
-    img: "/academy/images/dispatch_nigeria_us.jpg",
+    tag: "Chapters 10–12",
+    title: "Running a dispatch desk from Nigeria",
+    desc: "Review phone and payment options, and plan a workday across Nigerian and U.S. time zones.",
     href: "/academy/dispatch/operating-us-dispatch-agency-from-nigeria",
   },
 ];
@@ -107,11 +101,7 @@ export default async function DispatchBiblePage() {
                   title={DISPATCH_COURSE_NAME}
                   lede="Learn how to book U.S. freight from a remote dispatch desk: price a lane, negotiate with brokers, and manage a load from pickup to delivery."
                   eyebrow={
-                    <>
-                      <PriceOffer offer={offer} size="sm" />
-                      <span className="badge badge-green">Chapter 01 Free Preview</span>
-                      <span className="badge badge-blue">{dispatchCourse.modules.length} Chapters + Certification Exam</span>
-                    </>
+                    <span className={styles.courseFacts}>{dispatchCourse.modules.length} chapters · {dispatchCourse.finalExam.timeLimitMinutes}-minute exam</span>
                   }
                 />
                 <div className={styles.actions}>
@@ -125,13 +115,13 @@ export default async function DispatchBiblePage() {
                   ) : (
                     <>
                       <Button href={dispatchLessonPath(previewModule.slug)}>
-                        Start Free Chapter 01
+                        Read chapter 1 free
                       </Button>
                       <Button href="#buy" variant="dark">
-                        Unlock All {dispatchCourse.modules.length} Chapters (₦20,000)
+                        See price and access
                       </Button>
                       <Button href="#chapters" variant="ghost">
-                        See full table of contents
+                        See chapters
                       </Button>
                     </>
                   )}
@@ -145,25 +135,6 @@ export default async function DispatchBiblePage() {
                 loading="eager"
                 fetchPriority="high"
               />
-            </div>
-
-            <div className={styles.proofStrip}>
-              <div>
-                <strong>{dispatchCourse.modules.length} Field Chapters</strong>
-                <span>4 parts from USD earnings &amp; benefits to Nigeria-to-US ops</span>
-              </div>
-              <div>
-                <strong>Scripts &amp; Playbooks</strong>
-                <span>Broker phone scripts, email templates &amp; 8 crisis guides</span>
-              </div>
-              <div>
-                <strong>Interactive Quizzes</strong>
-                <span>60 chapter quiz items + worked dispatch case studies</span>
-              </div>
-              <div>
-                <strong>{dispatchCourse.finalExam.timeLimitMinutes}-Min Certification</strong>
-                <span>{examMcqs} MCQs, {examLabs} RateCon/ELD canvas labs &amp; {examWritten} simulations</span>
-              </div>
             </div>
 
             {userId && progress && (
@@ -184,8 +155,8 @@ export default async function DispatchBiblePage() {
             )}
             {!userId && (
               <p className={styles.heroFootnote}>
-                No account required to read Chapter 01 and try its quiz.{" "}
-                <Link href={`/auth/login?next=${encodeURIComponent(DISPATCH_HOME)}`}>Sign in</Link> anytime to save quiz scores or unlock all {dispatchCourse.modules.length} chapters.
+                Read chapter 1 and take the quiz without an account.{" "}
+                <Link href={`/auth/login?next=${encodeURIComponent(DISPATCH_HOME)}`}>Sign in</Link> to save your scores.
               </p>
             )}
           </div>
@@ -195,58 +166,42 @@ export default async function DispatchBiblePage() {
       <div className={styles.wrap}>
         {!owned && previewModule && (
           <section className={styles.section} aria-label="Free chapter preview">
-            <div className={styles.spotlightCard}>
+            <div className={`${styles.spotlightCard} ${styles.spotlightSingle}`}>
               <div className={styles.spotlightContent}>
                 <span className={styles.upsellPill}>
-                  <PlayCircle size={14} /> Free Interactive Sample · No Login Required
+                  Free first chapter
                 </span>
                 <h2 className={styles.spotlightTitle}>
-                  Try Chapter 01 Free: {previewModule.title}
+                  What can an independent dispatcher charge?
                 </h2>
                 <p className={styles.sub}>
-                  Read the complete first chapter before paying a naira. See the exact weekly &amp; monthly USD and Naira income math
-                  for 1 to 10 US trucks, the 7 advantages Nigerians have in dispatching, and test your numbers on the chapter quiz.
+                  Work through fee examples in dollars and naira, then try the quiz. The figures are examples, not earnings forecasts.
                 </p>
-                <ul className={styles.compactChecklist}>
-                  {previewModule.goals.slice(0, 3).map((goal) => (
-                    <li key={goal}><CheckCircle2 size={16} /> {goal}</li>
-                  ))}
-                </ul>
                 <div className={styles.spotlightActions}>
                   <Link href={dispatchLessonPath(previewModule.slug)} className="wp-btn wp-btn-primary">
-                    Open Free Chapter 01 ({previewModule.estimatedTime}) <ArrowRight size={16} />
+                    Read chapter 1 ({previewModule.estimatedTime}) <ArrowRight size={16} />
                   </Link>
                 </div>
               </div>
-              <Link href={dispatchLessonPath(previewModule.slug)} className={styles.spotlightVisual}>
-                <img
-                  src="/academy/images/dispatch_nigerian_income.jpg"
-                  alt="Earning in USD from Nigeria: Independent Freight Dispatch Income Roadmap"
-                  loading="eager"
-                />
-                <span>Click to read Chapter 01 + see the full USD/Naira breakdown →</span>
-              </Link>
             </div>
           </section>
         )}
 
         {!owned && (
           <section className={styles.section}>
-            <h2 className={styles.h2}>Inside the 2026 Field Manual</h2>
+            <h2 className={styles.h2}>What you’ll learn</h2>
             <p className={styles.sub}>
-              Every chapter combines visual operations diagrams, exact commercial freight formulas, real-world dispatch case studies,
-              practice drills, and an interactive quiz. Click any track to preview its syllabus.
+              Each chapter includes a worked example, a practice task and a quiz.
             </p>
             <div className={styles.showcaseGrid}>
               {TRACK_SHOWCASE.map((item) => (
                 <Link key={item.title} href={item.href} className={styles.showcaseCard}>
-                  <img src={item.img} alt={item.title} loading="lazy" decoding="async" />
                   <div className={styles.showcaseBody}>
                     <span className={styles.sneakBadge}>{item.tag}</span>
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
                     <span className={styles.showcaseLink}>
-                      Preview chapter syllabus <ArrowRight size={14} />
+                      Preview chapter <ArrowRight size={14} aria-hidden />
                     </span>
                   </div>
                 </Link>
@@ -260,7 +215,7 @@ export default async function DispatchBiblePage() {
             <div className={styles.paywallGrid}>
               <div>
                 <span className={styles.upsellPill}>
-                  <Sparkles size={14} /> {owned ? "Enrolled · Full Manual Active" : "Launch Discount · ₦30,000 → ₦20,000 (33% Off)"}
+                  {owned ? "Enrolled" : "Full course"}
                 </span>
                 <h2 className={styles.h2}>
                   {owned ? "You own The Dispatch Bible (2026 Edition)" : `Unlock all ${dispatchCourse.modules.length} chapters, quizzes & the Certification Exam`}
@@ -268,7 +223,7 @@ export default async function DispatchBiblePage() {
                 <p className={styles.sub}>
                   {owned
                     ? `All ${dispatchCourse.modules.length} chapters, case studies, scripts, quizzes, and the ${dispatchCourse.finalExam.timeLimitMinutes}-minute Certification Exam (unlocks once all chapters are complete) are active on your account.`
-                    : "Go from complete beginner to confident independent freight dispatcher — able to vet brokers, calculate deadhead margins in 60 seconds, negotiate high-RPM US loads, and run a compliant dispatch desk from Nigeria."}
+                    : "Practice choosing a load, checking the paperwork, and handling problems between pickup and delivery."}
                 </p>
 
                 {!owned && (
@@ -277,16 +232,16 @@ export default async function DispatchBiblePage() {
                       <strong>Free Preview (₦0)</strong>
                       <ul>
                         <li><CheckCircle2 size={15} /> Chapter 01: Earning in USD from Nigeria — Benefits &amp; Income Breakdown</li>
-                        <li><CheckCircle2 size={15} /> Real 1–10 truck USD/Naira math, pitch case study + chapter quiz</li>
+                        <li><CheckCircle2 size={15} /> Worked fee examples, a case study and a quiz</li>
                       </ul>
                     </div>
                     <div className={`${styles.compareBox} ${styles.compareBoxFeatured}`}>
-                      <strong>Full Dispatch Bible (₦20,000)</strong>
+                      <strong>Full Dispatch Bible</strong>
                       <ul>
-                        <li><CheckCircle2 size={15} /> All {dispatchCourse.modules.length} chapters across 4 operational parts</li>
-                        <li><CheckCircle2 size={15} /> 10 equipment specs, RPM math, 8-point RateCon &amp; HOS mastery</li>
+                        <li><CheckCircle2 size={15} /> All {dispatchCourse.modules.length} chapters</li>
+                        <li><CheckCircle2 size={15} /> Trailer specs, rate calculations, rate confirmations and driver hours</li>
                         <li><CheckCircle2 size={15} /> Word-for-word phone scripts, email templates &amp; 8 crisis playbooks</li>
-                        <li><CheckCircle2 size={15} /> Nigeria-to-USA VoIP, Grey/Raenest USD ACH &amp; US LLC guide</li>
+                        <li><CheckCircle2 size={15} /> Phone and payment options for dispatching from Nigeria</li>
                         <li><CheckCircle2 size={15} /> {dispatchCourse.finalExam.timeLimitMinutes}-min Certification Exam + interactive RateCon &amp; ELD labs</li>
                       </ul>
                     </div>
@@ -302,7 +257,7 @@ export default async function DispatchBiblePage() {
                 <p className={styles.checkoutHint}>
                   {owned
                     ? "Jump into any chapter below."
-                    : "Instant access right after payment via your Work Proxy Wallet or Card."}
+                    : "Pay by card or with your Work Proxy wallet."}
                 </p>
                 <BuyProduct productId={DISPATCH_PRODUCT_ID} returnPath={DISPATCH_HOME} />
               </div>
@@ -313,7 +268,7 @@ export default async function DispatchBiblePage() {
         <section id="chapters" className={styles.section}>
           <h2 className={styles.h2}>Full {dispatchCourse.modules.length}-chapter table of contents</h2>
           <p className={styles.sub}>
-            Structured across four progressive operational parts. Chapter 01 is open to everyone; click any locked chapter to preview its goals and diagrams.
+            Read chapter 1 free or preview the topics in any chapter.
           </p>
           {parts.map((group) => (
             <div key={group.part} className={styles.part}>
@@ -342,10 +297,12 @@ export default async function DispatchBiblePage() {
                         )}
                       </div>
                       <h3 className={styles.moduleTitle}>{item.title}</h3>
-                      {item.goals[0] && <p className={styles.moduleGoal}>{item.goals[0]}</p>}
+                      {free
+                        ? <p className={styles.moduleGoal}>Compare sample dispatch fees and take the quiz.</p>
+                        : item.goals[0] && <p className={styles.moduleGoal}>{item.goals[0]}</p>}
                       <div className={styles.moduleMeta}>
                         <span><Clock size={13} /> {item.estimatedTime}</span>
-                        <span>{mcqCount(item.quiz.questions)} quiz MCQs</span>
+                        <span>{mcqCount(item.quiz.questions)} quiz questions</span>
                         {quiz && <span>Score {quiz.correct}/{quiz.total}</span>}
                       </div>
                     </Link>
@@ -378,7 +335,7 @@ export default async function DispatchBiblePage() {
         </section>
 
         <section className={styles.section}>
-          <h2 className={styles.h2}>Orientation, Four Pillars &amp; Master Resource Directory</h2>
+          <h2 className={styles.h2}>Course guide and resources</h2>
           <p className={styles.sub}>How to use this field manual, regulatory disclaimer, and the complete bookmarked directory of load boards, VoIP providers, USD banking rails, and dispatch simulators.</p>
           {[...dispatchCourse.intro, ...dispatchCourse.appendix].map((section, idx) => (
             <details key={section.title} className={styles.guideDetails} open={idx === 0}>
