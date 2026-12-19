@@ -6,7 +6,7 @@
   "intro": [
     {
       "title": "How to Use This Field Manual: The Four Pillars",
-      "markdown": "![Figure 0.1: The Dispatch Bible — 2026 Master Field Manual Cover Artwork. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_cover.jpg)\n\n1. **Study:** Absorb the structural, statutory, and mechanical realities of US trucking before negotiating a single load. Mastering trailer dimensions, axle weight tolerances, and **49 CFR § 371.2** gives you instant authority on broker calls.\n2. **Calculate:** Never judge a load by gross revenue. Work every **Loaded RPM**, **All-In RPM**, **deadhead penalty**, and **break-even CPM** formula manually until commercial freight math takes under 60 seconds.\n3. **Speak Out Loud:** Phone negotiation is an acoustic performance. Deliver the word-for-word scripts in Chapter 9 (Emergencies) (Scripts) aloud daily — calm pacing, rate anchoring, and confident counter-offers project veteran credibility from day one.\n4. **Simulate:** Work through all 8 high-stress crisis playbooks in Chapter 9 (Emergencies), the 30-day sprint drills in Chapter 2 (Legal Foundations)0, and the interactive RateCon & ELD inspection labs inside the Final Certification Exam."
+      "markdown": "![Figure 0.1: The Dispatch Bible — 2026 Master Field Manual Cover Artwork. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_cover.jpg)\n\n1. **Study:** Absorb the structural, statutory, and mechanical realities of US trucking before negotiating a single load. Mastering trailer dimensions, axle weight tolerances, and **49 CFR § 371.2** gives you instant authority on broker calls.\n2. **Calculate:** Never judge a load by gross revenue. Work every **Loaded RPM**, **All-In RPM**, **deadhead penalty**, and **break-even CPM** formula manually until commercial freight math takes under 60 seconds.\n3. **Speak Out Loud:** Phone negotiation is an acoustic performance. Deliver the word-for-word scripts in Chapter 8 and the call simulations in Chapter 13 aloud daily — calm pacing, rate anchoring, and confident counter-offers.\n4. **Simulate:** Work the 8 crisis playbooks in Chapter 9, the 30-day checklist in Chapter 11, the Part 5 desk playbooks (booking SOP, detention, regions, break-even RPM, new-MC brokers, and KPIs), and the RateCon and ELD labs on the certification exam."
     },
     {
       "title": "Legal & Regulatory Educational Disclaimer",
@@ -242,7 +242,7 @@
           "alt": "Figure 2.1: Commercial Trailer Technical Specifications & Axle Schematics across Dry Van, Reefer, Flatbed, and Step Deck. Source: Work Proxy Dispatch Bible (2026 Edition)."
         }
       ],
-      "lesson": "## 2.1 Detailed Commercial Equipment Specifications\n\nA dispatcher must know exact equipment dimensions, legal payload limits, deck heights, and accessory gear. Tendering a load that exceeds trailer height or legal scaling weight creates stranded drivers, overweight citations, and cancelled Rate Confirmations.\n\n![Figure 2.1: Commercial Trailer Technical Specifications & Axle Schematics across Dry Van, Reefer, Flatbed, and Step Deck. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_equipment.jpg)\n\n### Table 2.1: Comprehensive Commercial Equipment Matrix\n\n| Equipment Type | Standard Dimensions | Payload Capacity | Deck Height | Standard Securement Gear | Primary Commodities Hauled |\n| --- | --- | --- | --- | --- | --- |\n| **53' Dry Van** | 53'L × 102\"W × 110\"H | 44,000 – 45,500 lbs | 48\" – 52\" (Dock high) | E-track straps, load bars, shoring beams | Palletized general freight, retail, paper, dry food |\n| **53' Reefer** | 53'L × 102\"W × 104\"–108\"H | 42,000 – 43,500 lbs | 48\" – 52\" (Dock high) | Insulated bulkheads, reefer chutes, load bars | Frozen meat, fresh produce, dairy, pharma, floral |\n| **48'/53' Flatbed** | 48'–53'L × 102\"W | 46,000 – 48,000 lbs | 60\" (5 feet) | 4\" winches/straps, chains, binders, 4'/8' tarps | Lumber, structural steel, rebar, pipe, crated machinery |\n| **Step Deck** | 10'–11' top deck, 37'–42' well | 44,000 – 46,000 lbs | 36\" – 40\" (lower well) | Chains, binders, straps, drop-deck tarps | Tractors, tall industrial skids, heavy equipment |\n| **Conestoga** | 48'–53'L × 102\"W × 100\"H | 42,000 – 44,000 lbs | 60\" (Flat) / 38\" (Step) | Roll-tarp canopy, interior D-rings, straps, chains | High-value machinery, steel coils, aerospace parts |\n| **Power Only** | Tractor only (Tandem axle) | Matches pulled trailer | Standard sliding 5th wheel | Pintle hook, gladhands, electrical pigtails | Trailer repositioning, pre-loaded shipper drop trailers |\n| **Hotshot (CDL)** | 35' – 40' Gooseneck | 15,000 – 18,000 lbs | 34\" – 36\" (Low-profile) | 2\" straps, mini chains, binders, coil racks, tarps | Oilfield pipe, compact machinery, urgent partials |\n| **Hotshot (Non-CDL)** | 30' – 35' Gooseneck | 7,000 – 9,500 lbs (<26,001 GVWR) | 34\" – 36\" | 2\" ratchets, chains, coil racks, light lumber tarps | Light steel, building materials, utility equipment |\n| **Box Truck (26ft)** | 26'L × 102\"W × 102\"H | 8,000 – 10,000 lbs (Non-CDL) | Dock high / Liftgate | E-track straps, pallet jack, hand truck, blankets | Local retail distribution, final-mile, residential LTL |\n| **Sprinter / Cargo Van** | 136\" – 170\" Wheelbase | 2,500 – 4,000 lbs | Ground level | Floor tie-down D-rings, ratchet straps | Expedited automotive freight, parcel, medical cargo |\n\n## 2.2 The Broker Rapid-Fire Equipment Q&A Guide\n\nBrokers vet your operational competence within **30 seconds** on open-deck and specialized freight calls. Memorize these exact answers:\n\n1. **\"What kind of floor does your dry van have?\"** — *\"Heavy-duty hardwood oak flooring with steel scuff plates throughout. Fully inspected with zero soft spots, rot, or punctures.\"*\n2. **\"Can your reefer run continuous or start-stop, and what year is the unit?\"** — *\"The unit is a 2023 Thermo King with pre-trip certified diagnostics, capable of continuous sub-zero deep freeze or cycle-sentry mode with real-time telematics tracking.\"*\n3. **\"How much deck space do you have open, and what is your legal weight capacity?\"** — *\"Driver has 48 feet of clear, unobstructed deck space and scales legally at 48,000 pounds full fuel.\"*\n4. **\"Does your flatbed driver carry coil racks and beveled timber?\"** — *\"Yes, driver carries eight heavy-gauge steel coil racks, beveled hardwood timbers, rubber friction mats, and edge protectors for steel coils.\"*\n5. **\"What size tarps are on the trailer right now?\"** — *\"Two full 8-foot drop lumber tarps made of heavy 18-oz waterproof vinyl with three rows of D-rings, capable of completely encasing full-height tall loads.\"*\n6. **\"What grade chains and binders is your open deck running?\"** — *\"Grade 70 transport chains (5/16\" and 3/8\") paired with matching ratchet binders. No snap binders.\"*\n7. **\"Is your hotshot setup CDL or Non-CDL, and what is the exact trailer deck height?\"** — *\"Class A CDL hotshot with a 40-foot gooseneck trailer, 16,500 pounds legal payload capacity, and a 35-inch deck height with low-profile tires.\"*\n8. **\"Does the box truck have a liftgate and a pallet jack onboard?\"** — *\"Yes, equipped with a 3,000-pound tuckunder hydraulic liftgate, standard heavy-duty manual pallet jack, and two rows of E-track with four ratchet straps.\"*\n9. **\"What is the interior width between the wheel wells on your Sprinter van?\"** — *\"Full 53 inches between the wheel wells, easily fitting two standard 48×40 pallets flat, rated for 3,500 pounds payload.\"*\n10. **\"Does your flatbed have a sliding rear axle for California compliance?\"** — *\"Yes, California-legal sliding tandem setup configured to maintain under 40 feet from kingpin to center of the rear axle.\"*",
+      "lesson": "## 2.1 Detailed Commercial Equipment Specifications\n\nA dispatcher must know exact equipment dimensions, legal payload limits, deck heights, and accessory gear. Tendering a load that exceeds trailer height or legal scaling weight creates stranded drivers, overweight citations, and cancelled Rate Confirmations.\n\n![Figure 2.1: Commercial Trailer Technical Specifications & Axle Schematics across Dry Van, Reefer, Flatbed, and Step Deck. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_equipment.jpg)\n\n### Table 2.1: Comprehensive Commercial Equipment Matrix\n\n| Equipment Type | Standard Dimensions | Payload Capacity | Deck Height | Standard Securement Gear | Primary Commodities Hauled |\n| --- | --- | --- | --- | --- | --- |\n| **53' Dry Van** | 53'L × 102\"W × 110\"H | 44,000 – 45,500 lbs | 48\" – 52\" (Dock high) | E-track straps, load bars, shoring beams | Palletized general freight, retail, paper, dry food |\n| **53' Reefer** | 53'L × 102\"W × 104\"–108\"H | 42,000 – 43,500 lbs | 48\" – 52\" (Dock high) | Insulated bulkheads, reefer chutes, load bars | Frozen meat, fresh produce, dairy, pharma, floral |\n| **48'/53' Flatbed** | 48'–53'L × 102\"W | 46,000 – 48,000 lbs | 60\" (5 feet) | 4\" winches/straps, chains, binders, 4'/8' tarps | Lumber, structural steel, rebar, pipe, crated machinery |\n| **Step Deck** | 10'–11' top deck, 37'–42' well | 44,000 – 46,000 lbs | 36\" – 40\" (lower well) | Chains, binders, straps, drop-deck tarps | Tractors, tall industrial skids, heavy equipment |\n| **Conestoga** | 48'–53'L × 102\"W × 100\"H | 42,000 – 44,000 lbs | 60\" (Flat) / 38\" (Step) | Roll-tarp canopy, interior D-rings, straps, chains | High-value machinery, steel coils, aerospace parts |\n| **Power Only** | Tractor only (Tandem axle) | Matches pulled trailer | Standard sliding 5th wheel | Pintle hook, gladhands, electrical pigtails | Trailer repositioning, pre-loaded shipper drop trailers |\n| **Hotshot (CDL)** | 35' – 40' Gooseneck | 15,000 – 18,000 lbs | 34\" – 36\" (Low-profile) | 2\" straps, mini chains, binders, coil racks, tarps | Oilfield pipe, compact machinery, urgent partials |\n| **Hotshot (Non-CDL)** | 30' – 35' Gooseneck | 7,000 – 9,500 lbs (<26,001 GVWR) | 34\" – 36\" | 2\" ratchets, chains, coil racks, light lumber tarps | Light steel, building materials, utility equipment |\n| **Box Truck (26ft)** | 26'L × 102\"W × 102\"H | 8,000 – 10,000 lbs (Non-CDL) | Dock high / Liftgate | E-track straps, pallet jack, hand truck, blankets | Local retail distribution, final-mile, residential LTL |\n| **Sprinter / Cargo Van** | 136\" – 170\" Wheelbase | 2,500 – 4,000 lbs | Ground level | Floor tie-down D-rings, ratchet straps | Expedited automotive freight, parcel, medical cargo |\n\n## 2.2 The Broker Rapid-Fire Equipment Q&A Guide\n\nBrokers vet your operational competence within **30 seconds** on open-deck and specialized freight calls. Memorize these exact answers:\n\n1. **\"What kind of floor does your dry van have?\"** — *\"Heavy-duty hardwood oak flooring with steel scuff plates throughout. Fully inspected with zero soft spots, rot, or punctures.\"*\n2. **\"Can your reefer run continuous or start-stop, and what year is the unit?\"** — *\"The unit is a 2023 Thermo King with pre-trip certified diagnostics, capable of continuous sub-zero deep freeze or cycle-sentry mode with real-time telematics tracking.\"*\n3. **\"How much deck space do you have open, and what is your legal weight capacity?\"** — *\"Driver has 48 feet of clear, unobstructed deck space and scales legally at 48,000 pounds full fuel.\"*\n4. **\"Does your flatbed driver carry coil racks and beveled timber?\"** — *\"Yes, driver carries eight heavy-gauge steel coil racks, beveled hardwood timbers, rubber friction mats, and edge protectors for steel coils.\"*\n5. **\"What size tarps are on the trailer right now?\"** — *\"Two full 8-foot drop lumber tarps made of heavy 18-oz waterproof vinyl with three rows of D-rings, capable of completely encasing full-height tall loads.\"*\n6. **\"What grade chains and binders is your open deck running?\"** — *\"Grade 70 transport chains (5/16\" and 3/8\") paired with matching ratchet binders. No snap binders.\"*\n7. **\"Is your hotshot setup CDL or Non-CDL, and what is the exact trailer deck height?\"** — *\"Class A CDL hotshot with a 40-foot gooseneck trailer, 16,500 pounds legal payload capacity, and a 35-inch deck height with low-profile tires.\"*\n8. **\"Does the box truck have a liftgate and a pallet jack onboard?\"** — *\"Yes, equipped with a 3,000-pound tuckunder hydraulic liftgate, standard heavy-duty manual pallet jack, and two rows of E-track with four ratchet straps.\"*\n9. **\"What is the interior width between the wheel wells on your Sprinter van?\"** — *\"Full 53 inches between the wheel wells, easily fitting two standard 48×40 pallets flat, rated for 3,500 pounds payload.\"*\n10. **\"Does your flatbed have a sliding rear axle for California compliance?\"** — *\"Yes, California-legal sliding tandem setup configured to maintain under 40 feet from kingpin to center of the rear axle.\"*\n## 2.3 Which Trailer to Learn First (Pay vs. Difficulty)\n\nChapter 16 holds the full niche matrix. Use this snapshot when a carrier asks which trailer a new dispatcher should learn.\n\nA 2023 training-desk comparison, **not** the live 2026 bands in Chapter 5, put a comparable haul near **\\$2.07/mile on a dry van**, **\\$2.47/mile on a reefer**, and **\\$2.49/mile on a flatbed**. The gap is the work: a dry van is often book-and-monitor; a reefer needs continuous temperature control (spoiled freight is on the carrier); a flatbed or step deck needs straps, chains, binders, and tarps the dispatcher must confirm before the truck rolls.\n\nAt a **4.5%** fee on a **400-mile** load, that snapshot produced about **\\$828** dry-van gross (**~\\$37** commission) versus about **\\$988** reefer gross (**~\\$44**). Flatbed paid a little more and demanded the most securement knowledge. The practical starter recommendation from that comparison: **learn reefer first** if you want pay above dry van without jumping straight into open-deck securement. Keep the operating floor from the desk: **about \\$2/mile all-in is the walk-away baseline**, and specialized equipment (reefer, flatbed, step deck, RGN, Conestoga, hazmat, oversized) should clear more. Quote live loads with the Chapter 5 bands, then check the carrier's own break-even in Chapter 19.\n",
       "examples": [
         {
           "title": "Rejecting an Over-Height Cargo Tender on a Standard 48' Flatbed",
@@ -342,7 +342,7 @@
         "Build a standardized cloud folder hierarchy and VoIP call-recording workflow for audit-proof carrier management."
       ],
       "images": [],
-      "lesson": "## 3.1 Professional Load Board Mastery\n\nYour load board subscriptions are your real-time market intelligence and freight pipeline. Configure them for speed, rate visibility, and broker credit protection:\n\n- **DAT One (`dat.com/one`):** The primary industry benchmark for spot-market dry van and reefer freight volume. Master the **RateView** analytics engine to compare 7-day, 15-day, and 30-day historical lane averages alongside live **load-to-truck ratios**. Always check integrated broker credit scores (target **90+ credit score** and **under 30 days-to-pay**).\n- **Truckstop (`truckstop.com`):** The premier load board for **open-deck** (flatbed, step deck, heavy haul) and specialized freight, featuring **Book It Now** instant booking integrations and carrier performance metrics.\n- **123Loadboard (`123loadboard.com`):** Cost-effective secondary board especially strong for **26ft box trucks, hotshots, and regional LTL** capacity, with built-in mileage and routing tools.\n\n## 3.2 Routing, Verification & Anti-Fraud Tools\n\n- **Truck-Specific GPS Navigation:** Never plan commercial truck routes with consumer apps (Google Maps / Apple Maps). Use **Trucker Path (`truckerpath.com`)** or **Hammer App (`hammerapp.com`)** to route around low-clearance bridges, commercial weight restrictions, hazmat prohibitions, and weigh stations.\n- **FMCSA SAFER System (`safer.fmcsa.dot.gov`):** Pull the official Company Snapshot daily. Verify active operating authority status, **MCS-150** biennial update dates, Out-of-Service (OOS) percentages, and safety ratings before booking freight.\n- **Fraud & Identity Verification:** Cross-reference every broker's phone number and email domain against their official FMCSA SAFER record to stop identity spoofing and double-brokering scams before a single wheel rolls.\n\n## 3.3 Home Office Architecture & Cloud Data Hierarchy\n\nRun a disciplined administrative workstation:\n- **Dedicated VoIP Business Phone** (RingCentral, OpenPhone, KrispCall, or Dialpad) with **automatic call recording** enabled for all rate negotiations.\n- **Dual Monitors** for side-by-side load board scanning, RateView checks, and truck routing.\n- **Standardized Cloud Directory Hierarchy** (Google Drive or Dropbox):\n\n```text\nMASTER DISPATCH OPERATIONS/\n├── CARRIERS_ONBOARDED/\n│   └── [Carrier Name_DOT_MC]/\n│       ├── 01_Onboarding_Packet (W-9, COI, MC Authority, NOA, Agreement, LPOA)\n│       ├── 02_Active_Loads (RateCons, Driver Instructions, BOLs)\n│       ├── 03_Completed_PODs (Signed clean PODs, Lumper Receipts)\n│       └── 04_Invoicing_Accounting (Factoring confirmations, Service Fee Invoices)\n├── TEMPLATES_AND_SCRIPTS/\n└── MARKET_RATE_TRACKING/\n```",
+      "lesson": "## 3.1 Professional Load Board Mastery\n\nYour load board subscriptions are your real-time market intelligence and freight pipeline. Configure them for speed, rate visibility, and broker credit protection:\n\n- **DAT One (`dat.com/one`):** The primary industry benchmark for spot-market dry van and reefer freight volume. Master the **RateView** analytics engine to compare 7-day, 15-day, and 30-day historical lane averages alongside live **load-to-truck ratios**. Always check integrated broker credit scores (target **90+ credit score** and **under 30 days-to-pay**).\n- **Truckstop (`truckstop.com`):** The premier load board for **open-deck** (flatbed, step deck, heavy haul) and specialized freight, featuring **Book It Now** instant booking integrations and carrier performance metrics.\n- **123Loadboard (`123loadboard.com`):** Cost-effective secondary board especially strong for **26ft box trucks, hotshots, and regional LTL** capacity, with built-in mileage and routing tools.\n\n## 3.2 Routing, Verification & Anti-Fraud Tools\n\n- **Truck-Specific GPS Navigation:** Never plan commercial truck routes with consumer apps (Google Maps / Apple Maps). Use **Trucker Path (`truckerpath.com`)** or **Hammer App (`hammerapp.com`)** to route around low-clearance bridges, commercial weight restrictions, hazmat prohibitions, and weigh stations.\n- **FMCSA SAFER System (`safer.fmcsa.dot.gov`):** Pull the official Company Snapshot daily. Verify active operating authority status, **MCS-150** biennial update dates, Out-of-Service (OOS) percentages, and safety ratings before booking freight.\n- **Fraud & Identity Verification:** Cross-reference every broker's phone number and email domain against their official FMCSA SAFER record to stop identity spoofing and double-brokering scams before a single wheel rolls.\n\n## 3.3 Home Office Architecture & Cloud Data Hierarchy\n\nRun a disciplined administrative workstation:\n- **Dedicated VoIP Business Phone** (RingCentral, OpenPhone, KrispCall, or Dialpad) with **automatic call recording** enabled for all rate negotiations.\n- **Dual Monitors** for side-by-side load board scanning, RateView checks, and truck routing.\n- **Standardized Cloud Directory Hierarchy** (Google Drive or Dropbox):\n\n```text\nMASTER DISPATCH OPERATIONS/\n├── CARRIERS_ONBOARDED/\n│   └── [Carrier Name_DOT_MC]/\n│       ├── 01_Onboarding_Packet (W-9, COI, MC Authority, NOA, Agreement, LPOA)\n│       ├── 02_Active_Loads (RateCons, Driver Instructions, BOLs)\n│       ├── 03_Completed_PODs (Signed clean PODs, Lumper Receipts)\n│       └── 04_Invoicing_Accounting (Factoring confirmations, Service Fee Invoices)\n├── TEMPLATES_AND_SCRIPTS/\n└── MARKET_RATE_TRACKING/\n```\n## 3.4 Load-Board Cost, Search Filters, and Amazon Relay Power-Only\n\nTwo boards cover most spot freight: **DAT** and **Truckstop**. A 2024 home-dispatch walkthrough budgeted about **\\$35 per month each** (about **\\$70** of overhead) and was explicit that **a dispatcher does not need a personal MC or USDOT number** to buy a seat. You book under the **carrier's** MC. Package prices move — one 2023 setup quote put a fuller DAT seat nearer **\\$180/month** — so confirm the current plan before you put it in the carrier's budget. Search **both boards at once**. Filter by **origin, radius, trailer type, and pickup date**. Judge the row by **rate per mile, deadhead, and the outbound market**, not the headline dollars.\n\n**Amazon Relay** is a separate market, most useful for **power-only** (tractor, no trailer). Amazon stages the loaded trailer; the driver hooks and goes. There is no broker haggle, the app shows the gate, and loads can post around the clock. Treat it as an **extra** source in a thin spot market, not the only board. A 2023 example: spot freight around San Jose was near **\\$1.92/mile**, while Relay was paying better because of the local facility density. The same walkthrough put Relay's holiday peak from about **mid-November through early January**, with examples from **\\$3 to \\$5/mile**, and warned that a high performance score (on time, correct check-in/out, not declining assigned \"post your truck\" loads) is what unlocks the better offers.\n\nEligibility sits on the **carrier**, not on you: active USDOT, interstate authority, a valid MC, an acceptable FMCSA safety rating, BASIC scores inside Amazon's limits (that 2023 note used unsafe driving and HOS under 60% and vehicle maintenance under 75% — re-check the live thresholds), and the insurance Amazon lists. The carrier must be a U.S. entity. Do not mask a location to force an application through. If you dispatch from abroad, you work inside the carrier's authorized account.\n",
       "examples": [
         {
           "title": "Spotting a Spoofed Broker Before Sending a Carrier Packet",
@@ -552,7 +552,7 @@
           "alt": "Figure 5.1: The 10-Step End-to-End Dispatch Lifecycle Flowchart from Morning Roll Call to Weekly Service Fee Invoicing. Source: Work Proxy Dispatch Bible (2026 Edition)."
         }
       ],
-      "lesson": "## 5.1 The 10-Step Daily Operational Sequence\n\nConsistent execution separates 1-truck amateurs from scalable dispatch agencies. Follow this exact 10-step sequence on every single load:\n\n![Figure 5.1: The 10-Step End-to-End Dispatch Lifecycle Flowchart from Morning Roll Call to Weekly Service Fee Invoicing. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_workflow.jpg)\n\n1. **Driver Morning Roll Call & HOS Audit (07:00 – 07:30):** Confirm physical location, remaining driving/duty hours, trailer condition, and exact availability ETA.\n2. **Load Board Filtering & Lane Analytics (07:30 – 08:30):** Scan DAT One and Truckstop for freight within a **≤50-mile deadhead radius** delivering into strong outbound markets.\n3. **Broker Calling & Rate Negotiation:** Qualify commodity, scaling weight, and appointment times, then anchor high and negotiate using Chapter 7 scripts.\n4. **Carrier Packet Transmission:** Email the complete onboarding packet (**W-9, COI, MC Authority Letter, and Notice of Assignment [NOA]**).\n5. **Rate Confirmation (RateCon) Audit & Execution:** Audit all 8 checkpoints below. Strike unfair penalty clauses before the carrier signs.\n6. **Driver Dispatch Sheet Delivery:** Send one clean dispatch sheet with shipper/receiver addresses, pickup/PO numbers, appointment times, contacts, and special notes.\n7. **In-Transit Check-Calls & Tracking Activation:** Verify **MacroPoint, Trucker Tools, or project44** tracking is live. Send proactive check-calls at arrival, loaded, departure, and transit midpoint.\n8. **Delivery & Clean POD Collection:** Confirm receiver arrival and remind the driver to obtain an official, stamped, signed **clean Proof of Delivery (POD)** noting zero damage or shortage.\n9. **Factoring Package Transmission:** Merge the signed RateCon, clean POD, and lumper receipts into a single clean PDF and upload to the carrier's factoring company for same-day payment.\n10. **Weekly Service Fee Invoicing:** Send your weekly dispatch fee invoice (e.g., 8% of gross linehaul) to the motor carrier per your service agreement.\n\n## 5.2 The 8-Point Rate Confirmation Audit Checklist\n\nNever sign a RateCon blindly. Verify all 8 points first:\n\n1. **Exact Legal Entities:** Broker and carrier legal names, addresses, and MC/USDOT numbers match SAFER records.\n2. **Agreed Financial Consideration:** Linehaul rate, fuel surcharge, and negotiated accessorials match your verbal call.\n3. **Pickup & Delivery Locations:** Exact facility names, street addresses, and dock/suite numbers.\n4. **Appointment Structure:** Hard dock appointment vs. open FCFS window (e.g., 08:00–14:00).\n5. **Commodity Weight & Count:** Stated weight fits the trailer's legal capacity (e.g., ≤44,500 lbs dry van; ≤43,500 lbs reefer).\n6. **Trailer Type & Special Equipment:** Air-ride, food-grade, reefer temp set-point (continuous vs. start-stop), or tarps match the truck.\n7. **Fine Print & Penalties:** Strike out unreasonable late-delivery penalties (e.g., `$150/hr` or `$250/hr` deduction for traffic delays) before signing.\n8. **Detention Terms & Notification Protocol:** Verify free-time threshold (2 hrs), hourly rate, and required check-in email protocol.\n\n## 5.3 A–Z Master Freight Terminology Glossary\n\n- **Accessorial:** Supplementary fee beyond linehaul transit (detention, layover, tarps, lumper, TONU).\n- **Backhaul:** Return trip hauling freight back toward home base or a primary production market.\n- **Bill of Lading (BOL):** Legal contract of carriage, receipt of goods, and title document between shipper and carrier.\n- **Bobtail:** Operating a semi-tractor with no trailer attached.\n- **Certificate of Insurance (COI):** Official document certifying liability and cargo insurance, naming the broker as certificate holder.\n- **Deadhead:** Empty miles driven without paying cargo.\n- **Detention:** Hourly compensation when a shipper/receiver holds a truck past free time (typically 2 hours).\n- **Electronic Logging Device (ELD):** Engine-synchronized hardware automatically recording driver Hours of Service.\n- **Headhaul:** Primary high-volume, high-paying outbound leg from a production market.\n- **Layover:** Daily fee (\\$150–\\$350) when held overnight through no fault of the carrier.\n- **Lumper:** Third-party warehouse labor hired to load/unload pallets.\n- **Notice of Assignment (NOA):** Factoring notice directing brokers to pay the factoring company on the carrier's behalf.\n- **Proof of Delivery (POD):** Signed and dated BOL confirming delivery in good order.\n- **Shipper Load and Count (SLC):** BOL notation proving the shipper loaded and sealed the trailer without driver inspection, protecting the carrier from piece-count shortage claims.\n- **Truck Ordered Not Used (TONU):** Cancellation fee (\\$150–\\$250) when a confirmed load is cancelled after dispatch.\n\n## 5.4 The Day-Before Reload Check\n\nIf a driver delivers Wednesday morning, start the outbound search on Tuesday. Do not wait until the truck is empty to find out what freight is available.\n\n- **Before the current delivery:** Confirm the appointment and its time zone, the driver’s realistic empty time, available driving hours, equipment, and home-time deadline. Leave a buffer for unloading and traffic.\n- **Shortlist two options:** Record the primary and fallback loads, including empty miles to pickup, pickup window, destination, offered rate, and number to call. A listing is not a confirmed booking.\n- **Before accepting a reload:** Check the real pickup window with the broker and verify the driver can make it safely after the current stop. If the timing is too tight, ask for a later window or move to the fallback. Do not promise an arrival time based on a best-case unload.\n- **At handoff:** Tell the driver what is confirmed, what is only an option, and when you will check again. If the current stop runs late, recheck the clock and update the broker before the next appointment is missed.",
+      "lesson": "## 5.1 The 10-Step Daily Operational Sequence\n\nConsistent execution separates 1-truck amateurs from scalable dispatch agencies. Follow this exact 10-step sequence on every single load:\n\n![Figure 5.1: The 10-Step End-to-End Dispatch Lifecycle Flowchart from Morning Roll Call to Weekly Service Fee Invoicing. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_workflow.jpg)\n\n1. **Driver Morning Roll Call & HOS Audit (07:00 – 07:30):** Confirm physical location, remaining driving/duty hours, trailer condition, and exact availability ETA.\n2. **Load Board Filtering & Lane Analytics (07:30 – 08:30):** Scan DAT One and Truckstop for freight within a **≤50-mile deadhead radius** delivering into strong outbound markets.\n3. **Broker Calling & Rate Negotiation:** Qualify commodity, scaling weight, and appointment times, then anchor high and negotiate using Chapter 7 scripts.\n4. **Carrier Packet Transmission:** Email the complete onboarding packet (**W-9, COI, MC Authority Letter, and Notice of Assignment [NOA]**).\n5. **Rate Confirmation (RateCon) Audit & Execution:** Audit all 8 checkpoints below. Strike unfair penalty clauses before the carrier signs.\n6. **Driver Dispatch Sheet Delivery:** Send one clean dispatch sheet with shipper/receiver addresses, pickup/PO numbers, appointment times, contacts, and special notes.\n7. **In-Transit Check-Calls & Tracking Activation:** Verify **MacroPoint, Trucker Tools, or project44** tracking is live. Send proactive check-calls at arrival, loaded, departure, and transit midpoint.\n8. **Delivery & Clean POD Collection:** Confirm receiver arrival and remind the driver to obtain an official, stamped, signed **clean Proof of Delivery (POD)** noting zero damage or shortage.\n9. **Factoring Package Transmission:** Merge the signed RateCon, clean POD, and lumper receipts into a single clean PDF and upload to the carrier's factoring company for same-day payment.\n10. **Weekly Service Fee Invoicing:** Send your weekly dispatch fee invoice (e.g., 8% of gross linehaul) to the motor carrier per your service agreement.\n\n## 5.2 The 8-Point Rate Confirmation Audit Checklist\n\nNever sign a RateCon blindly. Verify all 8 points first:\n\n1. **Exact Legal Entities:** Broker and carrier legal names, addresses, and MC/USDOT numbers match SAFER records.\n2. **Agreed Financial Consideration:** Linehaul rate, fuel surcharge, and negotiated accessorials match your verbal call.\n3. **Pickup & Delivery Locations:** Exact facility names, street addresses, and dock/suite numbers.\n4. **Appointment Structure:** Hard dock appointment vs. open FCFS window (e.g., 08:00–14:00).\n5. **Commodity Weight & Count:** Stated weight fits the trailer's legal capacity (e.g., ≤44,500 lbs dry van; ≤43,500 lbs reefer).\n6. **Trailer Type & Special Equipment:** Air-ride, food-grade, reefer temp set-point (continuous vs. start-stop), or tarps match the truck.\n7. **Fine Print & Penalties:** Strike out unreasonable late-delivery penalties (e.g., `$150/hr` or `$250/hr` deduction for traffic delays) before signing.\n8. **Detention Terms & Notification Protocol:** Verify free-time threshold (2 hrs), hourly rate, and required check-in email protocol.\n\n## 5.3 A–Z Master Freight Terminology Glossary\n\n- **Accessorial:** Supplementary fee beyond linehaul transit (detention, layover, tarps, lumper, TONU).\n- **Backhaul:** Return trip hauling freight back toward home base or a primary production market.\n- **Bill of Lading (BOL):** Legal contract of carriage, receipt of goods, and title document between shipper and carrier.\n- **Bobtail:** Operating a semi-tractor with no trailer attached.\n- **Certificate of Insurance (COI):** Official document certifying liability and cargo insurance, naming the broker as certificate holder.\n- **Deadhead:** Empty miles driven without paying cargo.\n- **Detention:** Hourly compensation when a shipper/receiver holds a truck past free time (typically 2 hours).\n- **Electronic Logging Device (ELD):** Engine-synchronized hardware automatically recording driver Hours of Service.\n- **Headhaul:** Primary high-volume, high-paying outbound leg from a production market.\n- **Layover:** Daily fee (\\$150–\\$350) when held overnight through no fault of the carrier.\n- **Lumper:** Third-party warehouse labor hired to load/unload pallets.\n- **Notice of Assignment (NOA):** Factoring notice directing brokers to pay the factoring company on the carrier's behalf.\n- **Proof of Delivery (POD):** Signed and dated BOL confirming delivery in good order.\n- **Shipper Load and Count (SLC):** BOL notation proving the shipper loaded and sealed the trailer without driver inspection, protecting the carrier from piece-count shortage claims.\n- **Truck Ordered Not Used (TONU):** Cancellation fee (\\$150–\\$250) when a confirmed load is cancelled after dispatch.\n\n## 5.4 The Day-Before Reload Check\n\nIf a driver delivers Wednesday morning, start the outbound search on Tuesday. Do not wait until the truck is empty to find out what freight is available.\n\n- **Before the current delivery:** Confirm the appointment and its time zone, the driver’s realistic empty time, available driving hours, equipment, and home-time deadline. Leave a buffer for unloading and traffic.\n- **Shortlist two options:** Record the primary and fallback loads, including empty miles to pickup, pickup window, destination, offered rate, and number to call. A listing is not a confirmed booking.\n- **Before accepting a reload:** Check the real pickup window with the broker and verify the driver can make it safely after the current stop. If the timing is too tight, ask for a later window or move to the fallback. Do not promise an arrival time based on a best-case unload.\n- **At handoff:** Tell the driver what is confirmed, what is only an option, and when you will check again. If the current stop runs late, recheck the clock and update the broker before the next appointment is missed.\n## 5.4 Booking Statuses, Rate Con, BOL, and POD\n\nA verbal \"we'll take it\" is not a booked load. Keep four statuses so the driver never rolls on a wish:\n\n| Status | What is true |\n| --- | --- |\n| **Opportunity** | You are still comparing the posting. |\n| **Under review** | You are confirming weight, appointments, stops, and the broker. |\n| **Pending confirmation** | Rate is agreed; the rate confirmation is not in your hands yet. |\n| **Confirmed** | You have read the rate confirmation and it matches the call. |\n\nThe **rate confirmation (rate con)** is the load-specific contract: carrier, lane, rate, weight, appointments, and accessorial rules. If a line does not match the call, stop and ask for a revised copy before the driver moves.\n\nThe **bill of lading (BOL)** is the shipping paper handed over at pickup. It names the shipper and receiver, the locations, and the check-in and check-out times. Carry it through delivery. **Proof of delivery (POD)** is often that same BOL signed by the receiver; sometimes it is a separate receipt. **Operational completion** means the freight is off the trailer. **Administrative completion** means the BOL/POD, lumper receipts, and any detention or layover approval are in the folder and the invoice can go out. Do not mark the load done at the dock if the paperwork is still missing.\n",
       "examples": [
         {
           "title": "Auditing a RateCon With a Hidden $200/Hour Traffic Penalty",
@@ -657,7 +657,7 @@
           "alt": "Figure 6.1: FMCSA Property-Carrying Hours of Service (HOS) Visual Clock showing the 11-Hour, 14-Hour, 30-Minute Break, and 60/70-Hour limits. Source: Work Proxy Dispatch Bible (2026 Edition)."
         }
       ],
-      "lesson": "## 6.1 The FMCSA Coercion Rule (49 CFR § 390.6)\n\nUnder federal law, dispatchers, brokers, and shippers are **strictly prohibited from coercing** commercial drivers to violate federal safety standards. Coercion occurs whenever anyone threatens to withhold future loads, dock pay, or impose financial penalties against a driver who refuses to violate Hours of Service, drive unsafe equipment, or operate in hazardous weather.\n\nViolating the Coercion Rule triggers individual civil penalties of **up to \\$16,000+ per occurrence**. Driver safety and federal compliance ALWAYS outrank delivery appointments.\n\n## 6.2 Property-Carrying Driver Hours-of-Service (HOS) Rules\n\n![Figure 6.1: FMCSA Property-Carrying Hours of Service (HOS) Visual Clock showing the 11-Hour, 14-Hour, 30-Minute Break, and 60/70-Hour limits. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_hos_clock.jpg)\n\n1. **11-Hour Driving Limit:** Maximum of **11 cumulative driving hours** after **10 consecutive hours off duty**.\n2. **14-Hour On-Duty Window:** Cannot drive beyond the **14th consecutive hour** after coming on duty following 10 consecutive hours off duty. **Off-duty breaks do NOT pause or extend the 14-hour clock** (except a qualifying Sleeper Berth Split).\n3. **Mandatory 30-Minute Rest Break:** Required after **8 cumulative hours of driving** without at least a 30-minute uninterrupted non-driving break (off-duty, sleeper berth, or on-duty not driving).\n4. **60/70-Hour Rolling Duty Limits:** Cannot drive after **60 hours on duty in 7 consecutive days** or **70 hours on duty in 8 consecutive days**.\n5. **34-Hour Restart:** Resets the 60/70-hour rolling cycle after **34+ consecutive hours off duty**.\n6. **Sleeper Berth Split (7/3 or 8/2):** Drivers may split their mandatory 10-hour rest into two qualifying periods (**8h/2h** or **7h/3h**), with the longer period in the sleeper berth. When properly paired, neither period counts against the 14-hour window.\n\n## 6.3 Realistic Commercial Transit Trip Planning Math\n\nNever calculate truck transit at passenger-car speeds (70 mph). Account for traffic, grades, fuel stops, pre-trips, and weigh stations by using an effective commercial speed of **50–55 mph**:\n\n- **Standard Daily Solo Range:** **11 hrs × 50 mph = 550 miles** (conservative) to **575 miles** (flat highway).\n- **Transit Days Formula:** `Transit Days = (Total Route Mileage ÷ 500 mi/day) + Loading/Unloading Windows`\n\n**Example:** A **1,150-mile** solo run requires **2 full driving shifts + morning delivery**:\n- Day 1: 550 miles → 10-hour rest reset\n- Day 2: 550 miles → 10-hour rest reset\n- Day 3: Final 50 miles to morning dock appointment\n\nPromising next-day delivery on a 1,100-mile solo run is an **automatic HOS violation**.",
+      "lesson": "## 6.1 The FMCSA Coercion Rule (49 CFR § 390.6)\n\nUnder federal law, dispatchers, brokers, and shippers are **strictly prohibited from coercing** commercial drivers to violate federal safety standards. Coercion occurs whenever anyone threatens to withhold future loads, dock pay, or impose financial penalties against a driver who refuses to violate Hours of Service, drive unsafe equipment, or operate in hazardous weather.\n\nViolating the Coercion Rule triggers individual civil penalties of **up to \\$16,000+ per occurrence**. Driver safety and federal compliance ALWAYS outrank delivery appointments.\n\n## 6.2 Property-Carrying Driver Hours-of-Service (HOS) Rules\n\n![Figure 6.1: FMCSA Property-Carrying Hours of Service (HOS) Visual Clock showing the 11-Hour, 14-Hour, 30-Minute Break, and 60/70-Hour limits. Source: Work Proxy Dispatch Bible (2026 Edition).](images/dispatch_hos_clock.jpg)\n\n1. **11-Hour Driving Limit:** Maximum of **11 cumulative driving hours** after **10 consecutive hours off duty**.\n2. **14-Hour On-Duty Window:** Cannot drive beyond the **14th consecutive hour** after coming on duty following 10 consecutive hours off duty. **Off-duty breaks do NOT pause or extend the 14-hour clock** (except a qualifying Sleeper Berth Split).\n3. **Mandatory 30-Minute Rest Break:** Required after **8 cumulative hours of driving** without at least a 30-minute uninterrupted non-driving break (off-duty, sleeper berth, or on-duty not driving).\n4. **60/70-Hour Rolling Duty Limits:** Cannot drive after **60 hours on duty in 7 consecutive days** or **70 hours on duty in 8 consecutive days**.\n5. **34-Hour Restart:** Resets the 60/70-hour rolling cycle after **34+ consecutive hours off duty**.\n6. **Sleeper Berth Split (7/3 or 8/2):** Drivers may split their mandatory 10-hour rest into two qualifying periods (**8h/2h** or **7h/3h**), with the longer period in the sleeper berth. When properly paired, neither period counts against the 14-hour window.\n\n## 6.3 Realistic Commercial Transit Trip Planning Math\n\nNever calculate truck transit at passenger-car speeds (70 mph). Account for traffic, grades, fuel stops, pre-trips, and weigh stations by using an effective commercial speed of **50–55 mph**:\n\n- **Standard Daily Solo Range:** **11 hrs × 50 mph = 550 miles** (conservative) to **575 miles** (flat highway).\n- **Transit Days Formula:** `Transit Days = (Total Route Mileage ÷ 500 mi/day) + Loading/Unloading Windows`\n\n**Example:** A **1,150-mile** solo run requires **2 full driving shifts + morning delivery**:\n- Day 1: 550 miles → 10-hour rest reset\n- Day 2: 550 miles → 10-hour rest reset\n- Day 3: Final 50 miles to morning dock appointment\n\nPromising next-day delivery on a 1,100-mile solo run is an **automatic HOS violation**.\n## 6.4 Weight Limit and HOS Quick Card (Use Before You Book)\n\n**Gross weight.** A property-carrying combination is generally limited to **80,000 pounds gross**: tractor, trailer, cargo, fuel, and driver together. Overweight tickets can mean large fines, points, a CDL at risk, and, for intentional violations, worse. State axle formulas can be tighter than the headline gross. The load board is not a scale. A posting that says \"43\" almost always means **43,000 pounds**, and it is often wrong. **Call the broker and get the weight in pounds before you accept.** Then compare it with the trailer payload in Chapter 3. A 53' reefer cannot take a dry-van weight just because the posting looks legal.\n\n**Hours, on one card.** For property-carrying drivers:\n\n- **11 hours** driving, inside a **14-hour** on-duty window that starts when the driver comes on duty.\n- **30-minute** non-driving break after **8 hours** of driving.\n- **10 consecutive hours** off duty to reset the 11 and the 14. A short lunch does not pause the 14.\n- **70 hours** in 8 days (or 60 in 7). A **34-hour** restart is what clears the weekly clock. Many open-deck shippers are closed on the weekend, so that restart often happens then.\n- **ELD** is required. Take a screenshot of hours left, or get login access. Do not guess.\n\n**Missed-pickup example.** The shipper closes at 17:00. The truck is 45 minutes out, but the driver is at 8 hours of driving and still owes the 30-minute break. They cannot legally arrive before the door closes. Tell the broker and move the appointment. Do not tell the driver to skip the break. Chapter 17 is the one-page version of this card for the booking desk.\n",
       "examples": [
         {
           "title": "Auditing a 1,050-Mile 'Next-Morning Delivery' Broker Request",
@@ -757,7 +757,7 @@
         "Deploy copy-ready commercial email templates for carrier packets, detention approval, HOS delays, and carrier acquisition."
       ],
       "images": [],
-      "lesson": "## 7.1 Word-for-Word Phone Negotiation Scripts\n\nPhone negotiation is an acoustic performance. Speak calmly, anchor with live DAT RateView data, and close decisively.\n\n### Initial Contact & Qualification Script\n- **Dispatcher:** *\"Good morning. Calling on your load posted from Columbus, Ohio to Harrisburg, Pennsylvania for a 53-foot dry van. Is that shipment still open?\"*\n- **Broker:** *\"Yes, it's still available.\"*\n- **Dispatcher:** *\"Excellent. Let me verify the details: what is the commodity, what is the exact scaling weight, and what are the pickup and delivery appointment windows?\"*\n- **Broker:** *\"Canned consumer goods, scales at 42,000 pounds. Pickup tomorrow at 09:00 firm, delivery following day at 07:00.\"*\n- **Dispatcher:** *\"Got it. My driver is empty in Grove City just 15 miles out with full hours. What are you looking to pay on this?\"*\n- **Broker:** *\"I've got it posted at \\$1,100 all-in.\"*\n\n### Anchoring & Counter-Offer Script\n- **Dispatcher:** *\"I understand your starting rate, but looking at current market capacity and fuel, the 7-day average on this 320-mile lane is closer to \\$1,400. My driver is vetted, food-grade certified, and can be on-site early. If you can do \\$1,350, we can take it off the board right now.\"*\n- **Broker:** *\"No way, the absolute most I have in this load is \\$1,175.\"*\n- **Dispatcher:** *\"I appreciate you working with me. If you can meet us at \\$1,250, I will lock my driver in right now, sign the RateCon immediately, and turn on MacroPoint tracking before dispatch. Can we confirm at \\$1,250?\"*\n- **Broker:** *\"Send over your packet. I can do \\$1,250.\"*\n\n## 7.2 The Master Objection-Handling Matrix\n\n| Broker Objection | Pro Dispatcher Counter-Script |\n| --- | --- |\n| **\"Your rate is way too high. I have carriers running this lane all day for \\$200 less.\"** | *\"I understand other trucks may be posted, but my driver is empty, inspected, and parked 10 miles from the shipper with a pristine safety record and full hours. You get live tracking, on-time delivery, and clean paperwork. Let's split the difference at [Target Rate] and consider it handled.\"* |\n| **\"Your carrier's MC authority is under 6 months old. We can't use new authorities.\"** | *\"I understand your safety compliance policy. However, our driver has a spotless SAFER snapshot, \\$1M auto liability and \\$100K cargo through an A-rated insurer, and an active factoring partner ready to verify. Can you submit a one-load compliance exception to your safety team to get this hot freight covered?\"* |\n| **\"Strict delivery appointment — 15 minutes late and the receiver rejects you.\"** | *\"We appreciate you clarifying the schedule. We audited our driver's HOS and route transit time with a 3-hour safety buffer. Barring an act of God, they will arrive early. If that meets your standard, let's sign the confirmation.\"* |\n\n## 7.3 Delay & Detention Call Scripts\n\n- **HOS Shutdown Notice:** *\"Hello [Broker], this is [Name] dispatching for [Carrier] on Load #[Number]. Due to an unexpected 3-hour DOT highway backup outside Nashville, our driver reached the 11-hour driving limit and legally pulled into a secure rest area for a mandatory 10-hour rest. The truck is safe, the load is sealed, and tracking is live. They roll at 06:00 sharp, giving an adjusted delivery window of 11:30 tomorrow. Please notify the receiver and confirm if we need a new appointment code.\"*\n- **Detention Notification:** *\"Hello [Broker], this is [Name] with [Carrier] on Load #[Number]. Our driver checked in at 08:00 for an 08:30 appointment. It is now 10:30 — our 2 hours of standard free time have expired and the trailer is not yet in a door. The driver signed the facility log. Please note the truck is officially on detention starting at 10:30 at \\$60/hour. Please contact shipping to expedite loading.\"*\n\n## 7.4 Commercial Email Templates\n\n### Template 1 — Carrier Packet & RateCon Request\n```text\nSubject: Carrier Setup & RateCon Request - Load #[Load ID] - [Origin] to [Destination] - MC #[Number]\n\nHello [Broker Name / Dispatch Team],\nThank you for booking with us. Attached is the complete carrier packet for [Carrier Name]\n(USDOT: [Number] / MC: [Number]): W-9, COI naming [Broker Company] as Certificate Holder,\nFMCSA Operating Authority, and Notice of Assignment (NOA).\n\nAgreed Details:\n- Load ID: [Load Number] | Agreed Rate: $[Amount] all-in | Equipment: [Trailer Type]\n- Driver: [Name] | Cell: [Phone] | Truck #[#] / Trailer #[#]\n\nPlease send the Rate Confirmation to [Dispatch Email] for immediate execution.\n```\n\n### Template 2 — Official Detention Approval Request\n```text\nSubject: DETENTION APPROVAL REQUEST - Load #[Load ID] - MC #[Number]\n\nHello [Broker Dispatch Team],\nDriver [Name] has completed loading at [Shipper Name]:\n- Scheduled Appt: 08:00 AM | In-Gate: 07:45 AM | Free Time Expired: 09:45 AM\n- Out-Gate: 01:15 PM | Billable Detention: 3.5 Hours @ $60.00/hr = $210.00\n\nAttached is the stamped BOL with arrival and departure times. Please issue a revised\nRate Confirmation reflecting the $210.00 detention accessorial.\n```\n\n### Template 3 — Carrier Onboarding Outreach\n```text\nSubject: Professional Dispatch Representation & Capacity Support - [Agency Name]\n\nHello [Carrier Owner],\nI noticed your active authority [MC Number] on SAFER. We represent owner-operators running\n[Dry Van / Reefer / Flatbed] with high-RPM spot negotiation, full broker packet/RateCon/POD\nhandling, zero forced dispatch, and transparent weekly billing ([X]% after you get funded).\nOpen for a quick 5-minute call on your target lanes this week?\n```",
+      "lesson": "## 7.1 Word-for-Word Phone Negotiation Scripts\n\nPhone negotiation is an acoustic performance. Speak calmly, anchor with live DAT RateView data, and close decisively.\n\n### Initial Contact & Qualification Script\n- **Dispatcher:** *\"Good morning. Calling on your load posted from Columbus, Ohio to Harrisburg, Pennsylvania for a 53-foot dry van. Is that shipment still open?\"*\n- **Broker:** *\"Yes, it's still available.\"*\n- **Dispatcher:** *\"Excellent. Let me verify the details: what is the commodity, what is the exact scaling weight, and what are the pickup and delivery appointment windows?\"*\n- **Broker:** *\"Canned consumer goods, scales at 42,000 pounds. Pickup tomorrow at 09:00 firm, delivery following day at 07:00.\"*\n- **Dispatcher:** *\"Got it. My driver is empty in Grove City just 15 miles out with full hours. What are you looking to pay on this?\"*\n- **Broker:** *\"I've got it posted at \\$1,100 all-in.\"*\n\n### Anchoring & Counter-Offer Script\n- **Dispatcher:** *\"I understand your starting rate, but looking at current market capacity and fuel, the 7-day average on this 320-mile lane is closer to \\$1,400. My driver is vetted, food-grade certified, and can be on-site early. If you can do \\$1,350, we can take it off the board right now.\"*\n- **Broker:** *\"No way, the absolute most I have in this load is \\$1,175.\"*\n- **Dispatcher:** *\"I appreciate you working with me. If you can meet us at \\$1,250, I will lock my driver in right now, sign the RateCon immediately, and turn on MacroPoint tracking before dispatch. Can we confirm at \\$1,250?\"*\n- **Broker:** *\"Send over your packet. I can do \\$1,250.\"*\n\n## 7.2 The Master Objection-Handling Matrix\n\n| Broker Objection | Pro Dispatcher Counter-Script |\n| --- | --- |\n| **\"Your rate is way too high. I have carriers running this lane all day for \\$200 less.\"** | *\"I understand other trucks may be posted, but my driver is empty, inspected, and parked 10 miles from the shipper with a pristine safety record and full hours. You get live tracking, on-time delivery, and clean paperwork. Let's split the difference at [Target Rate] and consider it handled.\"* |\n| **\"Your carrier's MC authority is under 6 months old. We can't use new authorities.\"** | *\"I understand your safety compliance policy. However, our driver has a spotless SAFER snapshot, \\$1M auto liability and \\$100K cargo through an A-rated insurer, and an active factoring partner ready to verify. Can you submit a one-load compliance exception to your safety team to get this hot freight covered?\"* |\n| **\"Strict delivery appointment — 15 minutes late and the receiver rejects you.\"** | *\"We appreciate you clarifying the schedule. We audited our driver's HOS and route transit time with a 3-hour safety buffer. Barring an act of God, they will arrive early. If that meets your standard, let's sign the confirmation.\"* |\n\n## 7.3 Delay & Detention Call Scripts\n\n- **HOS Shutdown Notice:** *\"Hello [Broker], this is [Name] dispatching for [Carrier] on Load #[Number]. Due to an unexpected 3-hour DOT highway backup outside Nashville, our driver reached the 11-hour driving limit and legally pulled into a secure rest area for a mandatory 10-hour rest. The truck is safe, the load is sealed, and tracking is live. They roll at 06:00 sharp, giving an adjusted delivery window of 11:30 tomorrow. Please notify the receiver and confirm if we need a new appointment code.\"*\n- **Detention Notification:** *\"Hello [Broker], this is [Name] with [Carrier] on Load #[Number]. Our driver checked in at 08:00 for an 08:30 appointment. It is now 10:30 — our 2 hours of standard free time have expired and the trailer is not yet in a door. The driver signed the facility log. Please note the truck is officially on detention starting at 10:30 at \\$60/hour. Please contact shipping to expedite loading.\"*\n\n## 7.4 Commercial Email Templates\n\n### Template 1 — Carrier Packet & RateCon Request\n```text\nSubject: Carrier Setup & RateCon Request - Load #[Load ID] - [Origin] to [Destination] - MC #[Number]\n\nHello [Broker Name / Dispatch Team],\nThank you for booking with us. Attached is the complete carrier packet for [Carrier Name]\n(USDOT: [Number] / MC: [Number]): W-9, COI naming [Broker Company] as Certificate Holder,\nFMCSA Operating Authority, and Notice of Assignment (NOA).\n\nAgreed Details:\n- Load ID: [Load Number] | Agreed Rate: $[Amount] all-in | Equipment: [Trailer Type]\n- Driver: [Name] | Cell: [Phone] | Truck #[#] / Trailer #[#]\n\nPlease send the Rate Confirmation to [Dispatch Email] for immediate execution.\n```\n\n### Template 2 — Official Detention Approval Request\n```text\nSubject: DETENTION APPROVAL REQUEST - Load #[Load ID] - MC #[Number]\n\nHello [Broker Dispatch Team],\nDriver [Name] has completed loading at [Shipper Name]:\n- Scheduled Appt: 08:00 AM | In-Gate: 07:45 AM | Free Time Expired: 09:45 AM\n- Out-Gate: 01:15 PM | Billable Detention: 3.5 Hours @ $60.00/hr = $210.00\n\nAttached is the stamped BOL with arrival and departure times. Please issue a revised\nRate Confirmation reflecting the $210.00 detention accessorial.\n```\n\n### Template 3 — Carrier Onboarding Outreach\n```text\nSubject: Professional Dispatch Representation & Capacity Support - [Agency Name]\n\nHello [Carrier Owner],\nI noticed your active authority [MC Number] on SAFER. We represent owner-operators running\n[Dry Van / Reefer / Flatbed] with high-RPM spot negotiation, full broker packet/RateCon/POD\nhandling, zero forced dispatch, and transparent weekly billing ([X]% after you get funded).\nOpen for a quick 5-minute call on your target lanes this week?\n```\n## 7.5 Two Cleaned Call Simulations (Open Above the Target)\n\nUse these after the qualification script above. Say the leverage once, then say it again. Do not invent a clean food-grade trailer, an empty truck, or a same-day pickup.\n\n### Simulation 1 — Heavy, urgent, through the mountains\n\nPosted: Philadelphia, PA to Knoxville, TN, paper rolls, **45,000 lb**, pickup today 10:00, delivery tomorrow 10:00, posted **\\$1,100**.\n\n- **You:** \"Still available? I need commodity, exact weight, and both appointment times.\"\n- **Broker:** \"Paper rolls, 45,000 pounds, 10 a.m. today to 10 a.m. tomorrow. I can do \\$1,200.\"\n- **You:** \"Forty-five thousand through the mountains is not a \\$1,200 load, and it is not even \\$2 a mile. The truck is empty and can roll today. I need \\$1,600.\"\n- **Broker:** \"Best I can do is \\$1,500.\"\n- **You:** \"The weight and the mountains do not change at \\$1,500, but the load is urgent and we can make the pickup. \\$1,500 is the floor. Send the rate con to this email and include detention after two hours.\"\n\nWhy it moved: the load was **urgent and heavy**. If the broker has all day and ten other trucks, repeating the argument will not create money. If they need a truck now, holding the number is the job.\n\n### Simulation 2 — Open above the target, then meet in the middle\n\n- **Broker:** \"I can do \\$2,100 on that one.\"\n- **You:** \"My truck is 20 miles from your shipper and can pick up today. I need \\$2,400.\"\n- **Broker:** \"Best I can do is \\$2,300.\"\n- **You:** \"\\$2,300 works. Send the rate con.\"\n\nOne minute, **\\$200** more than the first offer. You opened **above** the number you would accept, and the reason was true: close truck, same-day pickup.\n\nOther leverage that belongs on the call only when it is true: heavy freight (**ask another \\$200–\\$300**), mountain grades, a clean food-grade trailer, or a hot market where trucks are scarce (a strong desk will ask **\\$500–\\$1,000** when the area can support it). In a slow area, take a smaller bump and keep the truck moving. After a clean load, leave the broker a fair rating. The brokers who already trust you are who you call when the board is empty.\n",
       "examples": [
         {
           "title": "Negotiating $150 Above Posted Rate Without Losing the Broker",
@@ -962,7 +962,7 @@
         "Vet prospective owner-operators using the 4-point carrier qualification filter before onboarding."
       ],
       "images": [],
-      "lesson": "## 9.1 Business Models & Revenue Projections\n\nIndependent dispatch agencies bill carriers using one of two transparent fee models:\n\n- **Percentage Model (Recommended):** **5% to 10%** of gross linehaul revenue (industry standard: **7% – 8%**). Aligns incentives directly with the carrier — every extra \\$200 you negotiate raises both the carrier's net profit and your commission.\n- **Flat-Fee Model:** Fixed **\\$250 – \\$350 per truck/week** (or **\\$50 – \\$75 per booked load**). Predictable during seasonal slumps, but caps upside during peak freight surges.\n\n### Table 9.1: Monthly Agency Gross Revenue Projections (8% Dispatch Fee)\n\n| Fleet Size | Avg Weekly Gross / Truck | Monthly Fleet Gross Billing | Monthly Agency Revenue (8%) |\n| --- | --- | --- | --- |\n| **1 Truck (Solo)** | \\$6,500.00 | \\$26,000.00 | **\\$2,080.00** |\n| **3 Trucks** | \\$6,500.00 | \\$78,000.00 | **\\$6,240.00** |\n| **5 Trucks** | \\$6,500.00 | \\$130,000.00 | **\\$10,400.00** |\n| **10 Trucks** | \\$6,500.00 | \\$260,000.00 | **\\$20,800.00** |\n\n## 9.2 Agency Formation & Legal Setup Checklist\n\n1. **Corporate Formation:** Register a formal business entity (e.g., an **LLC**) to separate personal and business liability.\n2. **Federal Tax ID (EIN):** Obtain an Employer Identification Number directly from the IRS.\n3. **Commercial Bank Account:** Open a dedicated business checking account — never commingle personal and agency funds.\n4. **Dispatcher-Carrier Service Agreement:** Have a licensed transportation attorney draft/review your agreement defining scope, fee %, payment terms, and bona fide agent authority.\n5. **Limited Power of Attorney (LPOA):** Authorizes your agency to execute Rate Confirmations and broker carrier setup packets under the carrier's MC/DOT authority.\n6. **Errors & Omissions (E&O) Insurance:** Carry **\\$250,000 – \\$500,000** professional liability coverage protecting against administrative errors or claims.\n\n## 9.3 Carrier Acquisition & 4-Point Vetting Standards\n\nTarget small fleets running **1 to 5 trucks** — owner-operators in this bracket cannot safely drive 11 hours a day while hunting DAT and negotiating rates. Vet every applicant across 4 standards before signing:\n\n1. **Authority Age:** Authorities under **90 days** face heavy broker blocks; target carriers with **6+ months** of active, clean authority.\n2. **Safety Rating & OOS Record:** Pull their SAFER snapshot — pass on carriers with multiple Out-of-Service violations or Conditional/Unsatisfactory safety ratings.\n3. **Active Factoring Relationship:** Confirm partnership with a reputable factor (e.g., **RTS, OTR Solutions, Triumph**) so the carrier gets funded fast and pays your weekly invoices reliably.\n4. **Driver Communication Discipline:** Confirm smartphone reliability, working ELD, and commitment to morning roll calls and check-ins.",
+      "lesson": "## 9.1 Business Models & Revenue Projections\n\nIndependent dispatch agencies bill carriers using one of two transparent fee models:\n\n- **Percentage Model (Recommended):** **5% to 10%** of gross linehaul revenue (industry standard: **7% – 8%**). Aligns incentives directly with the carrier — every extra \\$200 you negotiate raises both the carrier's net profit and your commission.\n- **Flat-Fee Model:** Fixed **\\$250 – \\$350 per truck/week** (or **\\$50 – \\$75 per booked load**). Predictable during seasonal slumps, but caps upside during peak freight surges.\n\n### Table 9.1: Monthly Agency Gross Revenue Projections (8% Dispatch Fee)\n\n| Fleet Size | Avg Weekly Gross / Truck | Monthly Fleet Gross Billing | Monthly Agency Revenue (8%) |\n| --- | --- | --- | --- |\n| **1 Truck (Solo)** | \\$6,500.00 | \\$26,000.00 | **\\$2,080.00** |\n| **3 Trucks** | \\$6,500.00 | \\$78,000.00 | **\\$6,240.00** |\n| **5 Trucks** | \\$6,500.00 | \\$130,000.00 | **\\$10,400.00** |\n| **10 Trucks** | \\$6,500.00 | \\$260,000.00 | **\\$20,800.00** |\n\n## 9.2 Agency Formation & Legal Setup Checklist\n\n1. **Corporate Formation:** Register a formal business entity (e.g., an **LLC**) to separate personal and business liability.\n2. **Federal Tax ID (EIN):** Obtain an Employer Identification Number directly from the IRS.\n3. **Commercial Bank Account:** Open a dedicated business checking account — never commingle personal and agency funds.\n4. **Dispatcher-Carrier Service Agreement:** Have a licensed transportation attorney draft/review your agreement defining scope, fee %, payment terms, and bona fide agent authority.\n5. **Limited Power of Attorney (LPOA):** Authorizes your agency to execute Rate Confirmations and broker carrier setup packets under the carrier's MC/DOT authority.\n6. **Errors & Omissions (E&O) Insurance:** Carry **\\$250,000 – \\$500,000** professional liability coverage protecting against administrative errors or claims.\n\n## 9.3 Carrier Acquisition & 4-Point Vetting Standards\n\nTarget small fleets running **1 to 5 trucks** — owner-operators in this bracket cannot safely drive 11 hours a day while hunting DAT and negotiating rates. Vet every applicant across 4 standards before signing:\n\n1. **Authority Age:** Authorities under **90 days** face heavy broker blocks; target carriers with **6+ months** of active, clean authority.\n2. **Safety Rating & OOS Record:** Pull their SAFER snapshot — pass on carriers with multiple Out-of-Service violations or Conditional/Unsatisfactory safety ratings.\n3. **Active Factoring Relationship:** Confirm partnership with a reputable factor (e.g., **RTS, OTR Solutions, Triumph**) so the carrier gets funded fast and pays your weekly invoices reliably.\n4. **Driver Communication Discipline:** Confirm smartphone reliability, working ELD, and commitment to morning roll calls and check-ins.\n## 9.4 Fee Bands You Will Actually Hear (4%–8%, and the \\$10k / \\$20k Math)\n\nThis manual's planning tables use **7%–8%** because that is a normal fee when the carrier can see the deadhead, detention, and backhaul work you do. A home-dispatch walkthrough used **about 8%** of the carrier's linehaul (example: agree **\\$950** with the broker, **8% is \\$76** for the call). Other desks, especially in a weak spot market, describe a wider band:\n\n- Beginners sometimes **open at 3%–4.5%** while they prove lanes, then step up.\n- One 2023 scaling talk treated **about 6%** as the practical ceiling many owner-operators would accept in a soft market, and called **8%–10%** a hard sell until the results are obvious.\n- A separate skill summary puts the common independent range at **about 4%–8%** (some quotes stretch **3%–10%**). Company dispatchers are usually hourly or salaried, not on that percentage.\n\nDo not memorize one percentage. Show the carrier the math, then pick a number you can defend.\n\n**Path to about \\$10,000 a month (one person).** Assume a truck grosses **\\$30,000 a month**. At **4.5%**, one truck pays **\\$1,350**. Eight trucks pay **\\$10,800**. A slower ramp used in the same training: month 1 at **3% × 3 trucks = \\$2,700**; add trucks; raise the fee toward **4%–4.5%** only after the carrier has seen the service. A professional desk in that talk handled about **7–9 trucks** without a second person. At **6% × \\$30,000 × 7 trucks = \\$12,600**. At this manual's **8%** and **\\$6,500/week** (\\$26,000 a month), **five trucks are about \\$10,400** (Table 9.1).\n\n**Path to about \\$20,000 a month.** One dispatcher running 7–9 trucks does not honestly get there if the fee stays near 6% (\\$30,000 × 6% × 9 = **\\$16,200**). The desks that describe \\$20k either raise the fee toward **8% on a full book** (this manual's 10-truck row is about **\\$20,800**) or **hire a second dispatcher**, keep a spread, and add safety or carrier-setup work. Hire only after your own 10-step workflow is boring on 3 trucks.\n\n**\"Why shouldn't I self-dispatch?\"** The owner can. They will also be driving, at the dock, and on one screen. You are on the board from the morning post through the afternoon reload, on two boards at once, and you can invoice one truck while you call a broker for the next. Ask them which of those they will skip to save the fee. Put the answer in writing: target all-in RPM, home time, and equipment you will not book.\n",
       "examples": [
         {
           "title": "Vetting Two Prospective Owner-Operator Clients",
@@ -1063,7 +1063,7 @@
         "Practice a dispatcher interview: introduce yourself, compare two loads, and give a clear delay update."
       ],
       "images": [],
-      "lesson": "## 10.1 The 4-Week Mastery Sprint\n\nFollow the **Four Pillars** — **Study, Calculate, Speak Out Loud, Simulate** — across a structured 30-day execution sprint:\n\n### Week 1: Regulatory Foundations & Equipment Mastery (Days 1–7)\n- Memorize **49 CFR § 371.2** and the 5 non-negotiable boundaries of bona fide carrier agents.\n- Drill trailer dimensions, payload limits, deck heights, and securement gear across all 10 equipment categories.\n- Pass the Chapter 2 rapid-fire broker Q&A with **100% instant accuracy**.\n\n### Week 2: Load Board Analytics, Rate Math & Routing (Days 8–14)\n- Complete **20 daily practice calculations** covering Loaded RPM, All-In RPM, and Break-Even CPM with deadhead drag.\n- Build your standardized 4-folder cloud directory hierarchy and load tracking spreadsheets.\n- Map **10 multi-state lanes** using Trucker Path or Hammer App, verifying bridge clearances and commercial weight restrictions.\n\n### Week 3: Live Call Drills & Crisis Scenarios (Days 15–21)\n- Read the Chapter 7 broker negotiation scripts **out loud for 30 minutes daily** until pacing and rate anchoring sound effortless.\n- Roleplay the objection-handling matrix with a partner or voice recorder.\n- Execute all **8 emergency playbooks** from Chapter 8, drafting mock crisis emails, TONU requests, and revised delivery ETAs.\n\n### Week 4: Business Launch & Capstone Simulations (Days 22–30)\n- Finalize business registration (LLC/EIN), business banking/USD receiving rails, VoIP phone with recording, and attorney-reviewed contracts.\n- Run **5 end-to-end simulated dispatches**: load sourcing → mock broker call → 8-point RateCon audit → driver dispatch sheet → factoring packet handoff.\n- Execute targeted outreach to **20 qualified owner-operators** (1–5 trucks, 6+ months authority) to onboard your first paying carrier client.\n\n## 10.2 Training & Dispatch Simulation Directory\n\n- **EK Dispatch Academy Simulator** (`ekdispatchacademy.com/simulator`): Live dispatch simulation software and booking roleplays.\n- **Freight Girlz Dispatch Simulator** (`freightgirlz.com/freight-dispatcher-simulator/`): Interactive workflow drills and load-matching modules.\n- **Dispatch School** (`dispatchschool.com`): Carrier management training and documentation templates.\n- **Apex Dispatch Academy** (`apexdispatchacademy.com`): Operational training for independent dispatchers.\n- **Learn Dispatch Today** (`learndispatchtoday.com/trainings`): Load board negotiation and compliance courses.\n- **Truck Dispatching Resources** (`truckdispatching.co`): Field manuals, rate calculators, and carrier onboarding frameworks.\n\n## 10.3 Table 10.1: Professional Dispatcher Readiness Scorecard\n\n| Core Competency Domain | Mastery Criteria | Readiness Standard |\n| --- | --- | --- |\n| **FMCSA Legal Boundaries** | Enforces 49 CFR § 371.2; never handles freight funds or acts as unlicensed broker. | **VERIFIED** |\n| **Equipment Knowledge** | Instantly recites dimensions, weight limits, and securement across all equipment types. | **VERIFIED** |\n| **Freight Rate Math** | Calculates Loaded RPM, All-In RPM, and Break-Even CPM accurately within 60 seconds. | **VERIFIED** |\n| **Hours-of-Service Rules** | Audits logs using 11/14/70-hr rules and builds safe routes at 50–55 mph. | **VERIFIED** |\n| **Broker Negotiation** | Delivers scripts fluently, anchors high, and counters objections calmly. | **VERIFIED** |\n| **RateCon Audit & Docs** | Audits all 8 RateCon points and verifies clean PODs for factoring. | **VERIFIED** |\n| **Crisis Problem Solving** | Handles breakdowns, OS&D, weather, and detention via the 5-step protocol. | **VERIFIED** |\n\n---\n\n## Dispatcher interview prep: from phone screen to practical test\n\n**Practice goal:** By the end of this section, you should be able to introduce yourself in one minute, walk through a load decision, and explain how you would handle a delay without rushing a driver. This section is for applicants to a dispatch team. Pitching your services to a carrier as an independent dispatcher is a different conversation.\n\n### 1. Prepare for the first call\n\n- Read the job posting again. Write down the equipment or freight, the shift, and whether the role is load booking, track and trace, or both. If the posting is unclear, turn it into a question.\n- Pick three stories from work, school, or training: **a decision you made**, **a time you handled a delay**, and **a time you caught an error**. For each, write down the situation, what you personally did, and the result. Use numbers only if you can explain where they came from.\n- Test your headset, camera, internet, and meeting link. Check the time zone on the invitation. Keep the posting, your CV, and a few notes on screen. Join five minutes early.\n- If you have never booked live freight, say so. Use a real example of coordinating people or solving a problem, and label any dispatch exercise as a simulation.\n\n**Build a 45–60 second introduction:** “My background is in [real role or training]. I’ve handled [one relevant task]. One example is [what you did and what happened]. I’m interested in this role because [a specific duty in the posting].”\n\n### 2. Rehearse these questions out loud\n\n| Question | What a good answer should cover |\n| --- | --- |\n| How do you decide which load to book? | Check equipment and weight, pickup and delivery windows, the driver's available hours, empty miles, the rate, and the chances of a reload after delivery. Explain what would make you pass. |\n| A truck is running late. What do you do first? | Confirm the driver's status safely, check the appointment and a realistic ETA, notify the broker early, agree on the next update or request a new appointment, then log it. |\n| How would you negotiate a low rate? | Confirm the load details first. Use mileage, deadhead or appointment constraints to explain your counter. Know when to walk away. Confirm the agreed terms in writing. |\n| How do you handle two urgent issues at once? | Protect safety first, then act on the closest time-sensitive commitment. Tell the other person when they can expect an update and record both follow-ups. |\n| Which tools have you used? | Name tools you actually used and what you did with each. If you haven’t used their system, describe a comparable workflow you know or a practice exercise you completed. |\n| How do you close out a load? | Confirm delivery, check the signed proof of delivery, record any issue or accessorial paperwork, and send the required documents to the right billing contact. |\n\n### 3. Mock interview: run a load decision and a delay update\n\n**Scenario (fictional):** Your dry van is empty. Load A pays \\$1,950 for 600 loaded miles and requires 50 empty miles to reach pickup. Load B pays \\$1,850 for 575 loaded miles and requires 25 empty miles. The offer does not tell you the appointment windows, the driver's remaining hours, or the reload options.\n\n1. Take 60 seconds to calculate pay per mile, including the empty miles to pickup.\n2. Say which load you would investigate first and what you still need to confirm before booking it.\n3. Assume the driver later faces a three-hour loading delay that puts delivery at risk. Say what you would check, who you would update, and what you would say.\n\n**Answer check:** Load A pays \\$3.00 per mile (\\$1,950 ÷ 650). Load B pays about \\$3.08 per mile (\\$1,850 ÷ 600). B pays more per mile on the information given. That is not enough to book it: either load could be the better choice once you know driver hours, appointments, and where the truck can reload. For the delay, don't invent an ETA or pressure the driver to make up time. Confirm available hours and the loading status, tell the broker the appointment is at risk, and give a specific time for your next update.\n\n**Sample broker update:** “The driver checked in on time and is still waiting at pickup. The delivery appointment is at risk. I’m confirming when loading can finish and what time the driver can safely make delivery. I’ll update you by 2 p.m. Eastern. Who should I contact if we need a new appointment?”\n\n### 4. Ask questions before accepting a role\n\n- “Is this fully remote, including training? Are there location restrictions or fixed time zones for the shift?”\n- “What does the guaranteed base pay cover during training and after it? If there's commission, how is it calculated and when is it paid?”\n- “How many trucks or active loads does each dispatcher cover, and who handles urgent issues after hours?”\n- “Which tools do you provide, and what would a good first month look like?”\n\n**Try a 15-minute practice round.** Give your introduction, answer one question about a real experience, then do the mock load and delay exercise. Score yourself from 0 to 2 on each: clarity, honest examples, correct math, safe decisions, and a clear next update. Use 0 for missing, 1 for partly clear, and 2 for clear and specific. Re-record your weakest answer before the interview. After a real interview, note the confirmed shift and pay structure, any next step, and one answer you’d improve.",
+      "lesson": "## 10.1 The 4-Week Mastery Sprint\n\nFollow the **Four Pillars** — **Study, Calculate, Speak Out Loud, Simulate** — across a structured 30-day execution sprint:\n\n### Week 1: Regulatory Foundations & Equipment Mastery (Days 1–7)\n- Memorize **49 CFR § 371.2** and the 5 non-negotiable boundaries of bona fide carrier agents.\n- Drill trailer dimensions, payload limits, deck heights, and securement gear across all 10 equipment categories.\n- Pass the Chapter 2 rapid-fire broker Q&A with **100% instant accuracy**.\n\n### Week 2: Load Board Analytics, Rate Math & Routing (Days 8–14)\n- Complete **20 daily practice calculations** covering Loaded RPM, All-In RPM, and Break-Even CPM with deadhead drag.\n- Build your standardized 4-folder cloud directory hierarchy and load tracking spreadsheets.\n- Map **10 multi-state lanes** using Trucker Path or Hammer App, verifying bridge clearances and commercial weight restrictions.\n\n### Week 3: Live Call Drills & Crisis Scenarios (Days 15–21)\n- Read the Chapter 7 broker negotiation scripts **out loud for 30 minutes daily** until pacing and rate anchoring sound effortless.\n- Roleplay the objection-handling matrix with a partner or voice recorder.\n- Execute all **8 emergency playbooks** from Chapter 8, drafting mock crisis emails, TONU requests, and revised delivery ETAs.\n\n### Week 4: Business Launch & Capstone Simulations (Days 22–30)\n- Finalize business registration (LLC/EIN), business banking/USD receiving rails, VoIP phone with recording, and attorney-reviewed contracts.\n- Run **5 end-to-end simulated dispatches**: load sourcing → mock broker call → 8-point RateCon audit → driver dispatch sheet → factoring packet handoff.\n- Execute targeted outreach to **20 qualified owner-operators** (1–5 trucks, 6+ months authority) to onboard your first paying carrier client.\n\n## 10.2 Training & Dispatch Simulation Directory\n\n- **EK Dispatch Academy Simulator** (`ekdispatchacademy.com/simulator`): Live dispatch simulation software and booking roleplays.\n- **Freight Girlz Dispatch Simulator** (`freightgirlz.com/freight-dispatcher-simulator/`): Interactive workflow drills and load-matching modules.\n- **Dispatch School** (`dispatchschool.com`): Carrier management training and documentation templates.\n- **Apex Dispatch Academy** (`apexdispatchacademy.com`): Operational training for independent dispatchers.\n- **Learn Dispatch Today** (`learndispatchtoday.com/trainings`): Load board negotiation and compliance courses.\n- **Truck Dispatching Resources** (`truckdispatching.co`): Field manuals, rate calculators, and carrier onboarding frameworks.\n\n## 10.3 Table 10.1: Professional Dispatcher Readiness Scorecard\n\n| Core Competency Domain | Mastery Criteria | Readiness Standard |\n| --- | --- | --- |\n| **FMCSA Legal Boundaries** | Enforces 49 CFR § 371.2; never handles freight funds or acts as unlicensed broker. | **VERIFIED** |\n| **Equipment Knowledge** | Instantly recites dimensions, weight limits, and securement across all equipment types. | **VERIFIED** |\n| **Freight Rate Math** | Calculates Loaded RPM, All-In RPM, and Break-Even CPM accurately within 60 seconds. | **VERIFIED** |\n| **Hours-of-Service Rules** | Audits logs using 11/14/70-hr rules and builds safe routes at 50–55 mph. | **VERIFIED** |\n| **Broker Negotiation** | Delivers scripts fluently, anchors high, and counters objections calmly. | **VERIFIED** |\n| **RateCon Audit & Docs** | Audits all 8 RateCon points and verifies clean PODs for factoring. | **VERIFIED** |\n| **Crisis Problem Solving** | Handles breakdowns, OS&D, weather, and detention via the 5-step protocol. | **VERIFIED** |\n## 10.4 The 30-Day Beginner Checklist (Concrete Deliverables)\n\nThe four-week sprint above is the syllabus. This is the folder you should hold on day 30. It does **not** promise a paying truck in 30 days. It proves you can do the job on paper before you touch someone's MC.\n\n**Before week 1 — pick the seat.** Company dispatcher: a trainer, a schedule, mostly a wage (entry-level postings often land around a few thousand dollars a month; the salary on the posting is not a cap). Independent: you find carriers, you keep books, and the upside is the percentage. Either way, the first month is the same skills.\n\n| Week | Do this | Done when you can say it without notes |\n| --- | --- | --- |\n| **1** | Players (shipper, broker, carrier, factor), trailer types, and your target geography | Rate con vs. POD, what deadhead is, and why a pickup time needs a **time zone** |\n| **2** | Build one truck profile (trailer, weight, home, hours). Price three sample loads out loud: total miles, all-in RPM, time, pass or take | You can tell a broker \"no\" with the number |\n| **3** | Record yourself reading a sample rate con, finding one wrong line, and asking for a revised copy. Listen the next day | Addresses, rate, and weight come out clean |\n| **4** | Export a PDF: truck profile, load comparison, trip plan, one written update to a driver. Separate work number, a quiet place to talk, backup internet, and the hours you will actually answer | An experienced dispatcher could follow your reasoning |\n\nTools you do not need on day 1: a personal MC number, a truck, or a \\$75,000 broker bond. You do need the carrier's authority in hand before the first live call.\n\n---\n\n## Dispatcher interview prep: from phone screen to practical test\n\n**Practice goal:** By the end of this section, you should be able to introduce yourself in one minute, walk through a load decision, and explain how you would handle a delay without rushing a driver. This section is for applicants to a dispatch team. Pitching your services to a carrier as an independent dispatcher is a different conversation.\n\n### 1. Prepare for the first call\n\n- Read the job posting again. Write down the equipment or freight, the shift, and whether the role is load booking, track and trace, or both. If the posting is unclear, turn it into a question.\n- Pick three stories from work, school, or training: **a decision you made**, **a time you handled a delay**, and **a time you caught an error**. For each, write down the situation, what you personally did, and the result. Use numbers only if you can explain where they came from.\n- Test your headset, camera, internet, and meeting link. Check the time zone on the invitation. Keep the posting, your CV, and a few notes on screen. Join five minutes early.\n- If you have never booked live freight, say so. Use a real example of coordinating people or solving a problem, and label any dispatch exercise as a simulation.\n\n**Build a 45–60 second introduction:** “My background is in [real role or training]. I’ve handled [one relevant task]. One example is [what you did and what happened]. I’m interested in this role because [a specific duty in the posting].”\n\n### 2. Rehearse these questions out loud\n\n| Question | What a good answer should cover |\n| --- | --- |\n| How do you decide which load to book? | Check equipment and weight, pickup and delivery windows, the driver's available hours, empty miles, the rate, and the chances of a reload after delivery. Explain what would make you pass. |\n| A truck is running late. What do you do first? | Confirm the driver's status safely, check the appointment and a realistic ETA, notify the broker early, agree on the next update or request a new appointment, then log it. |\n| How would you negotiate a low rate? | Confirm the load details first. Use mileage, deadhead or appointment constraints to explain your counter. Know when to walk away. Confirm the agreed terms in writing. |\n| How do you handle two urgent issues at once? | Protect safety first, then act on the closest time-sensitive commitment. Tell the other person when they can expect an update and record both follow-ups. |\n| Which tools have you used? | Name tools you actually used and what you did with each. If you haven’t used their system, describe a comparable workflow you know or a practice exercise you completed. |\n| How do you close out a load? | Confirm delivery, check the signed proof of delivery, record any issue or accessorial paperwork, and send the required documents to the right billing contact. |\n\n### 3. Mock interview: run a load decision and a delay update\n\n**Scenario (fictional):** Your dry van is empty. Load A pays \\$1,950 for 600 loaded miles and requires 50 empty miles to reach pickup. Load B pays \\$1,850 for 575 loaded miles and requires 25 empty miles. The offer does not tell you the appointment windows, the driver's remaining hours, or the reload options.\n\n1. Take 60 seconds to calculate pay per mile, including the empty miles to pickup.\n2. Say which load you would investigate first and what you still need to confirm before booking it.\n3. Assume the driver later faces a three-hour loading delay that puts delivery at risk. Say what you would check, who you would update, and what you would say.\n\n**Answer check:** Load A pays \\$3.00 per mile (\\$1,950 ÷ 650). Load B pays about \\$3.08 per mile (\\$1,850 ÷ 600). B pays more per mile on the information given. That is not enough to book it: either load could be the better choice once you know driver hours, appointments, and where the truck can reload. For the delay, don't invent an ETA or pressure the driver to make up time. Confirm available hours and the loading status, tell the broker the appointment is at risk, and give a specific time for your next update.\n\n**Sample broker update:** “The driver checked in on time and is still waiting at pickup. The delivery appointment is at risk. I’m confirming when loading can finish and what time the driver can safely make delivery. I’ll update you by 2 p.m. Eastern. Who should I contact if we need a new appointment?”\n\n### 4. Ask questions before accepting a role\n\n- “Is this fully remote, including training? Are there location restrictions or fixed time zones for the shift?”\n- “What does the guaranteed base pay cover during training and after it? If there's commission, how is it calculated and when is it paid?”\n- “How many trucks or active loads does each dispatcher cover, and who handles urgent issues after hours?”\n- “Which tools do you provide, and what would a good first month look like?”\n\n**Try a 15-minute practice round.** Give your introduction, answer one question about a real experience, then do the mock load and delay exercise. Score yourself from 0 to 2 on each: clarity, honest examples, correct math, safe decisions, and a clear next update. Use 0 for missing, 1 for partly clear, and 2 for clear and specific. Re-record your weakest answer before the interview. After a real interview, note the confirmed shift and pay structure, any next step, and one answer you’d improve.",
       "examples": [
         {
           "title": "Why Practicing Scripts Out Loud Matters Before Dialing Live Brokers",
@@ -1255,16 +1255,916 @@
           }
         ]
       }
+    },
+    {
+      "number": 13,
+      "slug": "broker-call-scripts-glossary-and-negotiation-playbook",
+      "title": "Broker Call Scripts, Terminology Glossary & Rate Negotiation Playbook",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "35 min",
+      "goals": [
+        "Decode MC, USDOT, deadhead, RPM, rate con, BOL, POD, TONU, FCFS, and factoring in the sentence a broker actually uses.",
+        "Run a full cleaned broker call from qualification through carrier packet and rate con.",
+        "Open above the target rate, repeat one true leverage point, and know when a slow market means taking the smaller bump."
+      ],
+      "images": [],
+      "lesson": "## 13.1 Say the Term in the Call, Not in a List\n\nBrokers do not quiz you on a glossary. They use the word and keep going. Learn the term in the sentence where it shows up.\n\n| Term | What to say back |\n| --- | --- |\n| **MC** | Motor carrier number. It belongs to the **trucking company**, not to you. Brokers also have an MC. When they ask, read the carrier's MC slowly. |\n| **USDOT** | The carrier's DOT number. Required for the trucking company. A dispatcher does not need one to use DAT or Truckstop. |\n| **Deadhead** | Empty miles to the pickup. The driver is not paid for them unless you priced them into the rate. |\n| **RPM** | Rate per mile. Always say whether you mean **loaded** miles or **all-in** miles (loaded + deadhead). |\n| **Rate con** | Rate confirmation. The written deal for this load. Nothing is booked until you have read it. |\n| **BOL** | Bill of lading. Pickup paperwork: shipper, receiver, places, check-in and check-out times. Not \"bill of landing.\" |\n| **POD** | Proof of delivery. Often the signed BOL. Sometimes a separate receiver stamp. |\n| **TONU** | Truck ordered not used. The broker cancels after you are dispatched or on site. Get a revised rate con before you release the truck. |\n| **FCFS** | First come, first served. You are worked in arrival order. There is still an early-arrival problem and a late fee. Ask. |\n| **Appointment** | A clock time. Confirm the **time zone** before you send it to the driver. |\n| **Factoring** | The carrier sells the invoice to a factor and gets paid in days, not 30–45. Your fee invoice follows their funding, not the broker's pocket. |\n| **Carrier packet** | W-9, certificate of insurance, authority, notice of assignment if they factor, and your dispatcher-carrier agreement. \"Not set up\" means they want this before the rate con counts. |\n\n## 13.2 Full Simulation — Palletized Cereal, Springfield to Indianapolis\n\nPosted load **#31675**, Springfield, IL to Indianapolis, IN. You have not worked with this broker.\n\n- **You:** \"Calling on 31675, Springfield to Indianapolis. Is it still open?\"\n- **Broker:** \"What's your MC?\"\n- **You:** \"MC 123456, carrier name on the authority. USDOT is on the same packet.\" *(They are checking authority age, insurance, and inspections while you wait. Silence is normal.)*\n- **Broker:** \"Pickup today until 4 p.m. Springfield. Delivery tomorrow 9 to 5 in Indianapolis. First come, first served. Don't arrive early — they bill an early fee.\"\n- **You:** \"Commodity and weight?\"\n- **Broker:** \"Palletized cereal. 43,000 pounds. Posted at \\$1,400.\"\n- **You:** \"43,000 on a dry van is a real load, and FCFS can burn the afternoon. I need \\$1,600.\"\n- **Broker:** \"I can do \\$1,450. \\$1,500 if you can roll.\"\n- **You:** \"\\$1,500. We're not set up with you yet. Send the carrier packet and the rate con to this email. I will sign the rate con only after the weight, the windows, and detention match this call.\"\n\nThree extra terms that did not fit the call and still show up every week: **deadhead** (price it), **BOL** (in and out times live on it), **POD** (no invoice without it).\n\n## 13.3 Negotiation Playbook\n\n1. **Know the driver before you dial.** Equipment, where they are empty, hours left, how they want to sleep, and when they need to be home. Do not ask the driver those questions while the broker is on the line.\n2. **Open above the number you will accept.** The \\$2,100 offer that settled at \\$2,300 started with a \\$2,400 ask tied to a true reason (20 miles out, can pick up today).\n3. **Use the load.** Heavy: ask another \\$200–\\$300. Mountains plus weight: say it twice. Urgent: you have leverage. Ten loads and a hundred trucks in the area: you do not.\n4. **Hot market vs. slow market.** In a hot area a strong desk asks \\$500–\\$1,000 when the truck is scarce. In a slow area, take \\$100–\\$200 and leave. Sitting is more expensive than a thin rate.\n5. **Do not lie.** A clean, food-grade trailer is a real argument. A dirty trailer you called clean becomes a rejected pickup and a burned broker.\n6. **Build a short list.** After a clean delivery, leave a fair board rating and send the broker the screenshot. When the board is empty, that list is the reload.\n\nChapter 5 is the math. This chapter is the mouth.\n",
+      "examples": [
+        {
+          "title": "Holding $1,500 on a Heavy Mountain Load",
+          "setup": "Posted rate on paper rolls, Philadelphia to Knoxville, is \\$1,100. The freight is 45,000 lb, same-day pickup, next-morning delivery, and the route crosses the mountains. Your driver is empty and willing if the rate respects the weight.",
+          "prompt": "The broker says \\$1,200 is the max, then stretches to \\$1,500 and sounds annoyed. What do you do?",
+          "responseA": "Take \\$1,200 so you do not lose the relationship. Tell the driver the mountains are just part of the job.",
+          "responseB": "Repeat the weight and the mountains. Accept \\$1,500 only because the load is urgent and the truck can roll now. Require the rate con and detention terms by email before the driver moves.",
+          "rating": "Pro keeps the floor",
+          "justification": "Urgency plus a true cost (heavy, mountains, empty truck) is the leverage. Without urgency, the same speech does not force \\$1,500, and you should be ready to hang up."
+        }
+      ],
+      "practice": {
+        "task": "Write the six-line call for a broker who offers \\$2,100. Your truck is 20 miles from the shipper and can load today. You will accept \\$2,300. Show the open, the reason, and the close.",
+        "answer": "You: \"My truck is 20 miles out and can pick up today. I need \\$2,400.\" Broker: \"Best I can do is \\$2,300.\" You: \"\\$2,300 works. Send the rate con to this email and I will confirm weight, appointments, and detention before dispatch.\""
+      },
+      "commonMistakes": [
+        "Asking for the carrier's MC number as if it were your dispatch agency's authority.",
+        "Opening at the number you hope to settle on, which leaves no room when the broker splits the difference.",
+        "Calling a dirty trailer food-grade, or calling a truck empty when it is still unloading.",
+        "Saying \"bill of landing\" or treating a verbal yes as a rate con."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m12-q1",
+            "type": "mcq",
+            "prompt": "Whose MC number do you give the broker when you book a load?",
+            "options": [
+              "Your dispatch agency's MC, because you made the call.",
+              "The motor carrier you are booking for. You do not need your own MC to dispatch.",
+              "The shipper's MC.",
+              "Whichever MC has the oldest authority, so the rate is higher."
+            ],
+            "correctIndex": 1,
+            "explanation": "The MC identifies the carrier hauling the freight. Dispatchers use that carrier's MC. DAT and Truckstop access does not require the dispatcher to hold one."
+          },
+          {
+            "id": "disp-m12-q2",
+            "type": "mcq",
+            "prompt": "A posting says \\$2,400. Deadhead is 200 miles and loaded miles are 800. Which RPM is the honest one?",
+            "options": [
+              "Loaded RPM of \\$3.00, because deadhead is the driver's problem.",
+              "All-in RPM of \\$2.40 on 1,000 total miles.",
+              "All-in RPM of \\$3.00.",
+              "Ignore RPM and take the larger dollar figure."
+            ],
+            "correctIndex": 1,
+            "explanation": "All-in RPM divides pay by loaded miles plus deadhead. \\$2,400 / 1,000 = \\$2.40."
+          },
+          {
+            "id": "disp-m12-q3",
+            "type": "mcq",
+            "prompt": "The broker says \"you're not set up.\" What do they want before the rate con is real?",
+            "options": [
+              "A personal loan application from the dispatcher.",
+              "The carrier packet (authority, insurance, W-9, factoring notice if any) and a signed rate con that matches the call.",
+              "Cash sent to the broker to hold the load.",
+              "The driver's social security number by text."
+            ],
+            "correctIndex": 1,
+            "explanation": "Not set up means this broker has no packet on the carrier. Complete the packet, then sign a rate con that matches the call."
+          },
+          {
+            "id": "disp-m12-q4",
+            "type": "mcq",
+            "prompt": "When should you ask for another \\$500–\\$1,000 instead of a \\$100 bump?",
+            "options": [
+              "Whenever you feel confident, regardless of how many trucks are posted nearby.",
+              "When the truck is in a hot area and capacity is tight. In a slow area, take a smaller bump and keep moving.",
+              "Only on dry van freight under 10,000 lb.",
+              "Never. Opening above the posted rate burns the broker."
+            ],
+            "correctIndex": 1,
+            "explanation": "Leverage follows the market. Scarce trucks support a large ask. A crowded slow market does not."
+          },
+          {
+            "id": "disp-m12-w1",
+            "type": "written",
+            "prompt": "Define BOL, POD, and TONU in one sentence each, and say what you do before you release a truck on a cancellation.",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "BOL is the bill of lading from pickup: parties, places, and in/out times. POD is proof of delivery, often that BOL signed at the receiver. TONU is truck ordered not used, the fee when a broker cancels after dispatch. I do not release the truck until a revised TONU rate con is in writing.",
+            "explanation": "Clean definitions plus the written TONU rate con are the whole point."
+          }
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "slug": "end-to-end-load-booking-sop-and-load-board-mastery",
+      "title": "End-to-End Load Booking SOP & Load Board Mastery",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "30 min",
+      "goals": [
+        "Prep the truck card (trailer, weight, hours, home time) before filtering DAT, Truckstop, or Amazon Relay.",
+        "Verify the broker and move a load from opportunity to confirmed only after the rate con matches the call.",
+        "Close with BOL, POD, approved accessorials, and the invoice — then already be looking at the reload."
+      ],
+      "images": [],
+      "lesson": "## 14.1 Before You Open the Board\n\nWrite this on the truck card. If a line is blank, you are not ready to search.\n\n- Trailer type and what it cannot haul (height, weight, temp, tarps, teams).\n- Where the truck is empty, and when.\n- Hours left: drive, 14-hour window, 30-minute break, weekly 70.\n- Home time: the day they must point toward the house.\n- Target all-in RPM from Chapter 19, not a feeling.\n\nA dry van that is not empty until afternoon will show a dozen pretty morning pickups. Those are not options.\n\n## 14.2 Filter, Then Throw Two of the Three Away\n\nSet **origin, radius, trailer, pickup date** on DAT and on Truckstop. Read three postings like this:\n\n1. Pays well, picks up at 08:00, driver is not empty until 14:00. **Pass.**\n2. Fits the clock, requires a reefer, you have a dry van. **Pass.**\n3. Fits trailer, clock, and direction. **Call.**\n\nOn the call, confirm **pickup and delivery addresses, appointment times and time zones, stops, weight, special gear, and how they pay detention**. Then verify the broker: authority, the phone number **you** looked up, credit (Chapter 4), and that the email domain matches. Run all-in miles, the carrier's cost, and the **next** market. A bigger check into a dead-end can lose the week.\n\n## 14.3 From \"Yes\" to Invoice\n\n1. Agree the number. Status moves to **pending confirmation**, not booked.\n2. Receive the **rate con**. Check carrier name, MC, lane, rate, weight, appointments, detention, layover, and TONU against the call.\n3. Send the **carrier packet** if they are not set up. Do not send the driver the address until the rate con matches.\n4. Read the driver the address, time zone, weight, and anything they must not do. They repeat it back.\n5. Track. A two-hour dock delay changes the ETA. Say the new ETA out loud to the driver and the next broker.\n6. Close. Broker confirms delivery. You collect **BOL and POD**, get extra charges approved, invoice, and chase what is unpaid. Then search the reload you should already have been watching.\n\n**Power-only on Amazon Relay** skips the haggle: the carrier must already be approved, the driver hooks Amazon's trailer, and check-in lives in their app. Use the filters and the performance rules in Chapter 4. It is a backfill, not a personality.\n\n## 14.4 One-Load Numbers to Keep\n\nA \\$2,000 headline is not a plan. Write total miles (deadhead included), time, cost, and where the truck wakes up tomorrow. If the rate con changes a stop or a time, the status drops back to under review and the driver hears it before they roll.\n## 14.5 Carrier Packet, Live Tracking, and the Invoice Stack\n\nSend this set the first time a broker says the carrier is not set up. Keep it in the carrier folder from Chapter 4 so you are not hunting during the call.\n\n- W-9\n- Certificate of insurance (auto liability and cargo; check the dates)\n- MC authority / USDOT printout\n- Notice of assignment, if a factor is buying the invoice\n- Signed dispatcher-carrier agreement and limited power of attorney, so you are allowed to speak for them\n- Voided check or the factor's remittance instructions — **the broker pays the carrier or the factor, never your personal account**\n\n**While the truck is moving,** you are not done:\n\n| When | What you do |\n| --- | --- |\n| Pickup window opens | Confirm the driver is on site, or say why not, before the broker calls you. |\n| Checked in | Log the time. Start the free-time clock if the dock is slow (Chapter 15). |\n| Loaded | Confirm BOL photos are in the folder, weight matches the rate con, and the seal number if they used one. |\n| Mid-route | One check against hours left and the delivery appointment. Update the ETA if a delay is real. |\n| Delivery | POD photo the same day. Accessorials approved in writing before you invoice. |\n| Same day or next morning | Invoice packet to the broker or the factor. Note paperwork turnaround (Chapter 21). |\n\nA reload search starts **before** delivery, not after the POD. If the rate con gains a stop or a new time, status falls back to under review and the driver hears the change before they roll.\n",
+      "examples": [
+        {
+          "title": "Three Postings, One Truck",
+          "setup": "Dry van, driver empty at 14:00 in Columbus with a full 11-hour clock, wants to be home in Ohio by Friday. You see three rows.",
+          "prompt": "A: \\$2,800, pickup 07:30. B: \\$2,400, reefer required, pickup 15:00. C: \\$2,150, dry van, pickup 16:00, delivers to Indianapolis.",
+          "responseA": "Book A. It pays the most, and the driver can hurry the morning unload they have not started.",
+          "responseB": "Pass A (driver is not empty). Pass B (wrong trailer). Call C, confirm weight, times, stops, and detention, then price all-in miles and the Indianapolis outbound before you accept.",
+          "rating": "Only C is a real option",
+          "justification": "Headline pay is not a filter. Trailer and clock throw out A and B before the phone comes out."
+        }
+      ],
+      "practice": {
+        "task": "List the six checks you complete between a verbal yes and sending the driver a pickup address.",
+        "answer": "1) Status = pending, not booked. 2) Rate con in hand. 3) Carrier, MC, lane, rate, weight, times, detention, layover, and TONU match the call. 4) Carrier packet on file if this broker has not set them up. 5) Driver reads the address, time zone, and weight back. 6) Only then is the status confirmed."
+      },
+      "commonMistakes": [
+        "Searching the closest city with no trailer, clock, or home-time filter.",
+        "Sending the driver the shipper address after a verbal yes and before the rate con.",
+        "Booking power-only Amazon Relay freight on a carrier Amazon has not approved.",
+        "Invoicing when the trailer is empty but the POD is still in the driver's camera roll."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m13-q1",
+            "type": "mcq",
+            "prompt": "Which filter set belongs on the load board before you call anyone?",
+            "options": [
+              "Highest dollar amount, any trailer, any day.",
+              "Origin, radius, trailer type, and pickup date, then a check against hours and home time.",
+              "Only the broker's star rating.",
+              "Loads that pick up in the next 15 minutes, to look busy."
+            ],
+            "correctIndex": 1,
+            "explanation": "Origin, radius, equipment, and date stop the board from showing freight the truck cannot haul."
+          },
+          {
+            "id": "disp-m13-q2",
+            "type": "mcq",
+            "prompt": "When is a load actually confirmed?",
+            "options": [
+              "When the carrier says \"we'll take it.\"",
+              "When you have received and read a rate con that matches the call.",
+              "When the load is still on the board in green.",
+              "When the driver is within 100 miles."
+            ],
+            "correctIndex": 1,
+            "explanation": "Pending confirmation is not booked. The rate con has to be in hand and checked."
+          },
+          {
+            "id": "disp-m13-q3",
+            "type": "mcq",
+            "prompt": "What is the difference between operational and administrative completion?",
+            "options": [
+              "There is no difference. Delivery ends the job.",
+              "Operational means the freight is delivered. Administrative means BOL, POD, and approved extra charges are ready to invoice.",
+              "Administrative means the driver is home.",
+              "Operational means the dispatcher got paid."
+            ],
+            "correctIndex": 1,
+            "explanation": "The freight can be off the truck while the file is still too thin to invoice."
+          },
+          {
+            "id": "disp-m13-q4",
+            "type": "mcq",
+            "prompt": "Amazon Relay power-only is best treated as:",
+            "options": [
+              "The only board a new dispatcher needs.",
+              "An extra source, especially for an approved power-only carrier, with no rate negotiation and app-based check-in.",
+              "A way to haul freight before the carrier has authority.",
+              "A substitute for a rate confirmation on DAT."
+            ],
+            "correctIndex": 1,
+            "explanation": "Relay is a separate market and a backfill. The carrier must already be eligible."
+          },
+          {
+            "id": "disp-m13-w1",
+            "type": "written",
+            "prompt": "A driver will not be empty until 15:00. The best-paying load picks up at 08:00. What do you tell the carrier, in two sentences?",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "That load does not fit the truck we actually have, because the driver is not empty until mid-afternoon. I am calling the posting that matches the trailer and the clock, then I will price deadhead and the destination before I ask you to accept it.",
+            "explanation": "Refuse the morning pickup without apologizing for the lower headline, and say what you will do instead."
+          }
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "slug": "detention-layover-and-dock-delay-playbook",
+      "title": "Detention, Layover & Dock Delay Playbook",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "25 min",
+      "goals": [
+        "Separate detention (hours past free time) from layover (held overnight) and price both before booking.",
+        "Run the three-hour dock sequence: broker timestamp, next pickup, driver loop, written follow-up.",
+        "Collect check-in and check-out on the BOL so the accessorial can be invoiced."
+      ],
+      "images": [],
+      "lesson": "## 15.1 Detention Is Hours. Layover Is the Night.\n\n**Detention** is pay for sitting past free time at a shipper or receiver while the clock you could have been driving burns. **Layover** is pay for being held overnight, or long enough that the next load dies.\n\nTraining-desk example, Colorado receiver, checked in at 09:00, next pickup 30 miles away closes at 17:00. Two hours pass and nobody has started. That is the detention call. If the dock still has not moved by 14:00, the facility is about to close, and the next broker cancels, the driver is now staying the night. That second call is layover, at the rate already written on the rate con.\n\nThis manual's target (Chapter 5) is **\\$50–\\$75 per hour after 2 hours** of free time, and **\\$150–\\$350 per 24 hours** for layover. Some brokers say \\$30 an hour, or \"we don't start until hour four,\" or \"the customer won't pay.\" Get their rule **before** you book. If it is weak, do not stack a tight reload behind that stop, and price the risk into the linehaul.\n\n## 15.2 Who to Call When the Truck Has Sat Three Hours\n\nOrder matters. The driver calls **you**. You do not tell them to argue with the guard shack.\n\n1. **Message the broker immediately** with the arrival time. You will need that timestamp for the invoice. \"Driver checked in at 09:12. It is now 12:12. We are past free time. Please confirm detention on load [number] at the rate on the rate con, and push the dock.\"\n2. **Call the next pickup's broker** if a reload is on the board. Tell them the truck may miss, and ask to move the window. Do not ghost them and hope.\n3. **Keep the driver in the loop** with the next check time, not \"I'll handle it.\"\n4. **If they roll to the next morning,** call again for **layover**, cite the rate-con line, and ask for a revised rate con the same day.\n5. **Write four lines** in the load note: what happened, what it threatens, the next action, and the clock time you will follow up. \"Later\" is how detention disappears.\n\n## 15.3 The Proof That Gets Paid\n\n- Driver **checks in and checks out** on the **BOL**. No times, no pay.\n- You asked about detention **before** booking, and the rate con states the free hours and the rate.\n- You notified the broker **when free time ended**, not at the end of the day.\n- If they still refuse, you have the BOL times, the call recording, and the email. That is the claim file. Do not release a TONU or a layover truck on a verbal promise.\n\nA day with three trucks can still gross real money while one of them sits, but only if the sit is documented. An undocumented three-hour dock is a donation.\n",
+      "examples": [
+        {
+          "title": "Three Hours at the Dock",
+          "setup": "Driver checked in at 09:12. It is 12:12. Nothing has unloaded. A reload 40 miles away is appointed at 16:00. The rate con says detention after 2 hours at \\$50/hour.",
+          "prompt": "Who do you call, and what do you say first?",
+          "responseA": "Tell the driver to yell at the warehouse clerk, then wait until evening to email the broker so you have the full story.",
+          "responseB": "Message the broker now with the 09:12 arrival and ask them to confirm detention and move the dock. Call the reload broker to slide the 16:00 if needed. Tell the driver you will update them at 13:00.",
+          "rating": "Broker first, in writing",
+          "justification": "The driver should not negotiate the dock. The timestamp has to hit the broker when free time ends, and the next broker cannot be surprised."
+        }
+      ],
+      "practice": {
+        "task": "The receiver now says the truck will not unload until tomorrow. Write the layover note you send the broker.",
+        "answer": "Driver [name], load [number], checked in [time] and is still not unloaded. The facility is pushing this to tomorrow morning, so the truck is in layover. Please confirm layover at the rate on the rate con and send a revised rate con today. BOL in/out times will be attached when the receiver stamps them."
+      },
+      "commonMistakes": [
+        "Booking the next load tight when the broker already told you detention starts at hour four.",
+        "Waiting until the end of the day to mention a three-hour sit.",
+        "Invoicing detention with no in/out times on the BOL.",
+        "Releasing the truck after a verbal layover promise and no revised rate con."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m14-q1",
+            "type": "mcq",
+            "prompt": "A truck is held past free time but will still deliver the same day. What are you asking for?",
+            "options": [
+              "Layover.",
+              "Detention.",
+              "TONU.",
+              "A lumper, automatically."
+            ],
+            "correctIndex": 1,
+            "explanation": "Detention is the hourly wait. Layover is the overnight (or the day the clock kills)."
+          },
+          {
+            "id": "disp-m14-q2",
+            "type": "mcq",
+            "prompt": "The truck has sat three hours. Who is the first commercial call?",
+            "options": [
+              "The state police.",
+              "The broker, with the check-in time, asking them to confirm detention and push the dock.",
+              "The shipper's CEO on a personal social account.",
+              "Nobody, until the driver is angry."
+            ],
+            "correctIndex": 1,
+            "explanation": "The broker owns the customer relationship. They get the timestamp immediately."
+          },
+          {
+            "id": "disp-m14-q3",
+            "type": "mcq",
+            "prompt": "This manual's target detention line is:",
+            "options": [
+              "\\$50–\\$75 per hour after 2 hours free, written on the rate con. Weaker broker rules must be known before you book.",
+              "\\$10 per hour from minute one.",
+              "Never negotiable.",
+              "Paid only if the driver takes a photo of the sunset."
+            ],
+            "correctIndex": 0,
+            "explanation": "Ask before booking. The target is \\$50–\\$75 after two hours. If they pay less or start later, price that into the trip."
+          },
+          {
+            "id": "disp-m14-q4",
+            "type": "mcq",
+            "prompt": "What document should carry the check-in and check-out times?",
+            "options": [
+              "The dispatcher's personal note only.",
+              "The BOL, later supported by the email and the call recording.",
+              "A text to a friend.",
+              "Nothing, if the broker sounded nice."
+            ],
+            "correctIndex": 1,
+            "explanation": "No times on the BOL, no clean detention claim."
+          },
+          {
+            "id": "disp-m14-w1",
+            "type": "written",
+            "prompt": "Name the four lines you write in the load note every time a dock stalls.",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "What happened (held at the warehouse since the check-in time). What it threatens (the next appointment). The next action (broker call and a moved window). The exact time I will follow up if they have not answered.",
+            "explanation": "A follow-up time is what keeps the problem from becoming an overdue task."
+          }
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "slug": "trailer-and-niche-comparison-matrix",
+      "title": "Trailer & Niche Comparison Matrix",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "30 min",
+      "goals": [
+        "Compare dry van, reefer, flatbed, step deck, RGN, hotshot, auto, power-only, hazmat, and oversized on pay and difficulty.",
+        "Use about $2/mile all-in as a floor and the Chapter 5 bands for live quotes.",
+        "Pick a starter niche (reefer for most new desks) without pretending every trailer pays the same."
+      ],
+      "images": [],
+      "lesson": "## 16.1 Comparison Matrix\n\nRates below mix two layers. **Floor:** keep all-in revenue at **about \\$2/mile or better** before you call a load a win, then beat the carrier's real break-even (Chapter 19). **2026 bands** are the quoting ranges in Chapter 5. The **2023 snapshot** (\\$2.07 dry van / \\$2.47 reefer / \\$2.49 flatbed) only explains the gap between trailers. Do not quote 2023 cents on a 2026 call.\n\n| Equipment | What pays, and what bites | Dispatcher load |\n| --- | --- | --- |\n| **Dry van** | Most loads, easiest start, lowest rate of the big three. Boxed freight, retail, dry food. | Book, track, paperwork. Know door type and pallet fit. |\n| **Reefer** | Food, dairy, produce, some pharma. Historically about **30–40¢/mile** over dry van because the unit burns fuel and the freight can spoil. Best **first specialty**. | Set temp, watch the reefer, do not book a dry-van weight onto it. |\n| **Flatbed** | Lumber, steel, building materials. Often the highest of the common three. Tarps pay more than no-tarp on the same miles (a training desk used **about \\$2.50/mile** as a tarp floor). | Confirm chains, binders, tarps, and length before you say yes. |\n| **Step deck** | Tall freight that will not clear a flat deck. Two deck heights. | Measure the tall piece against the lower deck. |\n| **Conestoga** | Flatbed freight with a sliding tarp. Faster to cover, still a specialty rate. | Ask if the shipper requires a Conestoga specifically. |\n| **RGN** | Drives equipment over the neck. Specialty. Must clear **well above \\$2/mile**. Ask the owner what they actually average. | Permits, height, and route. Not a dry-van side quest. |\n| **Hotshot** | Smaller open deck, often non-CDL under 26,001 lb GVWR. Faster, thinner freight. | Do not sell it as a 53' flatbed. |\n| **Auto transport** | Cars only. Usually a dedicated desk, not mixed with van freight. | One niche. Learn it or leave it. |\n| **Power only** | Tractor hooks someone else's trailer. Amazon Relay is the common extra board. | Carrier must be approved. No trailer inspection story. |\n| **Hazmat** | Separate market. Training, endorsements, and permits. Desks describe **six-figure** driver income because so few people can haul it. | Do not book hazmat onto a vanilla dry van. |\n| **Oversized / overweight** | Permits required. Not every week. One desk example: **1,300 miles at about \\$6,000 (\\$4/mile)**. | Route, escorts, and curfews. Have a normal reload plan for the empty days. |\n\n## 16.2 How to Choose for a New Desk\n\nDry van teaches volume. Reefer teaches pay without the full open-deck learning curve. Open deck (flatbed and step deck) pays at the top of ordinary freight and needs a driver who will do the physical work plus roughly **\\$6,000** in securement gear before the first month pays it back. Hazmat and oversized pay the most and will not feed a beginner who is still learning a rate con.\n\nIn a soft year the same order showed up again: vans waited on retail season (roughly November), reefers stayed busier than vans, open decks held up best among ordinary freight. The top of the pay stack was still hazmat, then oversized, then open deck. Seasonality detail is in Chapter 18.\n",
+      "examples": [
+        {
+          "title": "Dry Van Driver Wants Flatbed Money",
+          "setup": "Your only client pulls a 53' dry van. They saw a flatbed posting at \\$3.40/mile for steel coils and want you to book it.",
+          "prompt": "What do you tell them?",
+          "responseA": "Book it. The rate is higher, and the driver can borrow straps at the shipper.",
+          "responseB": "Pass. Coils need an open deck, coil racks, and securement this van does not have. Show them the reefer or van lanes that clear their break-even, or talk about a real equipment change before chasing open-deck rates.",
+          "rating": "Wrong trailer is not a negotiation",
+          "justification": "Niche pay follows the equipment and the driver's skill. You cannot borrow a flatbed rate with a van."
+        }
+      ],
+      "practice": {
+        "task": "In one short paragraph, tell a new dispatcher why reefer is the usual starter specialty and what floor you still will not cross.",
+        "answer": "Reefer historically pays on the order of 30–40 cents a mile over dry van because of fuel and temperature risk, without the chain-and-tarp work of a flatbed. I still walk away when all-in RPM is under about \\$2 a mile or under that carrier's break-even, and I quote live freight from the current seasonal bands, not a 2023 snapshot."
+      },
+      "commonMistakes": [
+        "Quoting a 2023 cents-per-mile screenshot as today's rate.",
+        "Booking 45,000 lb onto a reefer because the dry-van row in the matrix said that weight was fine.",
+        "Promising hazmat or oversized pay on a truck with no endorsement and no permit.",
+        "Telling every beginner to start on an RGN because the floor is above $2/mile."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m15-q1",
+            "type": "mcq",
+            "prompt": "Why do training desks often tell beginners to start on reefer rather than flatbed?",
+            "options": [
+              "Reefer pays less than dry van and is easier to insure.",
+              "It usually pays more than dry van and needs less securement skill than flatbed or step deck.",
+              "Reefer freight has no temperature to watch.",
+              "Flatbed is illegal for new MCs."
+            ],
+            "correctIndex": 1,
+            "explanation": "Reefer is the middle: better pay than a van, less open-deck work than a flatbed."
+          },
+          {
+            "id": "disp-m15-q2",
+            "type": "mcq",
+            "prompt": "A tarp load and a no-tarp load run the same 500 miles. What should you do?",
+            "options": [
+              "Accept the same rate. Tarps are the driver's hobby.",
+              "Ask more for the tarp. Extra labor is not free.",
+              "Refuse every tarp.",
+              "Convert the flatbed posting into a dry van rate."
+            ],
+            "correctIndex": 1,
+            "explanation": "Tarping time is paid work. The rate should move."
+          },
+          {
+            "id": "disp-m15-q3",
+            "type": "mcq",
+            "prompt": "Which niche is a separate market that depends on endorsements and will not fill every week?",
+            "options": [
+              "Dry van retail.",
+              "Hazmat and oversized/overweight.",
+              "Power-only with no authority.",
+              "Any load posted under \\$2/mile."
+            ],
+            "correctIndex": 1,
+            "explanation": "Hazmat and oversized pay more because they are scarce and permitted. They are not a weekly guarantee."
+          },
+          {
+            "id": "disp-m15-q4",
+            "type": "mcq",
+            "prompt": "The about-\\$2/mile figure in this chapter is:",
+            "options": [
+              "A legal maximum.",
+              "An all-in floor to beat, with specialty equipment expected to do better, checked against the carrier's break-even.",
+              "The dry-van rate in every season.",
+              "The dispatcher's commission."
+            ],
+            "correctIndex": 1,
+            "explanation": "\\$2/mile is a floor, not a quote. Chapter 5 bands and the carrier's own cost decide the real number."
+          },
+          {
+            "id": "disp-m15-w1",
+            "type": "written",
+            "prompt": "Name one pro and one cons of open-deck (flatbed or step deck) versus dry van for a new dispatch client.",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "Pro: open deck usually pays more than a dry van, especially with tarps or oversize pieces. Con: the driver does physical securement, you must confirm gear before booking, and startup securement equipment can run several thousand dollars.",
+            "explanation": "Pay is the pro. Skill, safety, and gear are the cons."
+          }
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "slug": "weight-limits-and-hos-quick-reference",
+      "title": "Compliance, Weight Limits & HOS Quick Reference",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "25 min",
+      "goals": [
+        "Apply the 80,000 lb gross limit and refuse load-board weights you have not confirmed with the broker.",
+        "Use the 11-hour, 14-hour, 30-minute, 70-hour, 10-hour, and 34-hour rules at booking time.",
+        "Decline a pickup that only works if the driver skips a required break."
+      ],
+      "images": [],
+      "lesson": "## 17.1 The Card on the Monitor\n\nRead this before you tell a broker the truck can make it. Chapter 7 is the regulation. This is the booking check.\n\n**Weight**\n\n- **80,000 lb gross** maximum for a typical interstate combination, counting tractor, trailer, cargo, fuel, and driver.\n- Axle weights can fail a scale even when gross looks legal. If you do not know the axle split, ask the carrier before you book heavy.\n- Load-board weight is a rumor. **\"43\" means 43,000 lb, and it may still be wrong.** Get the pounds from the broker on the recorded call and on the rate con.\n- Match the number to the trailer. A reefer scales out lighter than a dry van because of the unit and the insulation. Booking 45,000 lb of chicken onto a reefer that only legal-scales near 43,000 lb is how trucks get parked at the scale.\n\n**Hours (property-carrying)**\n\n| Rule | Field meaning |\n| --- | --- |\n| **11-hour drive** | Max driving after 10 consecutive hours off. |\n| **14-hour window** | On-duty limit. It does not pause for a normal break. |\n| **30-minute break** | After **8 hours of driving**, before more driving. |\n| **70 hours / 8 days** | Weekly cap. A **34-hour** restart clears it. Daily 10-hour resets do not. |\n| **10 hours off** | Consecutive. Five plus five does not count. |\n| **ELD** | Required. Screenshot or login. No paper-log guesses. |\n\n## 17.2 Two Refusals That Save the CDL\n\n**Overweight posting.** The board says 44,000 lb dry van. The broker, on the phone, says the shipper usually loads 46,000. You do not \"see how it goes.\" You ask for a scale weight at or under the trailer's legal payload, or you pass.\n\n**Break vs. appointment.** Driver has driven 8 hours, shipper closes in 50 minutes, truck is 40 minutes away. The 30-minute break makes the pickup illegal. You call the broker and move the window. You do not coach the driver to skip the break. That is coercion, and it is the driver's license.\n\nPlan solo transit near **50–55 mph** and about **500–550 miles** in a full legal day after loading, the break, and traffic. A 1,100-mile \"tomorrow morning\" promise is a violation you already wrote down.\n## 17.3 Pre-Book Checklist (Read It Out Loud)\n\nSay each line before you tell the carrier yes. A blank line is a no.\n\n1. **Trailer.** Type, payload, deck height, temp, tarps, or endorsements. The posting matches this truck.\n2. **Weight.** Broker stated pounds, not a board abbreviation. At or under payload. Gross still fits under **80,000 lb** with fuel and the driver.\n3. **Clock.** Drive time left, 14-hour window, whether the **30-minute** break falls before the door closes, and whether the weekly **70** survives the trip.\n4. **Appointments.** Pickup and delivery have a date, a time, and a **time zone**.\n5. **Miles.** Loaded, deadhead, all-in RPM versus this carrier's break-even (Chapter 19), and a reload that is not a Region 6 stranding (Chapter 18).\n6. **Paper.** Detention rule, layover rule, and TONU are known. Rate con will be read before the address goes to the driver.\n7. **Broker.** Authority and the phone number you looked up, not the number in a surprise email.\n\nIf item 3 fails, move the appointment. If item 2 fails, cut the weight or pass. Coaching a driver past either item is how CDLs get parked.\n",
+      "examples": [
+        {
+          "title": "The Posting Said 44,000",
+          "setup": "DAT shows a dry van at 44,000 lb. On the call the broker says, \"They usually just keep loading; last week it was 46,500.\" Your carrier's legal payload tops out at 45,000 lb.",
+          "prompt": "Do you book it?",
+          "responseA": "Book the posted 44,000. If the scale is heavy, the driver can come back and unload a pallet.",
+          "responseB": "Do not book the rumor. Tell the broker you need the rate con at or under 45,000 lb, or a scale ticket plan the carrier has already agreed to. If they will not commit, pass.",
+          "rating": "Confirm the pounds",
+          "justification": "The board is not a scale. A forced rework at the weigh station costs more than the load was worth."
+        }
+      ],
+      "practice": {
+        "task": "Driver has 8 hours of driving already. Shipper closes in 70 minutes. The truck is 40 minutes away. Can they legally make the pickup? Answer in two sentences.",
+        "answer": "No. They still owe a 30-minute break after 8 hours of driving, so the earliest legal arrival is about 70 minutes out, which misses the door. I will call the broker and move the appointment instead of telling the driver to skip the break."
+      },
+      "commonMistakes": [
+        "Trusting a load-board weight field without a broker confirmation.",
+        "Adding tractor, trailer, and freight and forgetting fuel and the driver still count toward 80,000 lb.",
+        "Thinking a 30-minute lunch pauses the 14-hour clock.",
+        "Resetting the 70-hour week with a normal 10-hour nightly break."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m16-q1",
+            "type": "mcq",
+            "prompt": "What does the 80,000 lb figure include?",
+            "options": [
+              "Cargo only.",
+              "Tractor, trailer, cargo, fuel, and driver on a typical interstate combination.",
+              "The trailer only.",
+              "Cargo plus the dispatcher's fee."
+            ],
+            "correctIndex": 1,
+            "explanation": "Gross is the whole combination. Fuel and the driver are not free weight."
+          },
+          {
+            "id": "disp-m16-q2",
+            "type": "mcq",
+            "prompt": "A posting says \"weight 43.\" What do you do?",
+            "options": [
+              "Read it as 43 pounds and book it.",
+              "Read it as about 43,000 lb, then confirm the real pounds with the broker before you accept.",
+              "Ignore weight on dry vans.",
+              "Add 10,000 lb for safety and hope."
+            ],
+            "correctIndex": 1,
+            "explanation": "Board shorthand is thousands of pounds, and it is still often wrong."
+          },
+          {
+            "id": "disp-m16-q3",
+            "type": "mcq",
+            "prompt": "After 8 hours of driving, what is required before more driving?",
+            "options": [
+              "A 30-minute non-driving break.",
+              "Nothing until the 14th hour.",
+              "A 34-hour restart.",
+              "A 10-minute fuel stop, which counts as the break even if they keep the clock on drive."
+            ],
+            "correctIndex": 0,
+            "explanation": "The 30-minute break comes after 8 hours of driving."
+          },
+          {
+            "id": "disp-m16-q4",
+            "type": "mcq",
+            "prompt": "What resets the 70-hour weekly limit?",
+            "options": [
+              "Any 10-hour nightly break.",
+              "A 34-hour restart. The nightly 10 hours only resets the 11 and the 14.",
+              "Crossing a state line.",
+              "Sending the broker an email."
+            ],
+            "correctIndex": 1,
+            "explanation": "Daily resets do not refill the weekly clock. The 34-hour restart does."
+          },
+          {
+            "id": "disp-m16-w1",
+            "type": "written",
+            "prompt": "Give the one-sentence rule for promising a solo delivery appointment.",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "I only promise a solo arrival the driver can make inside the 11-hour drive and the 14-hour window, including the 30-minute break, at about 50–55 mph, after I have confirmed the weight.",
+            "explanation": "The sentence should include both clocks and the weight check."
+          }
+        ]
+      }
+    },
+    {
+      "number": 18,
+      "slug": "us-freight-regions-seasonality-and-deadhead",
+      "title": "US Freight Regions, Seasonality & Deadhead Strategy",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "35 min",
+      "goals": [
+        "Rank Region 1 (Midwest) against Region 6 (Dakotas, Montana, Wyoming, Utah, Colorado, Kansas) and the slow coasts.",
+        "Shift expectations across quiet, produce, peak, and holiday seasons.",
+        "Route a driver home with a paying load instead of a cross-country deadhead."
+      ],
+      "images": [],
+      "lesson": "## 18.1 Six Regions (Keep the Truck Where the Reloads Are)\n\nLanes are pickup-to-delivery pairs (Indianapolis–Columbus shows up constantly). Regions are how a working desk groups those lanes. This map is a Midwest-centered field model, not a government boundary. Pair it with Chapter 5: Midwest and South Central are balanced; Florida, the Northeast, and the Pacific Northwest need a **premium inbound** because the outbound is weak.\n\n| Region | Where | How to run it |\n| --- | --- | --- |\n| **1** | Midwest core: Indiana, Ohio, Illinois, nearby | Highest rates and the most reloads. **Over \\$2/mile** is the normal ask. Keep trucks here when you can. |\n| **2** | PA, NY, NJ, New England | Pennsylvania pays. Maine, Vermont, New Hampshire, and the far coast do not. A load **into Maine should be closer to \\$3/mile**, not \\$2. Fuel tax in Pennsylvania is a carrier cost — price it, do not lecture the broker. |\n| **3** | Southeast | Nashville, Raleigh, Virginia can be fine. The coast and deep south slow down. **Florida outbound is thin.** A \\$3/mile inbound to Miami can still park the truck. Prefer **Jacksonville** if you must exit north, and know that many port loads want a **TWIC** card. |\n| **4** | Texas, New Mexico, Arizona | Can be a closed loop when freight is good. If the driver will stay out, a jump toward Region 1 can pay more. Weekly home-time from a slow state cuts the loads you are allowed to take. |\n| **5** | West Coast and the interior west toward Nevada | Run the populated coast (for example Sacramento–San Diego, or toward Las Vegas). Do not \"just hop\" a California truck to Montana. |\n| **6** | The Dakotas, Montana, Wyoming, Utah, Colorado, Kansas | **Slowest.** Spread-out population, thin freight. A fat inbound (a desk example: a long haul paying enough to gross about **\\$400** at 8%) can still cost **two or three days** of sitting, and some drivers sit a week. Do not build a book of drivers who live here and refuse to leave. |\n\n## 18.2 Seasonality (Plan the Month, Not Just the Load)\n\nFour seasons show up every year. Quiet is roughly **January through March** (holiday hangover; ice-road work is the exception, not the van market). Produce is roughly **April through July** (reefers, and flatbeds as construction wakes up). Peak shipping is roughly **August through October** (retail build, back-to-school, Halloween; dry van and power-only join the reefers and flatbeds). Holiday is **November and December**, usually the best-paid stretch for almost every trailer.\n\nA training example on a 500-mile load used about **\\$2.70/mile** in the quiet season and **\\$3.50/mile** in peak. At **4.5%**, that is about **\\$61** versus about **\\$79** on one load. Small on one truck, large across a book. Re-check Chapter 5 before you quote; the shape of the year is the lesson, not those two cents.\n\n## 18.3 Deadhead and Getting Them Home\n\nDeadhead is unpaid. Book the reload **the day before** the delivery so the driver is not sitting on you. Wheels that are not turning are not paying either of you.\n\nWhen they must get home, do not deadhead the whole way if a paying load covers most of it. A real desk move: a driver in the Northeast needed Phoenix. The load ran into **Kansas (Region 6)** instead of empty miles across the country. He sat about two days, then reloaded toward Arizona. That sit was still cheaper than deadheading from New York. Use Region 6 as a bridge when home time forces it. Do not use it as a destination you chose for the rate screenshot.\n\nDrivers who will stay out about three weeks can be worked into Region 1 from almost anywhere. Drivers who must be home every weekend from a slow state will cap your fee. Learn that in the first call, not on Friday.\n",
+      "examples": [
+        {
+          "title": "The Pretty Load into Wyoming",
+          "setup": "A Region 2 truck can take a long haul into Wyoming that grosses enough for about \\$400 at your 8% fee. Outbound freight there has been thin all week.",
+          "prompt": "Do you book it?",
+          "responseA": "Book it. \\$400 on one load is the best day this month, and the driver can deadhead home if needed.",
+          "responseB": "Pass unless the driver already needs that direction for home time. Price the likely two-to-three-day sit. If they must get toward the Southwest, a Region 6 drop can be a bridge, with the reload planned before they arrive.",
+          "rating": "The sit eats the fee",
+          "justification": "A high inbound into a dead region looks like a win on one load and a loss on the week."
+        }
+      ],
+      "practice": {
+        "task": "Your driver delivers in southern Florida on Thursday and wants to keep moving. Where do you aim the reload, and what credential might a port load need?",
+        "answer": "Aim north, Jacksonville before Miami or deep Orlando, because outbound Florida is thin and Jacksonville is the easier exit. If the reload is a port, the driver needs a TWIC card. I start looking Wednesday, not Thursday morning."
+      },
+      "commonMistakes": [
+        "Chasing $3/mile into Maine or Miami without pricing the empty days on the way out.",
+        "Waiting until the delivery morning to find the reload.",
+        "Keeping every driver inside Region 6 because one inbound paid well.",
+        "Deadheading from the Northeast to Arizona because no load matched the driveway exactly."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m17-q1",
+            "type": "mcq",
+            "prompt": "Which region does this field map treat as the slowest?",
+            "options": [
+              "Region 1, the Midwest core around Indiana, Ohio, and Illinois.",
+              "Region 6: the Dakotas, Montana, Wyoming, Utah, Colorado, and Kansas.",
+              "Pennsylvania.",
+              "The Indianapolis–Columbus lane."
+            ],
+            "correctIndex": 1,
+            "explanation": "Region 6 is spread out and thin. Region 1 is where you want the truck to live."
+          },
+          {
+            "id": "disp-m17-q2",
+            "type": "mcq",
+            "prompt": "A load from Ohio to Maine should be priced closer to:",
+            "options": [
+              "\\$2/mile, because all miles are equal.",
+              "About \\$3/mile, because northern New England is a slow exit.",
+              "Under \\$1.50, to win the broker.",
+              "Whatever the board's first column says."
+            ],
+            "correctIndex": 1,
+            "explanation": "Slow exits are paid on the way in. Maine is not a \\$2/mile favor."
+          },
+          {
+            "id": "disp-m17-q3",
+            "type": "mcq",
+            "prompt": "When is reefer and flatbed demand most helped by produce and construction?",
+            "options": [
+              "Roughly April through July for produce, with construction waking up in the same stretch.",
+              "The first week of January only.",
+              "Only on weekends.",
+              "Never. Rates do not move by season."
+            ],
+            "correctIndex": 0,
+            "explanation": "Produce season is spring into midsummer. January through March is the quiet season for most vans."
+          },
+          {
+            "id": "disp-m17-q4",
+            "type": "mcq",
+            "prompt": "A driver in the Northeast must get to Phoenix. What is the better deadhead move?",
+            "options": [
+              "Empty the whole way so the trailer stays clean.",
+              "Take a paying load as far toward home as the board allows, even if that means a short sit in a slower state, instead of deadheading the entire trip.",
+              "Refuse home time.",
+              "Book the first load into Region 6 and leave them there for the month."
+            ],
+            "correctIndex": 1,
+            "explanation": "A bridge load plus a short sit beats a cross-country empty move. Do not strand them on purpose."
+          },
+          {
+            "id": "disp-m17-w1",
+            "type": "written",
+            "prompt": "Why do you look for tomorrow's reload today?",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "Shippers and the board are slower if you wait until the driver is already empty, and every hour they sit is unpaid for both of us. Booking the day before keeps the wheels turning.",
+            "explanation": "Time parked is the cost. The day-before search is the fix."
+          }
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "slug": "owner-operator-economics-and-trucking-startup",
+      "title": "Owner-Operator Economics & Trucking Business Setup",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "35 min",
+      "goals": [
+        "Compute a break-even RPM from fixed monthly costs and variable per-mile costs before accepting a load.",
+        "Recognize the EIN, MC/USDOT, BOC-3, UCR, IRP, IFTA, 2290, and insurance stack that makes a carrier active.",
+        "Compare states on insurance and sales tax instead of the filing-fee headline."
+      ],
+      "images": [],
+      "lesson": "## 19.1 A Truck That \"Grosses Fine\" Can Still Lose Money\n\nDispatchers who only watch the board send carriers broke. Fixed bills do not stop when the truck sits. A 2023 expense review of a real carrier (rounded, as discussed on that desk) looked like this:\n\n- About **\\$19,000 gross** on almost **8,000 miles**, and the truck was **not working the whole month**.\n- The month started about **\\$2,000 negative**. Putting realistic miles back on the truck, even at a softer rate per mile, cut the hole to about **\\$760**, because the lease did not shrink while it was parked.\n- Driver pay at **\\$0.75/mile** was above what that owner could carry; the desk compared it with about **\\$0.65/mile** as the then-current average. Do not slash a driver to save a bad lane. Do know the number.\n- Fuel at **\\$0.85/mile** was called out as too high: heavy loads, mountain states, expensive fuel states, or an older truck. Easier freight and a cleaner route were the dispatcher's lever. The lease was **\\$3,000**. A used truck can cut that payment and raise repairs; a new truck burns less fuel. That choice is the owner's, after you show the trade.\n\n**Break-even RPM** before you accept a load:\n\n`Break-even RPM = (fixed monthly costs ÷ expected monthly miles) + variable cost per mile`\n\nVariable is fuel, driver pay, maintenance per mile, and tolls. Fixed is the lease or payment, insurance, and permits that show up even at zero miles. If all-in revenue per mile is under that number, the load is a donation. Gross without miles is how small carriers died when spot rates slid under about **\\$2.60**, then **\\$2.40**, in that downturn story. Large fleets survived on process and fuel. Your job is the process.\n\nWorked check: fixed costs **\\$6,000** on **10,000 miles** is **\\$0.60/mile** before fuel and the driver. Add **\\$0.70** fuel and **\\$0.65** driver pay and you are at **\\$1.95/mile** before maintenance, tolls, or your fee. A \"\\$2.05 loaded\" posting with 150 deadhead miles can fall through that floor. Do the all-in math in Chapter 5, then compare it with **this** carrier's number, not a national average you like.\n\n## 19.2 What It Costs to Open the Carrier (So You Can Advise, Not Sell)\n\nYou are not the carrier. You should still recognize the stack so you do not onboard someone who is \"open\" but not **active**. Authority is active when **insurance is on file**, not when the MC number first appears.\n\nDocuments and costs a 2023 registration walkthrough itemized (re-check every figure before anyone pays):\n\n- **EIN** (free from the IRS) plus a real street address. A PO Box fails the FMCSA zip check. A utility bill, bank statement, or tax bill under six months old is the usual proof.\n- **USDOT and MC**: about **\\$300** in that walkthrough. **BOC-3** process agent about **\\$55**. **UCR** about **\\$57–\\$59** per vehicle. **CDL drug-testing consortium** about **\\$56** per driver on an 80,000 lb operation, plus Clearinghouse queries around **\\$1.25**. A filing service was quoted **\\$200–\\$500**.\n- **IRP** plates and **IFTA** fuel tax (miles and gallons by state, quarterly or monthly). **Form 2290** heavy-vehicle use tax before the DMV will renew the registration.\n- Insurance the walkthrough named: **liability** (damage to others), **physical damage** (the truck), **cargo** (the freight). From payment to \"active\" can be weeks. Do not haul in that gap.\n\nDispatchers who do not own trucks skip IFTA, UCR, IRP, and the MC. You still must not broker: no taking the freight money, no booking a load and then hunting a truck.\n\n## 19.3 Picking a State (for the Carrier)\n\nInsurance and sales tax dwarf the filing fee. One historical comparison: a California truck quoted at **\\$3,200/month** to insure versus **\\$1,800** if the company had been filed in Ohio — **\\$1,400 per truck per month**, and **\\$28,000 per month** at 20 trucks. Alabama sales tax in that talk was about **9.22%** versus about **5.2%** in Wisconsin; on a **\\$145,000** truck that was roughly **\\$13,000** versus **\\$8,000**. The same talk told people to be careful with California (insurance and rules), Alabama (sales tax), West Virginia (thin services), and North Carolina (road checks). Those are 2023 opinions, not a legal ranking. The method is the lesson: price **insurance, sales tax, and enforcement** before the carrier falls in love with a state, and send them to their own agent. Do not pick their state for them in a chat message.\n",
+      "examples": [
+        {
+          "title": "Negative Month, Full Lease",
+          "setup": "The owner grossed \\$19,000 on a short month, fuel is eating \\$0.85/mile, driver pay is \\$0.75/mile, and the truck payment is \\$3,000 whether it rolls or not. They want you to book anything over \\$1.80/mile so the truck moves.",
+          "prompt": "How do you answer?",
+          "responseA": "Book \\$1.80 all day. Movement is always profit.",
+          "responseB": "Show the floor: fixed costs still hit while parked, so more miles at a sane rate beat a short month, but \\$1.80 all-in may still lose money after fuel, driver pay, and the fee. Change the freight mix (lighter, fewer mountain states) before you slash the driver or buy a cheaper used truck they have not thought through.",
+          "rating": "Miles help only above the floor",
+          "justification": "Sitting makes the lease worse. Hauling below break-even makes it worse faster."
+        }
+      ],
+      "practice": {
+        "task": "Fixed costs are \\$6,000 and the truck should run 10,000 miles. Fuel is \\$0.70/mile and driver pay is \\$0.65/mile. What is break-even before maintenance, tolls, and your fee?",
+        "answer": "Fixed portion is \\$6,000 / 10,000 = \\$0.60/mile. Add \\$0.70 fuel and \\$0.65 driver pay = \\$1.95/mile. Anything I book should clear \\$1.95 all-in before maintenance, tolls, and the dispatch fee, or I am volunteering the truck."
+      },
+      "commonMistakes": [
+        "Quoting loaded RPM and ignoring that the lease is still due when the truck sits.",
+        "Telling a new MC they are active because the number was issued, before insurance is on file.",
+        "Picking the carrier's state because the filing fee was $50 cheaper.",
+        "Cutting driver pay as the first response to an expensive fuel lane you booked."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m18-q1",
+            "type": "mcq",
+            "prompt": "Why can a higher-mile month lose less money even at a softer rate per mile?",
+            "options": [
+              "Fixed costs are spread over more miles, so the truck is not paying the full lease to sit.",
+              "Fuel becomes free after 5,000 miles.",
+              "The FMCSA waives insurance if you roll every day.",
+              "Deadhead does not count once you are busy."
+            ],
+            "correctIndex": 0,
+            "explanation": "The lease, insurance, and permits do not shrink when the truck is parked. Miles above break-even are what dilute them."
+          },
+          {
+            "id": "disp-m18-q2",
+            "type": "mcq",
+            "prompt": "In the worked expense example, what was the dispatcher's lever on an \\$0.85/mile fuel bill?",
+            "options": [
+              "Heavier loads through mountain states, because they pay more gross.",
+              "Easier freight and a route that avoids the worst fuel states and grades, plus an honest look at truck age.",
+              "Turning the ELD off.",
+              "Ignoring fuel because the broker pays it."
+            ],
+            "correctIndex": 1,
+            "explanation": "Heavy mountain freight and bad fuel states show up in the cost per mile. The dispatcher chooses a lot of that."
+          },
+          {
+            "id": "disp-m18-q3",
+            "type": "mcq",
+            "prompt": "When is a new MC actually active for hauling?",
+            "options": [
+              "The moment the number is emailed.",
+              "When insurance is on file and the authority is active. Open is not the same as active.",
+              "After the first Facebook post.",
+              "When the dispatcher pays the broker bond."
+            ],
+            "correctIndex": 1,
+            "explanation": "Insurance activates the authority. Hauling in the gap is how new carriers get shut off."
+          },
+          {
+            "id": "disp-m18-q4",
+            "type": "mcq",
+            "prompt": "Which cost difference dominated the state-selection example?",
+            "options": [
+              "A \\$50 difference in the articles-of-organization fee.",
+              "Insurance per truck per month, then sales tax on the truck itself.",
+              "The color of the license plate.",
+              "Dispatcher commission, which changes by state."
+            ],
+            "correctIndex": 1,
+            "explanation": "The historical example was \\$1,400 per truck per month in insurance, and thousands more in sales tax on the equipment."
+          },
+          {
+            "id": "disp-m18-w1",
+            "type": "written",
+            "prompt": "List four items in the carrier startup stack that a dispatcher who owns no trucks does not file for themselves.",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "USDOT/MC issuance, BOC-3, UCR, IRP, IFTA, Form 2290, and liability, cargo, and physical-damage insurance. I still need to see that they are active before I book, and I do not take freight money or book a load with no truck.",
+            "explanation": "Name real filings or policies, and separate them from the dispatcher's own role."
+          }
+        ]
+      }
+    },
+    {
+      "number": 20,
+      "slug": "client-acquisition-new-mc-brokers-and-scaling-math",
+      "title": "Client Acquisition, New-MC Brokers, Scaling Math & 30-Day Launch",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "35 min",
+      "goals": [
+        "Answer \"why not self-dispatch?\" with time, boards, and back-office work the driver cannot do while rolling.",
+        "Match a new MC to brokers who will actually talk, and re-check any named brokerage before you promise it.",
+        "Show the 4%–8% math for about $10k a month and what has to change to approach $20k."
+      ],
+      "images": [],
+      "lesson": "## 20.1 Where Clients Actually Come From\n\nFree, and enough to start:\n\n- A **Facebook business page**, an **Instagram** business account, and a simple video channel. Post the trailer you dispatch, the boards you use, and a real result (all-in RPM, deadhead you refused, detention you recovered). No fake screenshots.\n- **Truck-stop flyers** and cards if you are in the U.S. Referrals follow good service months later, when someone finally gets their own MC.\n- **Google Maps**: call small carriers. One yes in a hundred nos is the job.\n- Company jobs, if you want a wage first: Indeed, ZipRecruiter, LinkedIn, search \"truck dispatcher\" or \"freight dispatcher.\" Many postings say they will train. Take the wage as a floor, not a ceiling. Switch independent when you can run the workflow without a supervisor.\n\n**Objection — \"Why pay you if I can self-dispatch?\"** They can, on DAT and Truckstop, same as you. They cannot drive 11 hours and also watch two boards, negotiate, fix a dock delay, and submit the POD. Beginners fail the first year on exactly that split. Your offer is loads, driver preferences, weather and breakdown calls, broker negotiation, and billing follow-up. The cost is the percentage. If they want every dollar and the education, self-dispatch is the honest answer — after they can price a lane. Ask for referrals, write the services, agree a minimum all-in RPM, and review it when you miss.\n\n## 20.2 Brokers Who Will Talk to a New MC\n\nMost brokers refuse authority younger than **about 90 days**. The clock starts when **insurance is active**, not when the number is issued. A 2023 desk listed who would still talk. **Re-check before you promise a carrier any of these names.** Convoy, for example, shut down after that video and is not a plan.\n\n- **From day one (in that list):** TQL (also on its own app), Landstar, Redwood, TA Services, and **Amazon Relay** for power-only. Small regional brokers on the board will sometimes work sooner than the nationals. Expect cheap rates. They know you have few options.\n- **After about 30 days:** Coyote, Uber Freight, and (then) Convoy's bid board. Better than day one, still not the full market.\n- **After about 90 days, sometimes six months:** C.H. Robinson, J.B. Hunt, Knight-Swift, and the rest of the large boards. Many want **at least one clean inspection** and a safety score that is not a mess. Unsafe driving, crashes, fitness, HOS, and maintenance are the BASICs they read.\n\nA lease onto an established MC is a carrier decision: they haul under that company's authority, get inspected on their own when they can, and often see **\\$7,000–\\$8,000 weeks** instead of **\\$4,000–\\$5,000** while their own number ages. You do not sign that lease for them. You explain the trade (their name is not on the rate con; the host carrier's rules apply) and let their agent paper it.\n\n## 20.3 Scaling Math Without a Fantasy\n\nUse Chapter 10's fee bands. One person, **4.5% of \\$30,000 × 8 trucks ≈ \\$10,800**. One person at a **6%** ceiling on 7 trucks is about **\\$12,600**. **\\$20,000** needs either an **8%** book on the order of this manual's 10-truck table or a **second dispatcher** plus another service line. Do not hire on week two.\n\n## 20.4 Thirty Days, on One Page\n\nWeek 1: explain rate con, POD, and deadhead without notes. Week 2: one truck profile and three priced loads, said out loud. Week 3: a recorded rate-con correction. Week 4: a PDF portfolio, a work number, and hours you will answer. Details and the scorecard are in Chapter 11. Then make the calls.\n",
+      "examples": [
+        {
+          "title": "The 12-Day-Old Authority",
+          "setup": "A new owner-operator with insurance active for 12 days wants C.H. Robinson and a \\$3/mile promise. They ask why they should pay you 6% if the load board is public.",
+          "prompt": "What do you say?",
+          "responseA": "Promise C.H. Robinson this week and drop your fee to 2% so they feel the discount.",
+          "responseB": "Say the large brokers usually wait until about 90 days plus a clean inspection. Offer the day-one names you have re-checked (TQL, Landstar, Amazon Relay if power-only, small regionals), warn that the rates will be cheap, and explain that your fee is for living on the board while they drive. Do not promise a brokerage you have not confirmed this month.",
+          "rating": "Honest market, honest fee",
+          "justification": "A new MC that expects national-broker rates in week two will blame you for the market. Set the timeline on day one."
+        }
+      ],
+      "practice": {
+        "task": "Show the arithmetic for \\$10,800 a month at 4.5% if one truck grosses \\$30,000. How many trucks is that?",
+        "answer": "4.5% of \\$30,000 is \\$1,350 per truck. \\$10,800 / \\$1,350 = 8 trucks. That is a one-person book only if the workflow is already tight. It is not a week-one target."
+      },
+      "commonMistakes": [
+        "Promising Convoy, or any 2023 name, without checking that the company still books freight.",
+        "Telling a new MC they can have C.H. Robinson on day one.",
+        "Dropping the fee to 2% in the first message.",
+        "Skipping the 30-day portfolio and calling carriers with no truck profile and no priced sample loads."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m19-q1",
+            "type": "mcq",
+            "prompt": "What is the clean answer to \"why not self-dispatch?\"",
+            "options": [
+              "Owner-operators are not allowed to use DAT.",
+              "They can, and they will give up driving time to do it. You stay on the boards, negotiate, and finish the paperwork while the truck rolls.",
+              "Self-dispatch is illegal under 49 CFR.",
+              "Because dispatchers set the national rate."
+            ],
+            "correctIndex": 1,
+            "explanation": "The load board is public. The hours to work it are not."
+          },
+          {
+            "id": "disp-m19-q2",
+            "type": "mcq",
+            "prompt": "When does the \"under 90 days\" broker clock start?",
+            "options": [
+              "When the MC number is first reserved.",
+              "When insurance is filed and the authority is active.",
+              "When the dispatcher posts on social media.",
+              "After the first layover."
+            ],
+            "correctIndex": 1,
+            "explanation": "Open is not active. Brokers count from active insurance."
+          },
+          {
+            "id": "disp-m19-q3",
+            "type": "mcq",
+            "prompt": "Which statement about day-one brokers is right?",
+            "options": [
+              "Every national broker loads a 12-day-old MC at top RPM.",
+              "A 2023 desk named TQL, Landstar, and Amazon Relay (power-only) among day-one options, at cheap rates. Re-check the list before you use it.",
+              "New MCs should lease your personal MC.",
+              "Safety scores do not matter until year two."
+            ],
+            "correctIndex": 1,
+            "explanation": "The names are a starting menu from that market, not a guarantee. Cheap rates are part of the deal."
+          },
+          {
+            "id": "disp-m19-q4",
+            "type": "mcq",
+            "prompt": "At 4.5% of a \\$30,000 monthly truck gross, about how many trucks pay \\$10,800?",
+            "options": [
+              "2",
+              "8",
+              "20",
+              "40"
+            ],
+            "correctIndex": 1,
+            "explanation": "\\$1,350 × 8 = \\$10,800."
+          },
+          {
+            "id": "disp-m19-w1",
+            "type": "written",
+            "prompt": "What has to change for a solo dispatcher capped near 6% and 7–9 trucks to approach \\$20,000 a month?",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "Either the fee and the book have to look like an 8% desk on about ten productive trucks, or I hire another dispatcher and keep a spread, maybe adding a service such as safety. I do not get to \\$20k by promising 10% to carriers who will not pay it.",
+            "explanation": "Name the hire or the fee-and-fleet math. Do not invent a higher percentage the market will not pay."
+          }
+        ]
+      }
+    },
+    {
+      "number": 21,
+      "slug": "day-in-the-life-five-mistakes-and-dispatcher-kpis",
+      "title": "Day-in-the-Life Schedule, 5 Costly Mistakes & Dispatcher KPIs",
+      "part": "Part 5 · Desk Playbooks, Regions & Owner-Operator Economics",
+      "estimatedTime": "30 min",
+      "goals": [
+        "Triage three trucks: who is rolling, who needs a reload now, and who is on home time.",
+        "Avoid the five mistakes: headline pay, fake bookings, trusted names, silent follow-up, and stopping at delivery.",
+        "Track all-in RPM, deadhead percent, detention recovered, and paperwork turnaround."
+      ],
+      "images": [],
+      "lesson": "## 21.1 A Real Day With Three Trucks\n\n**06:30.** Two screens. Where is each truck, who is loaded, who delivers today, who needs the next load. Truck A is on time. Truck B unloads at noon, so the reload is this morning's job. Truck C is on home time. Leave C alone.\n\n**Board.** Two options for B. The first pays more per mile and dies in a market with no outbound. The second pays a little less and delivers into a city full of reloads. Take the second. You are paid on the week, not the screenshot.\n\n**Call.** Broker opens at **\\$2,100**. You ask **\\$2,400** because the truck is 20 miles out and can pick up today. You settle at **\\$2,300**. Send the rate con, then the driver gets the address and the time zone.\n\n**Problem.** Another driver has been at a dock for **three hours**. You message that broker with the arrival time, warn the next pickup, and tell the driver when you will call again. The sit does not vanish. It stops wrecking the rest of the day.\n\n**Evening.** BOL and POD for what delivered, invoices out, tomorrow's reloads flagged. Sample day on that desk: **\\$4,100** gross booked, **8%** fee, **\\$328**. Other days every truck is already rolling and you book nothing. Both days are the job.\n\n## 21.2 Five Mistakes That Quietly Lose the Week\n\n1. **Choosing the bigger check.** \\$2,400 on 800 loaded + 200 deadhead is **\\$2.40** all-in. \\$2,000 on 700 loaded + 50 deadhead is about **\\$2.67**. Time, cost, and the next market still get a vote. One spreadsheet: pay, loaded miles, deadhead, total miles, hours, cost, revenue per **total** mile.\n2. **Treating a maybe as a booking.** Statuses: opportunity, under review, pending confirmation, confirmed. Track how many accepted loads you actually reviewed (9 of 10 is 90%). If the rate con changes, the driver hears it before they move.\n3. **Trusting a familiar name.** Look-alike emails and sudden payment-detail changes are how double-brokers get the packet. Call a number you looked up yourself. Write down what you checked.\n4. **Emailing a problem and walking away.** Note what happened, what it threatens, the next step, and the time you will follow up. The KPI is **overdue follow-ups**, not how long the email thread is.\n5. **Stopping at the dock.** Delivered is not invoiced. Operational completion is the freight. Administrative completion is the BOL, POD, and approved accessorials. **Paperwork turnaround** is the hours between delivery and a complete file. Monday 14:00 to Tuesday 10:00 is 20 hours. If the receiver is slow and you asked on time, the delay is not yours. Track the reason anyway.\n\n## 21.3 KPIs Worth Keeping\n\n| KPI | How to read it |\n| --- | --- |\n| **Revenue per total mile** | Period revenue ÷ all miles, deadhead included. Do not average a \\$3 short load with a \\$2 long load and call it \\$2.50. |\n| **Deadhead %** | Empty miles ÷ all miles. |\n| **On-time pickup** | On-time pickups ÷ pickups. Two-for-two is 100% and proves nothing. |\n| **Detention recovered** | Dollars billed and dollars actually on a revised rate con or paid. |\n| **Paperwork turnaround** | Delivery timestamp to complete packet. |\n| **Booking-review rate** | Loads checked against every required line ÷ loads you told the carrier you accepted. |\n| **Overdue follow-ups** | Open problems past the time you promised yourself. |\n\nFix **one** leak at a time. If time zones keep burning appointments, every calendar entry gets the zone, checked against the rate con, before the driver sees it. Then watch the KPI. A process with twenty rules nobody follows is not a process.\n",
+      "examples": [
+        {
+          "title": "The $2,400 Illusion",
+          "setup": "Load A pays \\$2,400 for 800 miles plus 200 deadhead. Load B pays \\$2,000 for 700 miles plus 50 deadhead. Both fit the trailer. B's destination reloads easily. A's destination has been empty for two days.",
+          "prompt": "Which load do you work first?",
+          "responseA": "A. The customer sees a bigger deposit.",
+          "responseB": "Price A at \\$2.40 all-in and B at about \\$2.67, then prefer B because the next market is alive. Put both rows in the spreadsheet with hours and cost before you call.",
+          "rating": "All-in miles and the next load",
+          "justification": "The smaller check pays more per mile the truck actually runs, and it does not strand the week."
+        }
+      ],
+      "practice": {
+        "task": "A load delivered Monday at 14:00. The POD file was complete Tuesday at 10:00. What is paperwork turnaround, and when is a slow receiver not your miss?",
+        "answer": "Twenty hours. It is not my miss if I requested the document on time and the receiver delayed it. I still log the reason and the step I controlled."
+      },
+      "commonMistakes": [
+        "Booking the higher dollar amount into a market with no outbound.",
+        "Counting two on-time pickups as proof the operation is reliable.",
+        "Averaging $3/mile and $2/mile into $2.50 when the trips were different lengths.",
+        "Changing ten workflows in one morning and tracking none of them."
+      ],
+      "quiz": {
+        "questions": [
+          {
+            "id": "disp-m20-q1",
+            "type": "mcq",
+            "prompt": "Three trucks: one on schedule, one empty at noon, one on home time. What is the morning priority?",
+            "options": [
+              "Find freight for the driver who is home.",
+              "Book the reload for the truck that unloads at noon. Leave the home-time driver alone.",
+              "Call all three drivers every 15 minutes.",
+              "Turn the board off until evening paperwork."
+            ],
+            "correctIndex": 1,
+            "explanation": "Home time is not a search window. The noon empty is."
+          },
+          {
+            "id": "disp-m20-q2",
+            "type": "mcq",
+            "prompt": "\\$2,400 on 1,000 total miles versus \\$2,000 on 750 total miles. Which all-in RPM is higher?",
+            "options": [
+              "The \\$2,400 load, at \\$2.40.",
+              "The \\$2,000 load, at about \\$2.67.",
+              "They are equal.",
+              "Neither can be calculated without the broker's MC."
+            ],
+            "correctIndex": 1,
+            "explanation": "\\$2,000 / 750 is about \\$2.67. \\$2,400 / 1,000 is \\$2.40."
+          },
+          {
+            "id": "disp-m20-q3",
+            "type": "mcq",
+            "prompt": "Which KPI catches detention you talked about but never got paid?",
+            "options": [
+              "Detention recovered: billed versus actually on a revised rate con or paid.",
+              "Facebook likes.",
+              "Number of boards you pay for.",
+              "How early you start coffee."
+            ],
+            "correctIndex": 0,
+            "explanation": "A phone call is not revenue. Recovered means the money is approved or paid."
+          },
+          {
+            "id": "disp-m20-q4",
+            "type": "mcq",
+            "prompt": "How should you read revenue per mile for a week?",
+            "options": [
+              "Average the RPM of each load, even if one was 100 miles and one was 2,000.",
+              "Divide the week's revenue by the week's total miles, deadhead included.",
+              "Use only the best load.",
+              "Ignore deadhead if the driver did not complain."
+            ],
+            "correctIndex": 1,
+            "explanation": "A simple average of rates hides trip length. Total dollars over total miles is the week."
+          },
+          {
+            "id": "disp-m20-w1",
+            "type": "written",
+            "prompt": "Name the five mistakes in one line each.",
+            "options": [],
+            "correctIndex": null,
+            "modelAnswer": "1) Picking headline pay and ignoring deadhead and the next market. 2) Treating a verbal yes as a booking. 3) Trusting a familiar broker name or email without checking. 4) Reporting a problem and not setting a follow-up time. 5) Stopping when the freight is delivered instead of finishing the POD and the invoice.",
+            "explanation": "All five should be present: pay, status, identity, follow-up, paperwork."
+          }
+        ]
+      }
     }
   ],
   "finalExam": {
-    "intro": "This certification exam tests the complete **11-Chapter Dispatch Bible (2026 Edition)** across four real-world operational formats:\n\n- **Part A (14 points):** 14 multiple-choice questions covering 49 CFR § 371.2 legal boundaries, commercial trailer dimensions & payload limits, load boards, broker credit vetting, and agency formation.\n- **Part B (12 points):** 12 technical scenario questions covering Loaded vs. All-In RPM math, deadhead break-even formulas, HOS 11/14/30/70 rules, Coercion Rule compliance, crisis playbooks, and Nigeria-to-USA remote operations.\n- **Part C (4 points):** **2 interactive visual inspection canvas labs** (2 points each) — draw a 2D bounding box around a predatory Rate Confirmation fine-print clause (IoU graded) and pinpoint an FMCSA Hours-of-Service violation on a driver ELD shift log.\n- **Part D (20 points):** **4 practical written dispatch simulations** (5 points each) — deadhead RPM counter-offer negotiation, 8-point RateCon revision email, detention/HOS escalation plan, and Nigeria-to-USA compliance pitch.\n\n**Sitting rules:** **60-minute time limit**, closed-book. Use the **Question map** button in the top bar anytime to jump between sections.",
+    "intro": "This certification exam tests the complete **Dispatch Bible (2026 Edition)** across five operational formats:\n\n- **Part A (14 points):** 14 multiple-choice questions covering 49 CFR § 371.2 legal boundaries, commercial trailer dimensions and payload limits, load boards, broker credit vetting, and agency formation.\n- **Part B (12 points):** 12 technical scenario questions covering Loaded vs. All-In RPM math, deadhead break-even formulas, HOS 11/14/30/70 rules, Coercion Rule compliance, crisis playbooks, and Nigeria-to-USA remote operations.\n- **Part E (9 points):** 9 multiple-choice questions on broker-call terminology, the load-booking SOP, detention versus layover, trailer niches, the 80,000 lb / HOS booking card, freight regions, owner-operator break-even, new-MC brokers, and dispatcher KPIs.\n- **Part C (4 points):** **2 interactive visual inspection canvas labs** (2 points each) — draw a 2D bounding box around a predatory Rate Confirmation fine-print clause (IoU graded) and pinpoint an FMCSA Hours-of-Service violation on a driver ELD shift log.\n- **Part D (20 points):** **4 practical written dispatch simulations** (5 points each) — deadhead RPM counter-offer negotiation, 8-point RateCon revision email, detention/HOS escalation plan, and Nigeria-to-USA compliance pitch.\n\n**Sitting rules:** **60-minute time limit**, closed-book. Use the **Question map** button in the top bar anytime to jump between sections.",
     "passMark": {
-      "totalPoints": 50,
-      "passPoints": 38,
+      "totalPoints": 59,
+      "passPoints": 45,
       "percent": 76,
-      "rule": "Pass = at least 38 of 50 points (76%) AND at least 3 of 5 points on each of the 4 practical dispatch simulations.",
-      "scoring": "26 MCQs × 1 pt (26 pts) + 2 interactive visual inspection labs × 2 pts (4 pts) + 4 practical dispatch simulations × 5 pts (20 pts) = 50 points total."
+      "rule": "Pass = at least 45 of 59 points (76%) AND at least 3 of 5 points on each of the 4 practical dispatch simulations.",
+      "scoring": "35 MCQs × 1 pt (35 pts) + 2 interactive visual inspection labs × 2 pts (4 pts) + 4 practical dispatch simulations × 5 pts (20 pts) = 59 points total."
     },
     "timeLimitMinutes": 60,
     "questions": [
@@ -1632,6 +2532,132 @@
         ],
         "correctIndex": 1,
         "explanation": "US VoIP (+1 area code + call recording) paired with virtual US ACH receiving accounts (Grey, Raenest, Payoneer) for carrier fee invoices is 100% compliant and frictionless. (Chapter 11)"
+      },
+      {
+        "id": "disp-e1",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "On a broker call, which statement about MC, BOL, and rate con is correct?",
+        "options": [
+          "You give your own dispatcher MC, the BOL is optional, and a verbal yes books the load.",
+          "You give the carrier's MC, the BOL is the bill of lading with in/out times, and the load is booked when the rate con matches the call.",
+          "The shipper's MC is what the broker checks, and POD means the truck is empty.",
+          "TONU is the fee you pay the broker for using the load board."
+        ],
+        "correctIndex": 1,
+        "explanation": "The MC is the carrier's. The rate con is the booking. The BOL carries the times you need for detention."
+      },
+      {
+        "id": "disp-e2",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "A driver is not empty until 14:00. The highest-paying posting picks up at 07:30 and fits the trailer. What do you do?",
+        "options": [
+          "Book it and tell the driver to skip the morning break.",
+          "Pass. Filter by clock and trailer first, then price all-in miles on a load the truck can actually reach.",
+          "Send the driver the address before the rate con so they can start deadheading.",
+          "Switch the posting to a reefer in the notes."
+        ],
+        "correctIndex": 1,
+        "explanation": "A load the driver cannot reach is not an option. Headline pay is not the filter."
+      },
+      {
+        "id": "disp-e3",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "The truck has been at the receiver for 3 hours and may miss a reload. What is the first move?",
+        "options": [
+          "Wait until morning so the story is complete.",
+          "Message the broker now with the check-in time to lock detention, warn the next pickup, and tell the driver when you will update them.",
+          "Tell the driver to leave the freight on the dock.",
+          "Invoice layover immediately, even though they will unload today."
+        ],
+        "correctIndex": 1,
+        "explanation": "Three hours is a detention problem today and a layover problem only if they are held overnight. The timestamp cannot wait."
+      },
+      {
+        "id": "disp-e4",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "A new dispatcher asks which ordinary trailer to learn first if they want better than dry-van pay without full open-deck securement.",
+        "options": [
+          "RGN oversized.",
+          "Reefer.",
+          "Hazmat tanker.",
+          "Auto transport, because it uses the same calls as a dry van."
+        ],
+        "correctIndex": 1,
+        "explanation": "Reefer is the middle niche: a premium over dry van, without flatbed chains and tarps as the daily job."
+      },
+      {
+        "id": "disp-e5",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "Which booking must you refuse or rewrite before the driver rolls?",
+        "options": [
+          "A broker-confirmed weight at the trailer's legal payload.",
+          "A board weight of \"46\" that the broker admits will load heavy on a trailer that legal-scales at 45,000 lb, or a pickup that only works if the driver skips the 30-minute break.",
+          "A 500-mile lane the driver can finish inside the 11 and the 14.",
+          "A rate con that matches the weight you agreed on the phone."
+        ],
+        "correctIndex": 1,
+        "explanation": "80,000 lb gross and the 30-minute break are booking rules. The board's weight is not a scale."
+      },
+      {
+        "id": "disp-e6",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "Which region pairing matches this field map?",
+        "options": [
+          "Region 1 (Midwest: Indiana, Ohio, Illinois) pays and reloads; Region 6 (Dakotas, Montana, Wyoming, Utah, Colorado, Kansas) is the slow zone you do not choose as a destination.",
+          "Region 6 is the best dry-van market in the country.",
+          "Maine and Miami are easier exits than Indianapolis.",
+          "Florida outbound is stronger than Florida inbound, so you should accept cheap loads into Miami."
+        ],
+        "correctIndex": 0,
+        "explanation": "Keep trucks in Region 1 when you can. Price slow exits (Maine, deep Florida, Region 6) on the way in, and do not strand the driver for a single fat rate."
+      },
+      {
+        "id": "disp-e7",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "Fixed costs are \\$6,000 on 10,000 miles. Fuel is \\$0.70/mile and driver pay is \\$0.65/mile. Break-even before maintenance, tolls, and your fee is:",
+        "options": [
+          "\\$0.70/mile.",
+          "\\$1.35/mile.",
+          "\\$1.95/mile.",
+          "\\$6.00/mile."
+        ],
+        "correctIndex": 2,
+        "explanation": "\\$6,000 / 10,000 = \\$0.60. Add \\$0.70 and \\$0.65 = \\$1.95/mile."
+      },
+      {
+        "id": "disp-e8",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "A carrier's insurance has been active for 12 days. They want you to book them on a major broker that usually requires 90 days and an inspection. What is the professional response?",
+        "options": [
+          "Use a look-alike email and an older MC you found online.",
+          "Tell them most large brokers will wait, offer day-one brokerages you have re-checked, and expect cheaper rates until the authority ages and a clean inspection is on file.",
+          "Promise \\$3/mile on C.H. Robinson this week if they pay you 10%.",
+          "Haul the freight under your dispatcher name."
+        ],
+        "correctIndex": 1,
+        "explanation": "The 90-day clock starts at active insurance. Do not invent authority, and re-check which brokers still take new MCs."
+      },
+      {
+        "id": "disp-e9",
+        "type": "mcq",
+        "section": "Part E · Field Playbooks, Regions, Break-Even & Desk KPIs (9 pts)",
+        "prompt": "\\$2,400 for 800 loaded miles and 200 deadhead, versus \\$2,000 for 700 loaded and 50 deadhead. What should a dispatcher conclude?",
+        "options": [
+          "Take \\$2,400. The bigger check is always the better week.",
+          "All-in is \\$2.40 versus about \\$2.67. Prefer the higher all-in rate if the destination still reloads, and track deadhead percent and paperwork turnaround so the mistake does not repeat.",
+          "The loads are equal because both start with 2.",
+          "Deadhead percent is not a KPI."
+        ],
+        "correctIndex": 1,
+        "explanation": "Headline pay is mistake number one. Revenue per total mile and the next market decide the load."
       },
       {
         "id": "disp-lab-1",

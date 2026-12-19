@@ -1,4 +1,8 @@
 import { AI_TRAINING_COVER, DISPATCH_BIBLE_COVER } from "@/lib/academy/covers";
+import { dispatchCourse } from "@/lib/dispatch/course";
+
+const DISPATCH_CHAPTERS = dispatchCourse.modules.length;
+const DISPATCH_QUIZ_ITEMS = dispatchCourse.modules.reduce((sum, item) => sum + item.quiz.questions.length, 0);
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -95,7 +99,7 @@ const memberNotes = [
 const faqs = [
   {
     q: "Can Nigerians really earn $2,000–$10,000+/month with The Dispatch Bible without a US visa or truck?",
-    a: "Yes. Independent freight dispatchers work remotely from Nigeria using a laptop and +1 US VoIP number as contracted agents for US truck owners, earning 5%–10% of each truck's weekly gross revenue ($520/week per truck at 8% on $6,500 gross) paid weekly in USD via Grey, Raenest, or Payoneer. Chapter 01 is completely free to read before paying the ₦20,000 launch fee (33% off ₦30,000).",
+    a: "Yes. Independent freight dispatchers work remotely from Nigeria using a laptop and +1 US VoIP number as contracted agents for US truck owners, earning 5%–10% of each truck's weekly gross revenue ($520/week per truck at 8% on $6,500 gross) paid weekly in USD via Grey, Raenest, or Payoneer. Chapter 01 is completely free to read before paying the ₦30,000 launch fee (40% off ₦50,000).",
   },
   {
     q: "How does an account partnership stay safe for both sides?",
@@ -129,7 +133,7 @@ export default function HomePage() {
             </span>
             <p className="lp-launch-text">
               <strong>The Dispatch Bible:</strong> Earn $2,000–$10,000+/mo dispatching US trucks remotely from Nigeria —{" "}
-              <span className="lp-launch-price"><s>₦30,000</s> <strong>₦20,000</strong> (33% off)</span>
+              <span className="lp-launch-price"><s>₦50,000</s> <strong>₦30,000</strong> (40% off)</span>
             </p>
             <div className="lp-launch-links">
               <Link href="/academy/dispatch/earning-usd-from-nigeria-benefits-and-income-potential" className="lp-launch-cta">
@@ -175,10 +179,10 @@ export default function HomePage() {
 
                 <div className="lp-hero-dispatch-bar">
                   <div className="lp-hero-dispatch-meta">
-                    <span className="lp-tag lp-tag-green">New Launch · 33% Off</span>
+                    <span className="lp-tag lp-tag-green">New Launch · 40% Off</span>
                     <span>
-                      <strong>The Dispatch Bible (12 Chapters + 60-Min Exam):</strong> Learn how Nigerians earn $520/week per US truck in daytime WAT hours.{" "}
-                      <strong>₦20,000</strong> <s>₦30,000</s>.
+                      <strong>The Dispatch Bible ({DISPATCH_CHAPTERS} Chapters + 60-Min Exam):</strong> Learn how Nigerians earn $520/week per US truck in daytime WAT hours.{" "}
+                      <strong>₦30,000</strong> <s>₦50,000</s>.
                     </span>
                   </div>
                   <div className="lp-hero-dispatch-links">
@@ -249,7 +253,7 @@ export default function HomePage() {
               <div className="lp-dispatch-copy">
                 <div className="lp-dispatch-badges">
                   <span className="lp-db-pill lp-db-pill-emerald">
-                    <Sparkles size={13} /> Flagship 2026 Launch · 33% Off
+                    <Sparkles size={13} /> Flagship 2026 Launch · 40% Off
                   </span>
                   <span className="lp-db-pill">12 Field Chapters</span>
                   <span className="lp-db-pill">60-Min Certification Exam</span>
@@ -295,9 +299,9 @@ export default function HomePage() {
 
                 <div className="lp-dispatch-price-row">
                   <div className="lp-dispatch-price">
-                    <s>₦30,000</s>
-                    <strong>₦20,000</strong>
-                    <span className="lp-db-save">Save 33% · Lifetime Access</span>
+                    <s>₦50,000</s>
+                    <strong>₦30,000</strong>
+                    <span className="lp-db-save">Save 40% · Lifetime Access</span>
                   </div>
                 </div>
 
@@ -306,7 +310,7 @@ export default function HomePage() {
                     Read Chapter 01 Free <ArrowRight size={16} />
                   </Link>
                   <Link href="/academy/dispatch#buy" className="lp-btn lp-btn-light">
-                    Unlock All 12 Chapters (₦20,000)
+                    Unlock All {DISPATCH_CHAPTERS} Chapters (₦30,000)
                   </Link>
                   <Link href="/blog/how-nigerians-earn-usd-weekly-us-freight-dispatching" className="lp-btn lp-btn-outline-dark">
                     Read the Blog Breakdown
@@ -333,8 +337,8 @@ export default function HomePage() {
                       loading="lazy"
                     />
                     <div>
-                      <strong>12-Chapter Field Manual</strong>
-                      <span>60 chapter quiz items &amp; scripts</span>
+                      <strong>{DISPATCH_CHAPTERS}-Chapter Field Manual</strong>
+                      <span>{DISPATCH_QUIZ_ITEMS} chapter quiz items &amp; scripts</span>
                     </div>
                   </Link>
                   <Link href="/academy/dispatch/exam" className="lp-dispatch-mini-card">
@@ -525,7 +529,7 @@ export default function HomePage() {
               <div className="lp-academy-copy">
                 <div className="lp-badge-row">
                   <span className="lp-tag lp-tag-green">
-                    <Truck size={14} /> New Launch · 12 Chapters + 60-Min Exam
+                    <Truck size={14} /> New Launch · {DISPATCH_CHAPTERS} Chapters + 60-Min Exam
                   </span>
                   <span className="lp-tag lp-tag-blue">Chapter 01 Free Preview</span>
                 </div>
@@ -534,16 +538,16 @@ export default function HomePage() {
                   Learn the complete beginner-to-pro operational system to earn $2,000–$10,000+/month remotely dispatching US trucks. Covers Nigerian USD/Naira fleet math, 49 CFR § 371.2 compliance, 10 commercial trailer specs, All-In RPM math, word-for-word broker negotiation scripts, 8 emergency playbooks, +1 US VoIP &amp; Grey/Raenest ACH setup, and a timed 60-minute Certification Exam.
                 </p>
                 <div className="lp-academy-price">
-                  <s>₦30,000</s>
-                  <strong>₦20,000</strong>
-                  <span>Launch discount (33% off) · One-time payment · Lifetime access</span>
+                  <s>₦50,000</s>
+                  <strong>₦30,000</strong>
+                  <span>Launch discount (40% off) · One-time payment · Lifetime access</span>
                 </div>
                 <div className="lp-hero-actions">
                   <Link href="/academy/dispatch/earning-usd-from-nigeria-benefits-and-income-potential" className="lp-btn lp-btn-emerald">
                     Read Chapter 01 Free <ArrowRight size={15} />
                   </Link>
                   <Link href="/academy/dispatch" className="lp-btn lp-btn-ink">
-                    Explore 12 Chapters
+                    Explore {DISPATCH_CHAPTERS} Chapters
                   </Link>
                   <Link href="/academy/dispatch/exam" className="lp-btn lp-btn-paper">
                     Preview 60-Min Exam
@@ -778,7 +782,7 @@ export default function HomePage() {
                 </p>
                 <h2>Pick where you want to start today.</h2>
                 <p>
-                  Read Chapter 01 of <strong>The Dispatch Bible</strong> free (₦20,000 launch discount — 33% off ₦30,000), apply for a managed AI contributor seat, list an idle UK or US platform account, or jump into the self-serve proxy shop.
+                  Read Chapter 01 of <strong>The Dispatch Bible</strong> free (₦30,000 launch discount — 40% off ₦50,000), apply for a managed AI contributor seat, list an idle UK or US platform account, or jump into the self-serve proxy shop.
                 </p>
               </div>
               <div className="lp-closing-actions">

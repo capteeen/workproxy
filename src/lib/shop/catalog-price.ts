@@ -8,7 +8,7 @@ const FALLBACK_OFFER: Record<string, { amount: string; currency: string; kind: s
     kind: "course",
     title: "The Dispatch Bible",
     summary: "11-chapter independent freight dispatching manual, chapter quizzes, and 60-minute certification exam. Chapter 1 is free to preview.",
-    amount: "20000.00",
+    amount: "30000.00",
     currency: "NGN",
   },
   [CV_PRODUCT_ID]: {

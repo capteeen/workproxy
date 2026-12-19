@@ -40,7 +40,7 @@ import { loadDispatchViewer } from "@/lib/dispatch/progress";
 export const dynamic = "force-dynamic";
 
 const description =
-  "The Complete Beginner-to-Pro Field Manual for Independent Freight Dispatching (2026 Edition): 12 chapters starting with USD/Naira income potential for Nigerians, followed by 49 CFR § 371.2 law, RPM freight math, FMCSA HOS, negotiation scripts, Nigeria-to-USA operations, chapter quizzes, and a 60-minute certification exam.";
+  `The Complete Beginner-to-Pro Field Manual for Independent Freight Dispatching (2026 Edition): ${dispatchCourse.modules.length} chapters starting with USD/Naira income potential for Nigerians, followed by 49 CFR § 371.2 law, RPM freight math, FMCSA HOS, broker-call playbooks, freight regions, owner-operator break-even, Nigeria-to-USA operations, chapter quizzes, and a 60-minute certification exam.`;
 
 export const metadata: Metadata = {
   title: DISPATCH_COURSE_NAME,
@@ -78,6 +78,13 @@ const TRACK_SHOWCASE = [
     img: "/academy/images/dispatch_nigeria_us.jpg",
     href: "/academy/dispatch/operating-us-dispatch-agency-from-nigeria",
   },
+  {
+    tag: "Chapters 13–21 · Desk Playbooks",
+    title: "Call Scripts, Regions, Break-Even RPM & a 3-Truck Day",
+    desc: "Word-for-word broker calls, detention and layover scripts, the trailer pay matrix, Region 1 versus Region 6, owner-operator break-even, new-MC brokers, and the five mistakes that leak a week.",
+    img: "/academy/images/dispatch_workflow.jpg",
+    href: "/academy/dispatch/broker-call-scripts-glossary-and-negotiation-playbook",
+  },
 ];
 
 export default async function DispatchBiblePage() {
@@ -90,6 +97,7 @@ export default async function DispatchBiblePage() {
   const doneCount = dispatchCourse.modules.filter((item) => completed.has(item.slug)).length;
   const examUnlocked = owned && doneCount === dispatchCourse.modules.length;
   const examMcqs = mcqCount(dispatchCourse.finalExam.questions);
+  const quizItems = dispatchCourse.modules.reduce((sum, item) => sum + item.quiz.questions.length, 0);
   const examLabs = dispatchCourse.finalExam.questions.filter((q) => q.type === "annotation").length;
   const examWritten = dispatchCourse.finalExam.questions.filter((q) => q.type === "written").length;
 
@@ -128,7 +136,7 @@ export default async function DispatchBiblePage() {
                         Start Free Chapter 01
                       </Button>
                       <Button href="#buy" variant="dark">
-                        Unlock All {dispatchCourse.modules.length} Chapters (₦20,000)
+                        Unlock All {dispatchCourse.modules.length} Chapters (₦30,000)
                       </Button>
                       <Button href="#chapters" variant="ghost">
                         See full table of contents
@@ -150,7 +158,7 @@ export default async function DispatchBiblePage() {
             <div className={styles.proofStrip}>
               <div>
                 <strong>{dispatchCourse.modules.length} Field Chapters</strong>
-                <span>4 parts from USD earnings &amp; benefits to Nigeria-to-US ops</span>
+                <span>{parts.length} parts from USD earnings through desk playbooks and Nigeria-to-US ops</span>
               </div>
               <div>
                 <strong>Scripts &amp; Playbooks</strong>
@@ -158,7 +166,7 @@ export default async function DispatchBiblePage() {
               </div>
               <div>
                 <strong>Interactive Quizzes</strong>
-                <span>60 chapter quiz items + worked dispatch case studies</span>
+                <span>{quizItems} chapter quiz items + worked dispatch case studies</span>
               </div>
               <div>
                 <strong>{dispatchCourse.finalExam.timeLimitMinutes}-Min Certification</strong>
@@ -260,7 +268,7 @@ export default async function DispatchBiblePage() {
             <div className={styles.paywallGrid}>
               <div>
                 <span className={styles.upsellPill}>
-                  <Sparkles size={14} /> {owned ? "Enrolled · Full Manual Active" : "Launch Discount · ₦30,000 → ₦20,000 (33% Off)"}
+                  <Sparkles size={14} /> {owned ? "Enrolled · Full Manual Active" : "Launch Discount · ₦50,000 → ₦30,000 (40% Off)"}
                 </span>
                 <h2 className={styles.h2}>
                   {owned ? "You own The Dispatch Bible (2026 Edition)" : `Unlock all ${dispatchCourse.modules.length} chapters, quizzes & the Certification Exam`}
@@ -281,9 +289,9 @@ export default async function DispatchBiblePage() {
                       </ul>
                     </div>
                     <div className={`${styles.compareBox} ${styles.compareBoxFeatured}`}>
-                      <strong>Full Dispatch Bible (₦20,000)</strong>
+                      <strong>Full Dispatch Bible (₦30,000)</strong>
                       <ul>
-                        <li><CheckCircle2 size={15} /> All {dispatchCourse.modules.length} chapters across 4 operational parts</li>
+                        <li><CheckCircle2 size={15} /> All {dispatchCourse.modules.length} chapters across {parts.length} operational parts</li>
                         <li><CheckCircle2 size={15} /> 10 equipment specs, RPM math, 8-point RateCon &amp; HOS mastery</li>
                         <li><CheckCircle2 size={15} /> Word-for-word phone scripts, email templates &amp; 8 crisis playbooks</li>
                         <li><CheckCircle2 size={15} /> Nigeria-to-USA VoIP, Grey/Raenest USD ACH &amp; US LLC guide</li>
@@ -313,7 +321,7 @@ export default async function DispatchBiblePage() {
         <section id="chapters" className={styles.section}>
           <h2 className={styles.h2}>Full {dispatchCourse.modules.length}-chapter table of contents</h2>
           <p className={styles.sub}>
-            Structured across four progressive operational parts. Chapter 01 is open to everyone; click any locked chapter to preview its goals and diagrams.
+            Structured across {parts.length} progressive operational parts. Chapter 01 is open to everyone; click any locked chapter to preview its goals and diagrams.
           </p>
           {parts.map((group) => (
             <div key={group.part} className={styles.part}>

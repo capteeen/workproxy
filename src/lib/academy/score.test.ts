@@ -241,15 +241,15 @@ describe("academy course content", () => {
 });
 
 describe("The Dispatch Bible course, exam, and pricing", () => {
-  it("ships 12 chapters in 4 parts, a 60-minute 50-point certification exam, and 33% off pricing (₦30k -> ₦20k)", () => {
+  it("ships 21 chapters in 5 parts, a 60-minute 59-point certification exam, and 40% off pricing (₦50k -> ₦30k)", () => {
     assert.equal(DISPATCH_COURSE_NAME, "The Dispatch Bible");
     assert.equal(DISPATCH_PRODUCT_ID, "dispatch-bible");
-    assert.equal(dispatchCourse.modules.length, 12);
-    assert.equal(dispatchModulesByPart().length, 4);
+    assert.equal(dispatchCourse.modules.length, 21);
+    assert.equal(dispatchModulesByPart().length, 5);
     assert.equal(dispatchCourse.finalExam.timeLimitMinutes, 60);
-    assert.equal(dispatchCourse.finalExam.passMark.totalPoints, 50);
-    assert.equal(dispatchCourse.finalExam.passMark.passPoints, 38);
-    assert.equal(dispatchCourse.finalExam.questions.filter((q) => q.type === "mcq").length, 26);
+    assert.equal(dispatchCourse.finalExam.passMark.totalPoints, 59);
+    assert.equal(dispatchCourse.finalExam.passMark.passPoints, 45);
+    assert.equal(dispatchCourse.finalExam.questions.filter((q) => q.type === "mcq").length, 35);
     assert.equal(dispatchCourse.finalExam.questions.filter((q) => q.type === "annotation").length, 2);
     assert.equal(dispatchCourse.finalExam.questions.filter((q) => q.type === "written").length, 4);
 
@@ -260,15 +260,15 @@ describe("The Dispatch Bible course, exam, and pricing", () => {
     assert.equal(getDispatchModule("exam"), undefined);
 
     const slugs = dispatchCourse.modules.map((m) => m.slug);
-    assert.equal(new Set(slugs).size, 12);
-    assert.equal(allDispatchClassesCompleted(slugs.slice(0, 11)), false);
-    assert.equal(incompleteDispatchClasses(slugs.slice(0, 11)).length, 1);
+    assert.equal(new Set(slugs).size, 21);
+    assert.equal(allDispatchClassesCompleted(slugs.slice(0, 20)), false);
+    assert.equal(incompleteDispatchClasses(slugs.slice(0, 20)).length, 1);
     assert.equal(allDispatchClassesCompleted(slugs), true);
 
-    const offer = priceOfferView("20000.00", "NGN", DISPATCH_PRODUCT_ID);
-    assert.equal(offer.label, "₦20,000");
-    assert.equal(offer.compareLabel, "₦30,000");
-    assert.equal(offer.percent, 33);
+    const offer = priceOfferView("30000.00", "NGN", DISPATCH_PRODUCT_ID);
+    assert.equal(offer.label, "₦30,000");
+    assert.equal(offer.compareLabel, "₦50,000");
+    assert.equal(offer.percent, 40);
   });
 
   it("grades Dispatch Bible interactive RateCon bbox and ELD point labs accurately without leaking goldBox", () => {
