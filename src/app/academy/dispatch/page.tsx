@@ -136,7 +136,7 @@ export default async function DispatchBiblePage() {
                         Start Free Chapter 01
                       </Button>
                       <Button href="#buy" variant="dark">
-                        Unlock All {dispatchCourse.modules.length} Chapters (₦20,000)
+                        Unlock All {dispatchCourse.modules.length} Chapters (₦30,000)
                       </Button>
                       <Button href="#chapters" variant="ghost">
                         See full table of contents
@@ -268,7 +268,7 @@ export default async function DispatchBiblePage() {
             <div className={styles.paywallGrid}>
               <div>
                 <span className={styles.upsellPill}>
-                  <Sparkles size={14} /> {owned ? "Enrolled · Full Manual Active" : "Launch Discount · ₦30,000 → ₦20,000 (33% Off)"}
+                  <Sparkles size={14} /> {owned ? "Enrolled · Full Manual Active" : "Launch Discount · ₦50,000 → ₦30,000 (40% Off)"}
                 </span>
                 <h2 className={styles.h2}>
                   {owned ? "You own The Dispatch Bible (2026 Edition)" : `Unlock all ${dispatchCourse.modules.length} chapters, quizzes & the Certification Exam`}
@@ -289,7 +289,7 @@ export default async function DispatchBiblePage() {
                       </ul>
                     </div>
                     <div className={`${styles.compareBox} ${styles.compareBoxFeatured}`}>
-                      <strong>Full Dispatch Bible (₦20,000)</strong>
+                      <strong>Full Dispatch Bible (₦30,000)</strong>
                       <ul>
                         <li><CheckCircle2 size={15} /> All {dispatchCourse.modules.length} chapters across {parts.length} operational parts</li>
                         <li><CheckCircle2 size={15} /> 10 equipment specs, RPM math, 8-point RateCon &amp; HOS mastery</li>

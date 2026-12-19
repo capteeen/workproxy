@@ -95,7 +95,7 @@ export function DispatchPreviewUpsell({
           </li>
           <li>
             <Award size={17} />
-            <span><b>One-time payment (₦20,000 launch discount from ₦30,000):</b> lifetime access — pay from your Work Proxy Wallet or directly by card.</span>
+            <span><b>One-time payment (₦30,000 launch discount from ₦50,000):</b> lifetime access — pay from your Work Proxy Wallet or directly by card.</span>
           </li>
         </ul>
 

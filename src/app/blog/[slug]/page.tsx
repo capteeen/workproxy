@@ -199,7 +199,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {showDispatchPromo && (
               <section className="bp-promo-card" aria-label="The Dispatch Bible Course Offer">
                 <div className="bp-promo-pill">
-                  <Sparkles size={13} /> Launch Discount · ₦20,000 (Save 33% off ₦30,000)
+                  <Sparkles size={13} /> Launch Discount · ₦30,000 (Save 40% off ₦50,000)
                 </div>
                 <h2 className="bp-promo-title">Ready to get the complete Freight Dispatching playbook?</h2>
                 <p className="bp-promo-sub">
@@ -216,7 +216,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     Read Chapter 01 Free <ArrowRight size={16} />
                   </Link>
                   <Link href="/academy/dispatch#buy" className="bp-promo-btn-secondary">
-                    Unlock Full Course (₦20,000)
+                    Unlock Full Course (₦30,000)
                   </Link>
                 </div>
               </section>

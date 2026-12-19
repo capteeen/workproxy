@@ -226,7 +226,7 @@ export default async function AcademyPage() {
                 alt=""
                 unoptimized
               />
-              <span>Chapter 01 Free · Unlock all {dispatchCourse.modules.length} chapters for ₦20,000 →</span>
+              <span>Chapter 01 Free · Unlock all {dispatchCourse.modules.length} chapters for ₦30,000 →</span>
             </Link>
           </div>
         </section>

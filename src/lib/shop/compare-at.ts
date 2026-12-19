@@ -4,7 +4,7 @@ import { parseMoney } from "@/lib/money";
 /** Regular (pre-discount) prices. The live selling price stays on CatalogProduct. */
 export const COMPARE_AT_PRICE: Record<string, { amount: string; currency: string }> = {
   "ai-training-masterclass": { amount: "50000.00", currency: "NGN" },
-  "dispatch-bible": { amount: "30000.00", currency: "NGN" },
+  "dispatch-bible": { amount: "50000.00", currency: "NGN" },
 };
 
 export type PriceOfferView = {

@@ -67,7 +67,7 @@ export default function Navbar() {
             <Link href="/jobs" className="mobile-link" onClick={() => setMobileOpen(false)}>Jobs</Link>
             <Link href="/academy" className="mobile-link" onClick={() => setMobileOpen(false)}>Academy</Link>
             <Link href="/academy/dispatch" className="mobile-link mobile-link-dispatch" onClick={() => setMobileOpen(false)}>
-              The Dispatch Bible (New · ₦20k)
+              The Dispatch Bible (New · ₦30k)
             </Link>
             <Link href="/blog" className="mobile-link" onClick={() => setMobileOpen(false)}>Blog</Link>
 

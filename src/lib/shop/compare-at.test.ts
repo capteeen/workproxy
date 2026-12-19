@@ -15,6 +15,12 @@ describe("compare-at prices", () => {
   it("keeps the master class regular price in one constant", () => {
     assert.equal(COMPARE_AT_PRICE[MASTERCLASS_PRODUCT_ID]?.amount, "50000.00");
     assert.equal(COMPARE_AT_PRICE[MASTERCLASS_PRODUCT_ID]?.currency, "NGN");
+    assert.equal(COMPARE_AT_PRICE["dispatch-bible"]?.amount, "50000.00");
+    assert.equal(COMPARE_AT_PRICE["dispatch-bible"]?.currency, "NGN");
+    const dispatchOffer = priceOfferView("30000.00", "NGN", "dispatch-bible");
+    assert.equal(dispatchOffer.percent, 40);
+    assert.match(dispatchOffer.label, /30,000/);
+    assert.match(dispatchOffer.compareLabel ?? "", /50,000/);
   });
 
   it("computes the discount from the live catalog amount", () => {

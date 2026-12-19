@@ -73,7 +73,7 @@ Inside **The Dispatch Bible**, you get:
 - **Complete Nigeria-to-USA Setup Guide:** Tested +1 US VoIP phone options, virtual USD ACH collection (Grey, Raenest, Payoneer), WAT-to-EST shift mapping, power/ISP redundancy, and remote US LLC formation.
 - **${DISPATCH_QUIZ_ITEMS} Interactive Chapter Quiz Questions & a 60-Minute Certification Exam** featuring interactive Rate Confirmation and ELD visual inspection labs so you prove you are ready before calling a single real broker.
 
-> **Launch Discount:** Unlock lifetime access to all ${DISPATCH_CHAPTERS} chapters, quizzes, scripts, and the 60-minute Certification Exam for **₦20,000** (regular price **₦30,000 — save 33%**).
+> **Launch Discount:** Unlock lifetime access to all ${DISPATCH_CHAPTERS} chapters, quizzes, scripts, and the 60-minute Certification Exam for **₦30,000** (regular price **₦50,000 — save 40%**).
 
 Not sure yet? **[Read Chapter 01 completely free here](/academy/dispatch/earning-usd-from-nigeria-benefits-and-income-potential)** — no login or payment required — and see the full Nigerian USD/Naira earning breakdown for yourself before you decide.
 
@@ -89,7 +89,7 @@ No. Only licensed freight brokers need a $75,000 BMC-84 surety bond. The Dispatc
 Yes. Chapter 01 (the full Nigerian USD income breakdown, benefits, worked pitch case study, and chapter quiz) is 100% free to read without an account at [/academy/dispatch](/academy/dispatch).
 
 ### How much does The Dispatch Bible cost?
-During launch, lifetime access to all ${DISPATCH_CHAPTERS} chapters, scripts, playbooks, quizzes, and the 60-minute Certification Exam is **₦20,000** (33% off the regular ₦30,000 price), payable via your Work Proxy Wallet or card.
+During launch, lifetime access to all ${DISPATCH_CHAPTERS} chapters, scripts, playbooks, quizzes, and the 60-minute Certification Exam is **₦30,000** (40% off the regular ₦50,000 price), payable via your Work Proxy Wallet or card.
 `;
 
 export const EDITORIAL_BLOG_POSTS: EditorialBlogPost[] = [
